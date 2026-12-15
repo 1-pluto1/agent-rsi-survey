@@ -1,87 +1,61 @@
-# Agent Recursive Self-Improvement (RSI) Survey
+# 通用人工智能小组作业：Agent 递归自我改进（RSI）调研
 
-> **课题**：**让 Agent 自己写代码、自己改进自己，能否形成递归自我改进？**
->
-> **课程**：中山大学《通用人工智能》（2026 秋）小组报告
-> **汇报形式**：8 分钟 PPT 展示 + 7 分钟 Q&A（报告时间：`2026.12.18` / `2026.12.25`）
+**选题**：**让 Agent 自己写代码、自己改进自己，能否形成递归自我改进？**  
+**课程**：中山大学《通用人工智能》（2026 秋）小组汇报  
+**形式**：**8 分钟 PPT 展示 + 7 分钟 Q&A**（汇报日期：`12.18` / `12.25`）
 
-本仓库是小组作业的 **Single Source of Truth（唯一事实来源）**，围绕 **「调研（Survey）→ Agent 直出 PPT → 现场 Pre & Q&A」** 三阶段流水线组织，确保 6–7 人并行调研无冲突，并且结构化内容可直接交给 Agent 编译成高质量学术 PPT 与演讲稿。
+> 这个仓库是我们小组的共用文档库：大家先把调研内容按模板填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
 
 ---
 
-## 三阶段工作流
+## 我们怎么配合？（三步走）
+
+1. **一起做调研（Survey）**  
+   每人认领 1 个模块，找代表性论文写精读笔记，放进 `survey/`；顺手把好看的论文原图截到 `assets/figures/`，把 BibTeX 贴进 `references/papers.bib`。
+2. **Agent 直出 PPT**  
+   等大家调研填得差不多了，统一在 `ppt/storyboard.md` 敲定 12 页大纲，直接让 Agent 按 `AGENTS.md` 的规则读仓库出初版 PPT，省掉手搓排版的时间，大家只需核对内容和微调版面。
+3. **准备 Pre & Q&A**  
+   课堂汇报只有 **8 分钟**（展示占 15%，PPT 内容占 25%），但 **7 分钟问答占整整 40%**！所以我们专门留了 `pre/qa-bank.md`，调研时看到容易被老师问倒的点，顺手记进去。
+
+---
+
+## 5 个调研模块 & 分工认领
+
+点开对应文件夹能看到具体的调研问题和对比表，大家可以直接挑感兴趣的认领：
+
+| 模块 | 大概讲什么（人话版） | 文件夹 | 负责人 | 状态 |
+| :--- | :--- | :--- | :---: | :---: |
+| **1. 破题与分层** | 什么才算“真·递归自我改进”？把“改 Prompt / 改代码 / 改训练权重 / 改算法”分清楚 | [`survey/01-framing/`](survey/01-framing/) | `@TBD` | 待认领 |
+| **2. 改代码与工作流** | 模型参数不动，只让 Agent 自己改代码、搭工作流、造工具（如 ADAS / AFlow / Gödel Agent / DGM）能强到什么程度？ | [`survey/02-scaffold-self-mod/`](survey/02-scaffold-self-mod/) | `@TBD` | 待认领 |
+| **3. 改训练与验证闭环** | 加上编译器/单测/沙箱验证器，让它自己出题、自己练、甚至改训练代码（如 Self-Play / Absolute Zero / AlphaEvolve 等） | [`survey/03-training-and-search/`](survey/03-training-and-search/) | `@TBD` | 待认领 |
+| **4. 瓶颈与反方证据** | 为什么现在还没看到“指数起飞”？验证器上限、刷榜作弊（Reward Hacking）、模型坍缩、过拟合评测集 | [`survey/04-bottlenecks-and-critique/`](survey/04-bottlenecks-and-critique/) | `@TBD` | 待认领 |
+| **5. 安全、评测与小组观点** | Agent 自己改代码会不会钻漏洞/失控？怎么评测？以及**我们组最终站什么立场** | [`survey/05-safety-and-thesis/`](survey/05-safety-and-thesis/) | `@TBD` | 待认领 |
+| **统筹 & 直出 PPT** | 控节奏、审合并、跑 Agent 生成 PPT | [`ppt/`](ppt/) | `@1-pluto1` | 进行中 |
+
+---
+
+## 组员怎么提交内容？（不用会 Git 也能交）
+
+- **最省事的做法**：在微信群里发一下你的 GitHub 账号，我把你拉进 Collaborator；之后直接在浏览器里点进对应目录，点右上角 `Add file` 就能新建或修改 Markdown。
+- **单篇论文笔记**：照着 [`survey/_templates/paper-note.md`](survey/_templates/paper-note.md) 复制一份，放到 [`survey/papers/`](survey/papers/) 下，命名成 `2025-论文简称.md`（1 篇论文 1 个文件，大家同时传完全不会撞车）。
+- **详细提交说明**：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+> ⚠️ **两条底线（很重要）**：
+> 1. **必须核对原文**：可以用 AI 帮着找论文、看大意，但**标题、作者、年份和实验数字一定要自己翻原文核对**，别把 AI 编的数字写进去。核对完把笔记最上面的 `verified: false` 改成 `verified: true`，后面出 PPT 的 Agent 只会用核验过的内容。
+> 2. **多写结论和数字，少堆大段字**：笔记尽量简明扼要，方便后面直接变成 PPT 里的图表和要点。
+
+---
+
+## 目录速览
 
 ```text
-Stage 1: Survey（协作调研）          Stage 2: Agent 直出 PPT          Stage 3: Pre & Q&A
-──────────────────────────        ──────────────────────────        ──────────────────────────
-1. 认领模块 & 候选论文              1. 核对 references/ & verified    1. 联排 8 分钟口播（pre/script.md）
-2. 写 survey/papers/*.md            2. 定稿 ppt/storyboard.md         2. 演练 7 分钟高难追问
-3. 汇总各模块 README.md             3. 让 Agent 按 AGENTS.md 直出     3. 结合文献证据打磨 pre/qa-bank.md
-4. 存关键图到 assets/figures/       4. 人工核查数据、引用与版面
+├── survey/
+│   ├── _templates/      # 论文笔记模板 & 模块汇总模板
+│   ├── 01-framing/ ... 05-safety-and-thesis/  # 5 个分工模块
+│   └── papers/          # 大家写的单篇论文精读（一人一篇防冲突）
+├── references/          # reading-list.md（认领表）+ papers.bib（参考文献）
+├── assets/figures/      # 论文好图 / 自绘结构图（放这就能直接上 PPT）
+├── ppt/                 # storyboard.md（12页大纲）+ slides/（Agent 生成的 PPT）
+├── pre/                 # script.md（8分钟口播控时）+ qa-bank.md（7分钟高频问答）
+└── AGENTS.md            # 给 PPT 生成 Agent 看的规则（人工不用管）
 ```
-
----
-
-## 评分拆解与仓库设计映射
-
-| 评分维度 | 权重 | 仓库对应交付 |
-| :--- | :---: | :--- |
-| 主题的前沿性与重要性 | **20%** | `survey/01-framing/`、`ppt/storyboard.md` |
-| PPT 内容与质量（机制、证据、逻辑、图表） | **25%** | `survey/02`–`05`、`survey/papers/`、`assets/figures/`、`ppt/` |
-| 报告表达（8 分钟节奏与理解深度） | **15%** | `pre/script.md` |
-| 问题回答的逻辑性 | **20%** | `pre/qa-bank.md` |
-| 问题回答的完整性与深度 | **20%** | `pre/qa-bank.md` + `survey/04-bottlenecks-and-critique/` |
-
-> **关键提醒**：Q&A 合计占 **40%**，PPT 内容占 **25%**；且课程明确要求**所有引用文献必须真实、准确，AI 辅助生成的内容须人工核实**。因此本仓库所有论文笔记均设 `verified` 核验字段。
-
----
-
-## 仓库目录结构
-
-```text
-.
-├── README.md                        # 本文件：项目总览、分工看板与进度
-├── CONTRIBUTING.md                  # 组员协作与提交指南（支持 GitHub 网页直接提交）
-├── AGENTS.md                        # 下游 PPT 生成 Agent 的读取规范与硬性约束
-├── survey/                          # 【Stage 1】协作调研区
-│   ├── _templates/                  # 论文精读 & 模块汇总模板
-│   ├── 01-framing/                  # 模块 1：问题定义、RSI 分层与判别标准
-│   ├── 02-scaffold-self-mod/        # 模块 2：代码/工具/工作流层自我修改
-│   ├── 03-training-and-search/      # 模块 3：训练闭环、自我博弈与验证器驱动进化
-│   ├── 04-bottlenecks-and-critique/ # 模块 4：核心瓶颈、收敛天花板与反方证据
-│   ├── 05-safety-and-thesis/        # 模块 5：安全性、评测指标与小组核心观点
-│   └── papers/                      # 单篇论文结构化笔记（1 篇 1 文件防冲突）
-├── references/                      # 统一参考文献与核验台账
-│   ├── reading-list.md              # 候选论文认领与核验进度表
-│   └── papers.bib                   # 核验后的标准 BibTeX
-├── assets/figures/                  # PPT 可直接引用的高清原图 / 自绘机制图
-├── ppt/                             # 【Stage 2】Agent 直出 PPT 区
-│   ├── storyboard.md                # 8 分钟（12 页）逐页分镜与素材索引
-│   └── slides/                      # Agent 生成的 PPT 源码与导出成品
-└── pre/                             # 【Stage 3】汇报与答辩区
-    ├── script.md                    # 8 分钟逐页口播稿与时间节点
-    └── qa-bank.md                   # 7 分钟高频追问与深度应答库
-```
-
----
-
-## 小组分工看板（待认领）
-
-> 组员可直接编辑本表格提 PR 认领模块，或在 GitHub Issues 中认领。
-
-| 角色 / 模块 | 对应目录 | 负责人 | 调研状态 | 汇报 / Q&A 分工 |
-| :--- | :--- | :---: | :---: | :--- |
-| 模块 1：问题定义与 RSI 分层框架 | `survey/01-framing/` | `@TBD` | `TODO` | 开场破题 & 定义类 Q&A |
-| 模块 2：代码 / 工作流层自我改进 | `survey/02-scaffold-self-mod/` | `@TBD` | `TODO` | 机制展示 & 架构类 Q&A |
-| 模块 3：训练闭环与验证器驱动进化 | `survey/03-training-and-search/` | `@TBD` | `TODO` | 实验证据 & 算法类 Q&A |
-| 模块 4：核心瓶颈与反方证据 | `survey/04-bottlenecks-and-critique/` | `@TBD` | `TODO` | 批判分析 & 质疑类 Q&A |
-| 模块 5：安全可控、评测与小组观点 | `survey/05-safety-and-thesis/` | `@TBD` | `TODO` | 观点收束 & 前沿类 Q&A |
-| 统筹 & Agent 直出 PPT 编排 | `ppt/`、`AGENTS.md` | `@1-pluto1` | `IN PROGRESS` | 控时与全局兜底 |
-| 文献核验 & Q&A 统稿 | `references/`、`pre/` | `@TBD` | `TODO` | 事实核验与答辩补位 |
-
----
-
-## 快速上手
-
-- **组员提交调研**：请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)（3 分钟上手，支持纯网页提交，无需本地配 Git）。
-- **让 Agent 直出 PPT**：当 `survey/` 各模块与 `ppt/storyboard.md` 就绪后，直接让 Agent 阅读根目录的 [AGENTS.md](AGENTS.md) 并生成 `ppt/slides/`。
