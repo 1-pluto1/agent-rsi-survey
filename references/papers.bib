@@ -2,9 +2,9 @@
 %
 % 规则：
 % 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
-% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 18 篇）。
-% 3. 另收录 6 篇已核验支撑/边界对照文献（总计 24 条，零重复键）。
-% 4. 本文件由 references/_fragments/m1.bib .. m5.bib 汇总归并生成。
+% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 30 篇）。
+% 3. 另收录 5 篇已核验支撑/边界对照文献（总计 35 条，零重复键，横跨 1965–2026.11）。
+% 4. 本文件由 Wave 1 与 Wave 2 核验片段（references/_fragments_w2/m12.bib .. m5.bib）汇总归并生成。
 
 % ==============================================================================
 % Module 1: 问题定义、RSI 理论溯源与四层分层框架 (01-framing)
@@ -57,9 +57,34 @@
   note          = {77 pages, 9 figures, 12 tables, 370 references; arXiv:2507.21046v4}
 }
 
+@article{2026-rsi-survey,
+  author        = {Chen, Mingguang and Wang, Licheng and Qu, Bo},
+  title         = {Recursive Self-Improvement in {AI}: From Bounded Self-Refinement to Autonomous Research Loops},
+  journal       = {arXiv preprint arXiv:2607.07663},
+  year          = {2026},
+  month         = {jul},
+  eprint        = {2607.07663},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2607.07663},
+  note          = {44 pages, 6 figures, 1,250-paper corpus; arXiv:2607.07663v2 (Sep 2026); Corpus/Code: https://github.com/deepgrounding/recursive-self-improvement}
+}
+
 % ==============================================================================
 % Module 2: 代码、工具与工作流层的自我改进 (02-scaffold-self-mod)
 % ==============================================================================
+
+@inproceedings{2024-stop,
+  title         = {Self-Taught Optimizer ({STOP}): Recursively Self-Improving Code Generation},
+  author        = {Zelikman, Eric and Lorch, Eliana and Mackey, Lester and Kalai, Adam Tauman},
+  booktitle     = {First Conference on Language Modeling (COLM)},
+  year          = {2024},
+  eprint        = {2310.02304},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2310.02304},
+  note          = {arXiv:2310.02304v3 (preprint Oct 2023); OpenReview: https://openreview.net/forum?id=46Zgqo4QIU; Code: https://github.com/microsoft/stop}
+}
 
 @inproceedings{2024-adas,
   title     = {Automated Design of Agentic Systems},
@@ -91,6 +116,18 @@
   note      = {arXiv:2410.04444 (preprint Oct 2024)}
 }
 
+@inproceedings{2025-sica,
+  title         = {A Self-Improving Coding Agent},
+  author        = {Robeyns, Maxime and Szummer, Martin and Aitchison, Laurence},
+  booktitle     = {ICLR 2025 Workshop on Scaling Self-Improving Foundation Models (SSI-FM)},
+  year          = {2025},
+  eprint        = {2504.15228},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2504.15228},
+  note          = {ICLR 2025 SSI-FM Workshop Oral; arXiv:2504.15228v2 (May 2025); OpenReview: \url{https://openreview.net/forum?id=rShJCyLsOr}; Code: \url{https://github.com/MaximeRobeyns/self_improving_coding_agent}}
+}
+
 @inproceedings{2025-dgm,
   title     = {Darwin G{\"o}del Machine: Open-Ended Evolution of Self-Improving Agents},
   author    = {Zhang, Jenny and Hu, Shengran and Lu, Cong and Lange, Robert and Clune, Jeff},
@@ -100,14 +137,16 @@
   note      = {ICLR 2026 Poster; arXiv:2505.22954 (preprint May 2025); OpenReview: https://openreview.net/forum?id=pUpzQZTvGY}
 }
 
-% --- Module 2 Supporting Verified Reference ---
-
-@article{2026-hyperagents,
-  title   = {Hyperagents},
-  author  = {Zhang, Jenny and Zhao, Bingchen and Yang, Wannan and Foerster, Jakob and Clune, Jeff and Jiang, Minqi and Devlin, Sam and Shavrina, Tatiana},
-  journal = {arXiv preprint arXiv:2603.19461},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2603.19461}
+@inproceedings{2026-hyperagents,
+  title         = {Hyperagents},
+  author        = {Zhang, Jenny and Zhao, Bingchen and Yang, Wannan and Foerster, Jakob and Clune, Jeff and Jiang, Minqi and Devlin, Sam and Shavrina, Tatiana},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2026},
+  eprint        = {2603.19461},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2603.19461},
+  note          = {NeurIPS 2026 Poster; arXiv:2603.19461v2 (preprint Mar 2026, rev. Nov 2026); OpenReview: https://openreview.net/forum?id=Jdp9fbYYbz; Code: https://github.com/facebookresearch/Hyperagents}
 }
 
 % ==============================================================================
@@ -134,6 +173,15 @@
   url       = {https://arxiv.org/abs/2505.03335}
 }
 
+@inproceedings{2025-seal,
+  title     = {Self-Adapting Language Models},
+  author    = {Zweiger, Adam and Pari, Jyothish and Guo, Han and Aky{\"u}rek, Ekin and Kim, Yoon and Agrawal, Pulkit},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2506.10943},
+  note      = {NeurIPS 2025 Poster; arXiv:2506.10943v2; OpenReview: https://openreview.net/forum?id=JsNUE84Hxi}
+}
+
 @article{2025-alphaevolve,
   title   = {{AlphaEvolve}: A coding agent for scientific and algorithmic discovery},
   author  = {Novikov, Alexander and V{\~u}, Ng{\^a}n and Eisenberger, Marvin and Dupont, Emilien and Huang, Po-Sen and Wagner, Adam Zsolt and Shirobokov, Sergey and Kozlovskii, Borislav and Ruiz, Francisco J. R. and Mehrabian, Abbas and Kumar, M. Pawan and See, Abigail and Chaudhuri, Swarat and Holland, George and Davies, Alex and Nowozin, Sebastian and Kohli, Pushmeet and Balog, Matej},
@@ -143,6 +191,15 @@
   url     = {https://arxiv.org/abs/2506.13131}
 }
 
+@inproceedings{2025-shinkaevolve,
+  title     = {{ShinkaEvolve}: Towards Open-Ended And Sample-Efficient Program Evolution},
+  author    = {Lange, Robert Tjarko and Imajuku, Yuki and Cetin, Edoardo},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2509.19349},
+  note      = {ICLR 2026 Poster; arXiv:2509.19349 (preprint Sep 2025); OpenReview: https://openreview.net/forum?id=lKEdGCoDNC}
+}
+
 @inproceedings{2026-self-play-swe-rl,
   title     = {Toward Training Superintelligent Software Agents through Self-Play {SWE-RL}},
   author    = {Wei, Yuxiang and Sun, Zhiqing and McMilin, Emily and Gehring, Jonas and Zhang, David and Synnaeve, Gabriel and Fried, Daniel and Zhang, Lingming and Wang, Sida},
@@ -150,6 +207,15 @@
   year      = {2026},
   note      = {arXiv:2512.18552},
   url       = {https://arxiv.org/abs/2512.18552}
+}
+
+@article{2025-ai-scientist-v2,
+  title   = {The {AI} Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search},
+  author  = {Yamada, Yutaro and Lange, Robert Tjarko and Lu, Cong and Hu, Shengran and Lu, Chris and Foerster, Jakob and Clune, Jeff and Ha, David},
+  journal = {arXiv preprint arXiv:2504.08066},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2504.08066},
+  note    = {Open-source code: https://github.com/SakanaAI/AI-Scientist-v2; blind peer-review study at ICLR 2025 ICBINB Workshop}
 }
 
 % ==============================================================================
@@ -195,6 +261,30 @@
   url       = {https://arxiv.org/abs/2503.11926}
 }
 
+@inproceedings{2025-misevolution,
+  title         = {Your Agent May Misevolve: Emergent Risks in Self-evolving {LLM} Agents},
+  author        = {Shao, Shuai and Ren, Qihan and Qian, Chen and Wei, Boyi and Guo, Dadi and Yang, Jingyi and Song, Xinhao and Zhang, Linfeng and Zhang, Weinan and Liu, Dongrui and Shao, Jing},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2509.26354},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2509.26354},
+  note          = {ICLR 2026 Poster; arXiv:2509.26354v2 (preprint Sep 2025, updated Mar 2026); OpenReview: https://openreview.net/forum?id=Fd1jgQQW28}
+}
+
+@article{2026-self-evo-backfires,
+  title         = {When Self-Evolution Backfires: Pre-Commit Gating against Skill Contamination in {LLM} Agents},
+  author        = {Shang, Linfang and Xu, Ming and Sun, Yiding and Xia, Tianle and Hu, Lingxiang and Xu, Lan and Zheng, Ning},
+  journal       = {arXiv preprint arXiv:2608.05810},
+  year          = {2026},
+  eprint        = {2608.05810},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2608.05810},
+  note          = {Tencent; arXiv:2608.05810v2 (preprint Aug 2026, updated Sep 2026)}
+}
+
 % --- Module 4 Supporting & Counter-Nuance Verified References ---
 
 @inproceedings{2024-model-collapse-accumulation,
@@ -233,6 +323,18 @@
   url           = {https://arxiv.org/abs/2411.15114}
 }
 
+@inproceedings{2025-metr-time-horizon,
+  title         = {Measuring {AI} Ability to Complete Long Software Tasks},
+  author        = {Kwa, Thomas and West, Ben and Becker, Joel and Deng, Amy and Garcia, Katharyn and Hasin, Max and Jawhar, Sami and Kinniment, Megan and Rush, Nate and Von Arx, Sydney and Bloom, Ryan and Broadley, Thomas and Du, Haoxing and Goodrich, Brian and Jurkovic, Nikola and Miles, Luke Harold and Nix, Seraphina and Lin, Tao and Painter, Chris and Parikh, Neev and Rein, David and Sato, Lucas Jun Koba and Wijk, Hjalmar and Ziegler, Daniel M. and Barnes, Elizabeth and Chan, Lawrence},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2025},
+  eprint        = {2503.14499},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2503.14499},
+  note          = {arXiv:2503.14499v4 (v1 preprint Mar 2025; NeurIPS 2025 camera-ready)}
+}
+
 @inproceedings{2025-paperbench,
   title         = {{PaperBench}: Evaluating {AI}'s Ability to Replicate {AI} Research},
   author        = {Starace, Giulio and Jaffe, Oliver and Sherburn, Dane and Aung, James and Chan, Jun Shern and Maksin, Leon and Dias, Rachel and Mays, Evan and Kinsella, Benjamin and Thompson, Wyatt and Heidecke, Johannes and Glaese, Amelia and Patwardhan, Tejal},
@@ -242,6 +344,30 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2504.01848}
+}
+
+@inproceedings{2025-mlr-bench,
+  title         = {{MLR-Bench}: Evaluating {AI} Agents on Open-Ended Machine Learning Research},
+  author        = {Chen, Hui and Xiong, Miao and Lu, Yujie and Han, Wei and Deng, Ailin and He, Yufei and Wu, Jiaying and Li, Yibo and Liu, Yue and Hooi, Bryan},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  year          = {2025},
+  eprint        = {2505.19955},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2505.19955},
+  note          = {arXiv:2505.19955v3 (49 pages, 9 figures)}
+}
+
+@misc{2026-selfimprove-bench,
+  title         = {{SelfImprove-Bench}: Evaluating Generalization in Self-Improving Agents},
+  author        = {Xu, Bangrui and Yang, Jie and Chen, Sidi and Zhou, Xuanhe and Qiu, Jiantao and Yang, Qianyu and Wang, Zijie and Wu, Fan and Wen, Zhoufutu},
+  year          = {2026},
+  month         = {nov},
+  howpublished  = {arXiv preprint arXiv:2611.02797},
+  eprint        = {2611.02797},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.02797}
 }
 
 @misc{2025-agent-hacking-safety,

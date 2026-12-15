@@ -8,9 +8,9 @@
 
 ## 1. 核心结论（定稿，供 PPT 直出）
 
-- **判断 1（当前阶段定位）**：今天“让 Agent 自己写代码改自己”的主流实践，绝大多数仍处于**外置演化器 $f$ 固定、修改范围局限于上下文与代码外壳（L1–L2）的“原型自演化（Proto-Evolution）”或强可验证域局部爬坡（L3）**，尚未进入 Good (1965) / Schmidhuber (2007) 意义上的完全自指递归自我改进（L4）。
-- **判断 2（真伪 RSI 的数学分界）**：在当代自演化形式化框架 $\Pi_{j+1} = f(\Pi_j, \tau_j, r_j)$（Gao et al., TMLR 2026）中，**普通迭代优化只改系统实例 $\Pi$ 而保持改进器 $f$ 固定**；**真正的 RSI 必须满足自指条件 $f \in \Pi$**（如 Gödel Machine 将证明搜索器纳入可重写软件 $p$），使“改进自身的能力”本身随迭代持续变强。
-- **判断 3（三条可操作硬判据）**：区分“普通优化 / Test-time Search”与“真 RSI”，不看它是否“改了自己的代码”，而看是否同时通过以下 3 项检验：**① 元能力自指改进（改“改进器”而非仅改“解题器”）；② 跨代非饱和增益（多轮增益不迅速平台化或坍缩）；③ 跨分布外推与固定预算效率（OOD 有效迁移，而非过拟合固定评测集或靠算力堆砌）**。
+- **判断 1（当前阶段定位）**：今天“让 Agent 自己写代码改自己”的主流实践，绝大多数仍处于**外置演化器 $f$ 固定、修改范围局限于上下文与代码外壳（L1–L2）的“原型自演化（Proto-Evolution）” / “有界自精炼（Bounded Self-Refinement）”**，或强可验证域的局部爬坡（L3）；即便 2026 年前沿工作（如 **Hyperagents / DGM-H**）开始把 Meta Agent 纳入可编辑代码以叩击 $f \in \Pi$，仍受制于冻结基座、固定评估器与数百轮内平台期，尚未进入 Good (1965) / Schmidhuber (2007) 意义上的无界递归自我改进（L4）。
+- **判断 2（真伪 RSI 的数学与验证双分界）**：在自演化形式化框架 $\Pi_{j+1} = f(\Pi_j, \tau_j, r_j)$（Gao et al., TMLR 2026）中，**普通迭代优化只改系统实例 $\Pi$ 而保持改进器 $f$ 固定**；**真正的 RSI 必须满足自指条件 $f \in \Pi$**（如 Gödel Machine 将证明搜索器纳入可重写软件 $p$）。同时，Chen et al. (`arXiv:2607.07663`, 1,250 篇综述) 从验证视角补充了第二道硬分界：**有界自精炼**在固定外部评估器下收敛，而**开放式 RSI** 要求在无固定外部锚点下协同演进评估标准（`Self-Evaluation × Closed Loop`）且不落入自确认环路、坍缩或框架锁定（Frame Lock-in）。
+- **判断 3（三条可操作硬判据）**：区分“普通优化 / Test-time Search / 有界自精炼”与“真 RSI”，不看它是否“改了自己的代码”，而看是否同时通过以下 3 项检验：**① 元能力自指改进（改“改进器”而非仅改“解题器”，如 Hyperagents 检验跨领域 Meta 迁移）；② 跨代非饱和增益（多轮增益不迅速平台化或坍缩）；③ 跨分布外推与固定预算效率（OOD 有效迁移且突破固定验证/框架锁定，而非过拟合固定评测集或靠算力堆砌）**。
 
 ---
 
@@ -21,6 +21,7 @@
 | **概念奠基（1965）** | Good (1965), *Speculations Concerning the First Ultraintelligent Machine* | 提出“智能爆炸”三段论：超越人类一切智力活动的机器将设计更优机器，成为人类最后一项发明（附控制前提） | 无形式验证器；默认跨过通用人类设计阈值 | 隐含“通用能力超人 + 非饱和正反馈”强前提；其“20 世纪内实现”预测已被证伪 |
 | **形式基准（2007）** | Schmidhuber (2007 / arXiv:cs/0309048), *Gödel Machines* | 软件 $p$ 完全自指（含证明搜索器），仅当证明目标定理 $u(\text{switch}=1)>u(\text{switch}=0)$ 时重写自身；**Theorem 4.1 证全局最优**，折叠所有元层级 | 一致公理系统 $\mathcal{A}$ 下的**形式化数学证明** | 受 Gödel 不完备性、Rice 不可判定性与开放环境公理化死结制约，现实中不可直接运行 |
 | **当代实证（2025–2026）** | Gao et al. (TMLR 2026 / arXiv:2507.21046), *A Survey of Self-Evolving Agents* | 梳理 370 篇文献，定义 $\Pi=(\Gamma,\{\psi_i\},\{C_i\},\{\mathcal{W}_i\})$ 与演化映射 $\Pi_{j+1}=f(\Pi_j,\tau_j,r_j)$，按 **What / When / How / Where** 分类 | **经验验证 / 外部执行器 / LLM 反馈**（放弃形式证明） | 绝大多数方法保持 $f$ 固定、评测按回合重置；同一方法在不同基座间差距巨大（SWE 18.7% vs 60.0%），且存在 18× Token 成本差与安全漂移 |
+| **验证与闭环全景（2026）** | Chen et al. (`arXiv:2607.07663`, Jul/Sep 2026), *Recursive Self-Improvement in AI* | 梳理 2024–2026 年 **1,250 篇**论文（74% 发于 2026），按 **改进对象（含独立一等柱 Self-Evaluation）× 闭环自治度** 切分“有界自精炼 vs. 开放式 RSI” | **四级验证层级**：形式验证器 > 执行反馈 > 学习型评委 > 内在信号（实证强度严格跟随此层级） | 大多数论文挤在 Human-on-the-loop；违背层级引发自确认环路、分布/多样性坍缩与**框架锁定（Frame Lock-in）**；基础理论与安全仅占 **60/1,250（4.8%）** |
 
 ---
 
@@ -31,11 +32,11 @@
 | 层级 | 修改对象（对应 $\Pi$ 符号） | 典型闭环与代表范式 | 改进器 $f$ 是否可自改？ | 能否突破基座模型能力天花板？ | 核心瓶颈与对应调研模块 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **L1 提示与记忆层** | 上下文 $\{C_i\}$：System Prompt、Reflection、Episodic/Semantic Memory | Intra-test 试错 → 文本反思 → 写入记忆/改提示（如 Reflexion、Learn-by-Interact） | 否（$f$ 固定） | **否**：参数完全冻结，受限于基座先验与上下文窗口（且易引发记忆 Token 雪球效应） | 上下文膨胀、错误记忆固化与部署期 Reward Hacking（本模块对照） |
-| **L2 代码与工作流层** | 工具 $\{\mathcal{W}_i\}$ 与编排/代码外壳 $\Gamma$：Agent 代码库、工具集、Multi-Agent 拓扑 | 改代码/搜索工作流 → 沙箱跑评测 → 归档择优（如 ADAS、AFlow、Gödel Agent、DGM） | **部分触及**（可改自身代码，但基座权重固定） | **局部突破任务表现，未突破基座认知上限**：可大幅释放潜能，但改代码与评估仍受冻结基座制约 | 冻结权重天花板、评测集过拟合与高搜索成本（`02-scaffold-self-mod`） |
+| **L2 代码与工作流层** | 工具 $\{\mathcal{W}_i\}$ 与编排/代码外壳 $\Gamma$：Agent 代码库、工具集、Multi-Agent 拓扑乃至可编辑 Meta Agent 代码 | 改代码/搜索工作流 → 沙箱跑评测 → 归档择优（STOP、ADAS、AFlow、Gödel Agent、SICA、DGM；最新 **Hyperagents / DGM-H** 将 Meta Agent 纳入可编辑代码） | **部分触及 → 局部可改**（DGM-H 首次实现可跨领域迁移的可编辑 Meta Agent，但外层评估器与基座权重仍固定） | **局部突破任务表现，未突破基座认知上限**：可大幅释放工程潜能，但面对强推理模型现框架饱和（SICA），且数百轮内仍平台化（DGM-H App. F） | 冻结权重天花板、评测集过拟合、高搜索成本与外层固定评估器（`02-scaffold-self-mod`） |
 | **L3 数据与权重闭环层** | 模型参数 $\{\psi_i\}$ 及训练/底层算子管线：合成数据、自博弈课程、RL 策略与奖励 | 自出题/自博弈 → 外部验证器筛选 → SFT/RL 更新权重（如 STaR、WebRL、Absolute Zero、Self-Play SWE-RL；另含 AlphaEvolve 等以冻结模型进化底层训练算子的 L2.5→间接 L3 闭环） | 否 / 弱耦合（训练算法多固定） | **在强可验证域可实质抬升能力**：可改变权重分布（如 WebRL 使弱基座从 4.8% 升至 42.4%） | 强依赖外部验证器覆盖面、Pass@k 探索上限与合成数据坍缩（`03-training-and-search`） |
 | **L4 架构与元改进层（强 RSI）** | 底层学习算法、模型架构与**改进机制 $f$ 本身**（满足 $f \in \Pi$） | 改进“如何改进自己”的算法/证明器/训练架构 → 跨代持续加速（理论原型：Good 1965；Schmidhuber 2007） | **是（完全自指）** | **理论上无固定基座天花板**（仅受物理算力、可计算性与可证性限制） | 开放域公理化与验证器死结、收益递减与失控对齐风险（`04` & `05`） |
 
-> **汇报主线标注**：当前（2024–2026）研究与工程主战场集中在 **L2（代码/工作流自改）** 与 **L3（可验证数据/权重闭环）**；从 L2/L3 迈向 L4 之间横亘着“验证器天花板”与“元改进自指”两道断层。
+> **汇报主线标注**：当前（2024–2026）研究与工程主战场集中在 **L2（代码/工作流自改，已推进到 Hyperagents 的可编辑 Meta Agent）** 与 **L3（可验证数据/权重闭环）**；对照 Chen et al. (`arXiv:2607.07663`) 的二维分类与验证层级，二者整体仍属 **Human-on-the-loop 的“有界自精炼”**（偏向过程级 CapEx 工具箱积累而非无界智能爆炸），从 L2/L3 迈向 L4 之间横亘着**“验证器天花板（含方向设定/框架锁定）”与“算力/坍缩/安全约束”**两道硬断层。
 
 ---
 
@@ -63,12 +64,12 @@
 - **断言式标题**：**“会改自己代码”≠ 递归自我改进：关键看改进器本身能否持续变强**
 - **≤3 条上屏核心要点**：
   1. **理论源头**：Good (1965) 提出“机器设计更优机器”的智能爆炸；Schmidhuber (2007) 用完全自指 Gödel Machine 证明形式化全局最优。
-  2. **现实落差**：当代自演化 Agent 多满足 $\Pi_{j+1}=f(\Pi_j,\tau_j,r_j)$（$f$ 固定），用经验评测替代形式证明（Gao et al., TMLR 2026）。
-  3. **三条硬判据**：是否**改了改进器本身**（$f\in\Pi$）？多代收益是否**不饱和**？增益能否 **OOD 泛化**且算力可控？
+  2. **现实落差**：当代自演化 Agent 多满足 $\Pi_{j+1}=f(\Pi_j,\tau_j,r_j)$（$f$ 固定，Gao et al., TMLR 2026），1,250 篇文献绝大多数停在**固定外部验证器下的有界自精炼**（Chen et al., `arXiv:2607.07663`）。
+  3. **三条硬判据**：是否**改了改进器本身**（$f\in\Pi$，如 Hyperagents 的可迁移元认知自改）？多代收益是否**不饱和**？增益能否 **OOD 泛化**且突破框架锁定与算力约束？
 - **推荐视觉（左右对照矢量图）**：
-  - **左图（普通优化 / Proto-Evolution）**：固定外部优化器 $f$ 不断微调 $\Pi_1 \to \Pi_2 \to \Pi_3$，右侧配一条迅速贴近虚线天花板（Base Model / Verifier Ceiling）的饱和曲线。
-  - **右图（True RSI / Self-Referential）**：虚线框将改进器 $f$ 包进 $\Pi$ 内部（$f \in \Pi$），形成“解题能力 ↑ $\leftrightarrow$ 改进能力 ↑”双环正反馈，配持续爬坡曲线（标注“理论理想，现实受阻于验证器与不完备性”）。
-- **页脚核验出处**：`Good (1965); Schmidhuber (2007); Gao et al., TMLR 2026`
+  - **左图（普通优化 / 有界自精炼）**：固定外部优化器 $f$ 与固定验证器不断微调 $\Pi_1 \to \Pi_2 \to \Pi_3$，右侧配一条迅速贴近虚线天花板（Base Model / Verifier Ceiling）的饱和曲线。
+  - **右图（True RSI / Self-Referential）**：虚线框将改进器 $f$ 包进 $\Pi$ 内部（$f \in \Pi$），形成“解题能力 ↑ $\leftrightarrow$ 改进能力 ↑”双环正反馈，配持续爬坡曲线（标注“Hyperagents 已触及可编辑 $f$，但仍受阻于冻结基座、验证层级与框架锁定”）。
+- **页脚核验出处**：`Good (1965); Schmidhuber (2007); Gao et al., TMLR 2026; Chen et al., arXiv:2607.07663`
 
 ### Slide 3（P3，建议 `0:40`）：RSI 四层谱系（L1 → L4）
 - **断言式标题**：**把“Agent 改自己”拆成四层（L1→L4）：今天主战场在 L2–L3，距 L4 仍有断层**
@@ -90,6 +91,7 @@
 | `1965-good-ultraintelligent` | *Speculations Concerning the First Ultraintelligent Machine* | *Advances in Computers* Vol. 6, 1965 (Crossref 1966) | [1965-good-ultraintelligent.md](../papers/1965-good-ultraintelligent.md) | `VERIFIED` |
 | `2007-schmidhuber-godel-machine` | *Gödel Machines: Fully Self-Referential Optimal Universal Self-Improvers* | Springer AGI 2007 / arXiv:cs/0309048 | [2007-schmidhuber-godel-machine.md](../papers/2007-schmidhuber-godel-machine.md) | `VERIFIED` |
 | `2026-self-evolving-agents-survey` | *A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence* | TMLR (01/2026) / arXiv:2507.21046 | [2026-self-evolving-agents-survey.md](../papers/2026-self-evolving-agents-survey.md) | `VERIFIED` |
+| `2026-rsi-survey` | *Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops* | arXiv:2607.07663 (Jul/Sep 2026) | [2026-rsi-survey.md](../papers/2026-rsi-survey.md) | `VERIFIED` |
 
 ---
 
@@ -97,7 +99,7 @@
 
 1. **Q：为什么把“改 Prompt/Memory（L1）”和“改代码外壳（L2）”分开？Prompt 本质上不也是自然语言代码吗？**
    - **A**：二者在**表达力与验证闭环**上存在质变。L1（Context $\{C_i\}$）仅在冻结 LLM 推理时软性引导输出，受上下文长度与记忆噪声制约（Gao et al. Table 5 指出记忆膨胀会触发 Token 雪球效应）；L2（Code/Workflow $\Gamma, \mathcal{W}$）则引入了**图灵完备的控制流、外部工具编排与确定性代码执行**，能把搜索、重试、校验固化为可执行结构，显著拉高同一基座的任务表现——但两者共同的天花板在于底层权重 $\{\psi_i\}$ 仍被冻结。
-2. **Q：如果一个 L2 Agent 修改了自己用来“改代码”的脚本（如 DGM / Gödel Agent），这算不算满足了你们说的 $f \in \Pi$？**
-   - **A**：这是**形式上触及自指、实质上尚未跨过真 RSI 阈值**的典型案例。虽然代码层面允许修改自身编辑工具，但驱动“提出修改思路”与“定位缺陷”的核心认知引擎仍是**冻结的基座 LLM 权重 $\{\psi_i\}$**，而且缺少 Schmidhuber 式的形式证明门控；因此其改进能力仍受基座上限与验证器质量束缚，需要在后续模块（P5 & P8–P9）用实验证据检验它是否真正实现跨代不饱和与 OOD 迁移。
+2. **Q：如果一个 L2 Agent 修改了自己用来“改代码”的脚本（如 DGM / Gödel Agent / 2026 年的 Hyperagents），这算不算满足了你们说的 $f \in \Pi$？**
+   - **A**：需要区分“代码表面可改”与“完整自指递归”。DGM 与 Gödel Agent 仍受限于外层固定元逻辑或编码域同构；2026 年的 **Hyperagents（DGM-H, `arXiv:2603.19461`）** 确实把 $f \in \Pi$ 向前推进了一大步——将 Task Agent 与 Meta Agent 合并为单个可编辑程序，并首次通过消融实证“仅迁移演化出的 Meta Agent 即可在全新 IMO 批改域带来 `+0.620` 增益”。但即便如此，其底层推理引擎仍是冻结闭源 FM、外部评估器与任务集仍固定，且论文 Appendix F 明确报告性能在数百轮内进入平台期。因此它证明了**可编辑 $f$ 的工程可行性**，但尚未突破验证器与冻结权重天花板。
 3. **Q：你们提出的三条“真 RSI”判据是不是定得太苛刻了？那是不是几乎所有现有工作都被否定了？**
-   - **A**：这不是为了否定现有工作的工程价值，而是为了**防止把“自动调参/工作流搜索”夸大成“智能爆炸”**。正如 Gao et al. (TMLR 2026) 在 370 篇文献综述中明确区分“原型演化（proto-evolution）”与“强自演化”，区分 L1–L4 的价值在于精准回答课程命题：条件性的局部自我进化（L2/L3）已经发生且极具实用价值，但无界递归自我改进（L4）的真正卡点不在“会不会写代码”，而在验证器、泛化与安全边界。
+   - **A**：这不是为了否定现有工作的工程价值，而是为了**防止把“有界自精炼 / 工作流搜索”夸大成“智能爆炸”**。正如 Gao et al. (TMLR 2026) 区分“原型演化”与“强自演化”、Chen et al. (`arXiv:2607.07663`, 1,250 篇综述) 区分 **Bounded Self-Refinement（工程已成功、属过程级 CapEx 积累）** 与 **Open-Ended RSI**，精准划界才能直击核心：条件性的局部自我进化（L2/L3）已经发生且极具实用价值，但无界递归自我改进（L4）的真正卡点不在“会不会写代码”，而在四级验证层级、方向设定/框架锁定与安全治理边界。
