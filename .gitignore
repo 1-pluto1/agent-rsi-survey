@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python / Node build artifacts (keep final slides under ppt/slides/)
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+dist/
+.cache/
+
+# Temporary scratch & raw paper PDFs (avoid bloating git with large PDFs)
+tmp/
+*.tmp
+references/pdfs/
