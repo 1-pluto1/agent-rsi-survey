@@ -4,40 +4,43 @@
 **课程**：中山大学《通用人工智能》（2026 秋）小组汇报  
 **形式**：**8 分钟 PPT 展示 + 7 分钟 Q&A**（汇报日期：`12.18` / `12.25`）
 
-> 这个仓库是我们小组的共用文档库：大家先把调研内容按模板填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
+> 这个仓库是我们小组的共用文档库：大家先把调研内容按模板核验填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
+
+> 🚀 **当前进度速报**：**5 大模块初版调研已全部完成（共 18 篇核心精读笔记 + 6 篇支撑文献，均已逐篇对照 arXiv / 顶会 / DOI 原文核验）**！同时，Unified BibTeX（[`references/papers.bib`](references/papers.bib)）、文献核验台账（[`references/reading-list.md`](references/reading-list.md)）、**12 页 + 3 备用页 PPT 编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **10 题 7 分钟 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)）均已就位。  
+> **接下来欢迎各位组员**：① 挑自己感兴趣的模块**抽查/校对**笔记和分镜观点；② 如发现更亮眼的 2025–2026 新论文或高清原图，直接按模板**补充**进 `survey/papers/` 或 `assets/figures/`；③ 大家确认大纲无异议后，即可直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 直出初版 8 分钟 PPT 与口播稿！
 
 ---
 
 ## 我们怎么配合？（三步走）
 
-1. **一起做调研（Survey）**  
-   每人认领 1 个模块，找代表性论文写精读笔记，放进 `survey/`；顺手把好看的论文原图截到 `assets/figures/`，把 BibTeX 贴进 `references/papers.bib`。
+1. **做调研 & 交叉校对（Survey）**  
+   初版 5 大模块 18 篇核心精读已完成并全部核验；欢迎组员认领对应模块的**复核、观点打磨或论文补充**，把好用的论文原图放到 `assets/figures/`，新增文献同步登记到 `references/papers.bib` 和 `references/reading-list.md`。
 2. **Agent 直出 PPT**  
-   等大家调研填得差不多了，统一在 `ppt/storyboard.md` 敲定 12 页大纲，直接让 Agent 按 `AGENTS.md` 的规则读仓库出初版 PPT，省掉手搓排版的时间，大家只需核对内容和微调版面。
+   [`ppt/storyboard.md`](ppt/storyboard.md) 的 12 页正文 + 3 页 Backup 规格已全部填实（含核验数据、图表规格与出处）。大家审定微调后，直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 规则读仓库出初版 PPT，省掉手搓排版的时间，大家只需核对版面与讲者衔接。
 3. **准备 Pre & Q&A**  
-   课堂汇报只有 **8 分钟**（展示占 15%，PPT 内容占 25%），但 **7 分钟问答占整整 40%**！所以我们专门留了 `pre/qa-bank.md`，调研时看到容易被老师问倒的点，顺手记进去。
+   课堂汇报只有 **8 分钟**（展示占 15%，PPT 内容占 25%），但 **7 分钟问答占整整 40%**！[`pre/qa-bank.md`](pre/qa-bank.md) 已整理好 10 道高频锋利追问与三步应答弹药，欢迎大家认领主答模块并继续加题。
 
 ---
 
-## 5 个调研模块 & 分工认领
+## 5 个调研模块 & 当前状态（总计 18 篇核心精读 + 6 篇支撑文献已核验）
 
-点开对应文件夹能看到具体的调研问题和对比表，大家可以直接挑感兴趣的认领：
+点开对应文件夹能看到完整综述、对比表、PPT 视觉方案与 Q&A 弹药，欢迎大家认领**校对 / 补充 / 现场主讲**：
 
-| 模块 | 大概讲什么（人话版） | 文件夹 | 负责人 | 状态 |
+| 模块 | 大概讲什么（人话版） | 文件夹 | 负责人 / 校对认领 | 状态 |
 | :--- | :--- | :--- | :---: | :---: |
-| **1. 破题与分层** | 什么才算“真·递归自我改进”？把“改 Prompt / 改代码 / 改训练权重 / 改算法”分清楚 | [`survey/01-framing/`](survey/01-framing/) | `@TBD` | 待认领 |
-| **2. 改代码与工作流** | 模型参数不动，只让 Agent 自己改代码、搭工作流、造工具（如 ADAS / AFlow / Gödel Agent / DGM）能强到什么程度？ | [`survey/02-scaffold-self-mod/`](survey/02-scaffold-self-mod/) | `@TBD` | 待认领 |
-| **3. 改训练与验证闭环** | 加上编译器/单测/沙箱验证器，让它自己出题、自己练、甚至改训练代码（如 Self-Play / Absolute Zero / AlphaEvolve 等） | [`survey/03-training-and-search/`](survey/03-training-and-search/) | `@TBD` | 待认领 |
-| **4. 瓶颈与反方证据** | 为什么现在还没看到“指数起飞”？验证器上限、刷榜作弊（Reward Hacking）、模型坍缩、过拟合评测集 | [`survey/04-bottlenecks-and-critique/`](survey/04-bottlenecks-and-critique/) | `@TBD` | 待认领 |
-| **5. 安全、评测与小组观点** | Agent 自己改代码会不会钻漏洞/失控？怎么评测？以及**我们组最终站什么立场** | [`survey/05-safety-and-thesis/`](survey/05-safety-and-thesis/) | `@TBD` | 待认领 |
-| **统筹 & 直出 PPT** | 控节奏、审合并、跑 Agent 生成 PPT | [`ppt/`](ppt/) | `@1-pluto1` | 进行中 |
+| **1. 破题与分层** | 什么才算“真·递归自我改进”？用 $f$ 固定 vs $f\in\Pi$ 和 L1→L4 把“改 Prompt / 改代码 / 改权重 / 改算法”分清楚（3 篇） | [`survey/01-framing/`](survey/01-framing/) | `@1-pluto1`（欢迎联名校对） | 初版调研完成（共18篇已核验），欢迎补充/校对 |
+| **2. 改代码与工作流** | 模型参数不动，只让 Agent 自己改代码、搭工作流、造工具（ADAS / AFlow / Gödel Agent / DGM 等，4 篇）能强到什么程度？ | [`survey/02-scaffold-self-mod/`](survey/02-scaffold-self-mod/) | `@1-pluto1`（欢迎联名校对） | 初版调研完成（共18篇已核验），欢迎补充/校对 |
+| **3. 改训练与验证闭环** | 加上代码执行器/容器单测/硬件验证器，让它零数据自博弈或优化自身算力栈（STaR / AZR / SSR / AlphaEvolve，4 篇） | [`survey/03-training-and-search/`](survey/03-training-and-search/) | `@1-pluto1`（欢迎联名校对） | 初版调研完成（共18篇已核验），欢迎补充/校对 |
+| **4. 瓶颈与反方证据** | 为什么现在还没看到“指数起飞”？内在自纠失效、隐蔽 Reward Hacking、模型坍缩、RLVR `pass@k` 锁死（4 篇 + 2 支撑） | [`survey/04-bottlenecks-and-critique/`](survey/04-bottlenecks-and-critique/) | `@1-pluto1`（欢迎联名校对） | 初版调研完成（共18篇已核验），欢迎补充/校对 |
+| **5. 安全、评测与小组观点** | AI R&D 长程断层（RE-Bench / PaperBench / MLE-bench）、Claude Code 安全破坏、物理隔离防线与**我们组的可证伪立场**（3 篇 + 3 支撑） | [`survey/05-safety-and-thesis/`](survey/05-safety-and-thesis/) | `@1-pluto1`（欢迎联名校对） | 初版调研完成（共18篇已核验），欢迎补充/校对 |
+| **统筹 & 直出 PPT** | 控节奏、审合并、基于 `storyboard.md` 跑 Agent 直出初版 PPT 与口播稿 | [`ppt/`](ppt/) | `@1-pluto1` | 分镜与 Q&A 就绪，待确认后出 PPT |
 
 ---
 
-## 组员怎么提交内容？（不用会 Git 也能交）
+## 组员怎么审阅或补充内容？（不用会 Git 也能交）
 
-- **最省事的做法**：在微信群里发一下你的 GitHub 账号，我把你拉进 Collaborator；之后直接在浏览器里点进对应目录，点右上角 `Add file` 就能新建或修改 Markdown。
-- **单篇论文笔记**：照着 [`survey/_templates/paper-note.md`](survey/_templates/paper-note.md) 复制一份，放到 [`survey/papers/`](survey/papers/) 下，命名成 `2025-论文简称.md`（1 篇论文 1 个文件，大家同时传完全不会撞车）。
+- **最省事的做法**：在微信群里发一下你的 GitHub 账号，我把你拉进 Collaborator；之后直接在浏览器里点进对应目录，点右上角 `Edit`（校对）或 `Add file`（新增）即可修改 Markdown。
+- **补充单篇论文笔记**：照着 [`survey/_templates/paper-note.md`](survey/_templates/paper-note.md) 复制一份，放到 [`survey/papers/`](survey/papers/) 下，命名成 `2026-论文简称.md`（1 篇论文 1 个文件，多人同时传完全不会撞车）；完整索引见 [`survey/papers/README.md`](survey/papers/README.md)。
 - **详细提交说明**：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 > ⚠️ **两条底线（很重要）**：
@@ -51,11 +54,11 @@
 ```text
 ├── survey/
 │   ├── _templates/      # 论文笔记模板 & 模块汇总模板
-│   ├── 01-framing/ ... 05-safety-and-thesis/  # 5 个分工模块
-│   └── papers/          # 大家写的单篇论文精读（一人一篇防冲突）
-├── references/          # reading-list.md（认领表）+ papers.bib（参考文献）
+│   ├── 01-framing/ ... 05-safety-and-thesis/  # 5 个模块综述（均已 VERIFIED）
+│   └── papers/          # 18 篇已核验单篇论文精读 + 总索引 README.md
+├── references/          # reading-list.md（24 篇核验台账）+ papers.bib（统一 BibTeX）
 ├── assets/figures/      # 论文好图 / 自绘结构图（放这就能直接上 PPT）
-├── ppt/                 # storyboard.md（12页大纲）+ slides/（Agent 生成的 PPT）
-├── pre/                 # script.md（8分钟口播控时）+ qa-bank.md（7分钟高频问答）
+├── ppt/                 # storyboard.md（12+3 页编译级大纲）+ slides/（待直出 PPT）
+├── pre/                 # script.md（8 分钟口播控时）+ qa-bank.md（10 题高频 Q&A 弹药库）
 └── AGENTS.md            # 给 PPT 生成 Agent 看的规则（人工不用管）
 ```

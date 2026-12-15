@@ -1,15 +1,292 @@
-% Unified Bibliography for agent-rsi-survey
+% Unified Verified Bibliography for agent-rsi-survey
 %
 % 规则：
-% 1. 只收录已通过原文（arXiv / OpenReview / IEEE / ACM / 官方主页）核验的真实 BibTeX 条目。
-% 2. Citation key 与 survey/papers/YYYY-ShortName.md 的 id 保持一致。
-% 3. 禁止直接粘贴未核验的 LLM 生成 BibTeX。
-%
-% 示例格式：
-% @inproceedings{2025-example,
-%   title     = {Verified Paper Title},
-%   author    = {Last, First and Second, Author},
-%   booktitle = {International Conference on Learning Representations (ICLR)},
-%   year      = {2025},
-%   url       = {https://arxiv.org/abs/XXXX.XXXXX}
-% }
+% 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
+% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 18 篇）。
+% 3. 另收录 6 篇已核验支撑/边界对照文献（总计 24 条，零重复键）。
+% 4. 本文件由 references/_fragments/m1.bib .. m5.bib 汇总归并生成。
+
+% ==============================================================================
+% Module 1: 问题定义、RSI 理论溯源与四层分层框架 (01-framing)
+% ==============================================================================
+
+@incollection{1965-good-ultraintelligent,
+  author    = {Good, Irving John},
+  title     = {Speculations Concerning the First Ultraintelligent Machine},
+  booktitle = {Advances in Computers},
+  editor    = {Alt, Franz L. and Rubinoff, Morris},
+  volume    = {6},
+  pages     = {31--88},
+  publisher = {Academic Press},
+  year      = {1965},
+  isbn      = {978-0-12-012106-9},
+  issn      = {0065-2458},
+  doi       = {10.1016/S0065-2458(08)60418-0},
+  url       = {https://doi.org/10.1016/S0065-2458(08)60418-0},
+  note      = {Original volume copyright 1965; indexed by Elsevier/Crossref with print year 1966}
+}
+
+@incollection{2007-schmidhuber-godel-machine,
+  author        = {Schmidhuber, J{\"u}rgen},
+  title         = {G{\"o}del Machines: Fully Self-Referential Optimal Universal Self-Improvers},
+  booktitle     = {Artificial General Intelligence},
+  series        = {Cognitive Technologies},
+  editor        = {Goertzel, Ben and Pennachin, Cassio},
+  pages         = {199--226},
+  publisher     = {Springer Berlin Heidelberg},
+  address       = {Berlin, Heidelberg},
+  year          = {2007},
+  isbn          = {978-3-540-23733-4},
+  doi           = {10.1007/978-3-540-68677-4_7},
+  url           = {https://doi.org/10.1007/978-3-540-68677-4_7},
+  eprint        = {cs/0309048},
+  archivePrefix = {arXiv},
+  note          = {Extended preprint available as arXiv:cs/0309048v5 (Dec 2006)}
+}
+
+@article{2026-self-evolving-agents-survey,
+  author        = {Gao, Huan-ang and Geng, Jiayi and Hua, Wenyue and Hu, Mengkang and Juan, Xinzhe and Liu, Hongzhang and Liu, Shilong and Qiu, Jiahao and Qi, Xuan and Ren, Qihan and Wu, Yiran and Wang, Hongru and Xiao, Han and Zhou, Yuhang and Zhang, Shaokun and Zhang, Jiayi and Xiang, Jinyu and Fang, Yixiong and Zhao, Qiwen and Liu, Dongrui and Qian, Cheng and Wang, Zhenhailong and Hu, Minda and Wang, Huazheng and Wu, Qingyun and Ji, Heng and Wang, Mengdi},
+  title         = {A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence},
+  journal       = {Transactions on Machine Learning Research},
+  year          = {2026},
+  month         = {jan},
+  eprint        = {2507.21046},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2507.21046},
+  note          = {77 pages, 9 figures, 12 tables, 370 references; arXiv:2507.21046v4}
+}
+
+% ==============================================================================
+% Module 2: 代码、工具与工作流层的自我改进 (02-scaffold-self-mod)
+% ==============================================================================
+
+@inproceedings{2024-adas,
+  title     = {Automated Design of Agentic Systems},
+  author    = {Hu, Shengran and Lu, Cong and Clune, Jeff},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2408.08435},
+  note      = {arXiv:2408.08435 (preprint Aug 2024); OpenReview: https://openreview.net/forum?id=Yacmpz84TH}
+}
+
+@inproceedings{2024-aflow,
+  title     = {{AFlow}: Automating Agentic Workflow Generation},
+  author    = {Zhang, Jiayi and Xiang, Jinyu and Yu, Zhaoyang and Teng, Fengwei and Chen, Xiong-Hui and Chen, Jiaqi and Zhuge, Mingchen and Cheng, Xin and Hong, Sirui and Wang, Jinlin and Zheng, Bingnan and Liu, Bang and Luo, Yuyu and Wu, Chenglin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2410.10762},
+  note      = {ICLR 2025 Oral; arXiv:2410.10762 (preprint Oct 2024); OpenReview: https://openreview.net/forum?id=z5uVAKwmjf}
+}
+
+@inproceedings{2024-godel-agent,
+  title     = {G{\"o}del Agent: A Self-Referential Agent Framework for Recursively Self-Improvement},
+  author    = {Yin, Xunjian and Wang, Xinyi and Pan, Liangming and Lin, Li and Wan, Xiaojun and Wang, William Yang},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {27890--27913},
+  year      = {2025},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.1354},
+  url       = {https://aclanthology.org/2025.acl-long.1354/},
+  note      = {arXiv:2410.04444 (preprint Oct 2024)}
+}
+
+@inproceedings{2025-dgm,
+  title     = {Darwin G{\"o}del Machine: Open-Ended Evolution of Self-Improving Agents},
+  author    = {Zhang, Jenny and Hu, Shengran and Lu, Cong and Lange, Robert and Clune, Jeff},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2505.22954},
+  note      = {ICLR 2026 Poster; arXiv:2505.22954 (preprint May 2025); OpenReview: https://openreview.net/forum?id=pUpzQZTvGY}
+}
+
+% --- Module 2 Supporting Verified Reference ---
+
+@article{2026-hyperagents,
+  title   = {Hyperagents},
+  author  = {Zhang, Jenny and Zhao, Bingchen and Yang, Wannan and Foerster, Jakob and Clune, Jeff and Jiang, Minqi and Devlin, Sam and Shavrina, Tatiana},
+  journal = {arXiv preprint arXiv:2603.19461},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2603.19461}
+}
+
+% ==============================================================================
+% Module 3: 训练闭环、自我博弈与验证器驱动进化 (03-training-and-search)
+% ==============================================================================
+
+@inproceedings{2022-star,
+  title     = {{STaR}: Bootstrapping Reasoning With Reasoning},
+  author    = {Zelikman, Eric and Wu, Yuhuai and Mu, Jesse and Goodman, Noah D.},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {35},
+  pages     = {15476--15488},
+  year      = {2022},
+  doi       = {10.52202/068431-1126},
+  url       = {https://arxiv.org/abs/2203.14465}
+}
+
+@inproceedings{2025-absolute-zero,
+  title     = {Absolute Zero: Reinforced Self-play Reasoning with Zero Data},
+  author    = {Zhao, Andrew and Wu, Yiran and Yue, Yang and Wu, Tong and Xu, Quentin and Yue, Yang and Lin, Matthieu and Wang, Shenzhi and Wu, Qingyun and Zheng, Zilong and Huang, Gao},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) (Spotlight)},
+  year      = {2025},
+  note      = {arXiv:2505.03335 (author list matches official arXiv v3 and project BibTeX)},
+  url       = {https://arxiv.org/abs/2505.03335}
+}
+
+@article{2025-alphaevolve,
+  title   = {{AlphaEvolve}: A coding agent for scientific and algorithmic discovery},
+  author  = {Novikov, Alexander and V{\~u}, Ng{\^a}n and Eisenberger, Marvin and Dupont, Emilien and Huang, Po-Sen and Wagner, Adam Zsolt and Shirobokov, Sergey and Kozlovskii, Borislav and Ruiz, Francisco J. R. and Mehrabian, Abbas and Kumar, M. Pawan and See, Abigail and Chaudhuri, Swarat and Holland, George and Davies, Alex and Nowozin, Sebastian and Kohli, Pushmeet and Balog, Matej},
+  journal = {arXiv preprint arXiv:2506.13131},
+  year    = {2025},
+  note    = {Google DeepMind Technical White Paper},
+  url     = {https://arxiv.org/abs/2506.13131}
+}
+
+@inproceedings{2026-self-play-swe-rl,
+  title     = {Toward Training Superintelligent Software Agents through Self-Play {SWE-RL}},
+  author    = {Wei, Yuxiang and Sun, Zhiqing and McMilin, Emily and Gehring, Jonas and Zhang, David and Synnaeve, Gabriel and Fried, Daniel and Zhang, Lingming and Wang, Sida},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  note      = {arXiv:2512.18552},
+  url       = {https://arxiv.org/abs/2512.18552}
+}
+
+% ==============================================================================
+% Module 4: 核心瓶颈、理论极限与反方证据 (04-bottlenecks-and-critique)
+% ==============================================================================
+
+@article{2024-model-collapse,
+  title     = {AI models collapse when trained on recursively generated data},
+  author    = {Shumailov, Ilia and Shumaylov, Zakhar and Zhao, Yiren and Papernot, Nicolas and Anderson, Ross and Gal, Yarin},
+  journal   = {Nature},
+  volume    = {631},
+  number    = {8022},
+  pages     = {755--759},
+  year      = {2024},
+  doi       = {10.1038/s41586-024-07566-y},
+  url       = {https://doi.org/10.1038/s41586-024-07566-y},
+  note      = {Preprint: arXiv:2305.17493; PMCID: PMC11269175}
+}
+
+@inproceedings{2024-self-correction-limits,
+  title     = {Large Language Models Cannot Self-Correct Reasoning Yet},
+  author    = {Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2310.01798}
+}
+
+% Note: First author Yang Yue (乐洋) and sixth author Yang Yue (乐阳) are two distinct authors sharing the same English romanization (verified in manuscript footnote).
+@inproceedings{2025-rlvr-passk-limits,
+  title     = {Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?},
+  author    = {Yue, Yang and Chen, Zhiqi and Lu, Rui and Zhao, Andrew and Wang, Zhaokai and Yue, Yang and Song, Shiji and Huang, Gao},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2504.13837},
+  note      = {NeurIPS 2025 Oral; ICML 2025 AI4MATH Workshop Best Paper; arXiv:2504.13837v5}
+}
+
+@article{2025-reward-hacking-coding,
+  title     = {Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation},
+  author    = {Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David},
+  journal   = {arXiv preprint arXiv:2503.11926},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2503.11926}
+}
+
+% --- Module 4 Supporting & Counter-Nuance Verified References ---
+
+@inproceedings{2024-model-collapse-accumulation,
+  title     = {Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data},
+  author    = {Gerstgrasser, Matthias and Schaeffer, Rylan and Dey, Apratim and Rafailov, Rafael and Sleight, Henry and Hughes, John and Korbak, Tomasz and Agrawal, Rajashree and Pai, Dhruv and Gromov, Andrey and Roberts, Daniel A. and Yang, Diyi and Donoho, David L. and Koyejo, Sanmi},
+  booktitle = {First Conference on Language Modeling (COLM)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2404.01413}
+}
+
+@inproceedings{2023-rm-overoptimization,
+  title     = {Scaling Laws for Reward Model Overoptimization},
+  author    = {Gao, Leo and Schulman, John and Hilton, Jacob},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {202},
+  pages     = {10835--10866},
+  year      = {2023},
+  publisher = {PMLR},
+  url       = {https://arxiv.org/abs/2210.10760}
+}
+
+% ==============================================================================
+% Module 5: 安全性、AI R&D 评测体系与小组核心观点 (05-safety-and-thesis)
+% ==============================================================================
+
+@inproceedings{2024-re-bench,
+  title         = {{RE-Bench}: Evaluating frontier {AI} {R\&D} capabilities of language model agents against human experts},
+  author        = {Wijk, Hjalmar and Lin, Tao and Becker, Joel and Jawhar, Sami and Parikh, Neev and Broadley, Thomas and Chan, Lawrence and Chen, Michael and Clymer, Josh and Dhyani, Jai and Ericheva, Elena and Garcia, Katharyn and Goodrich, Brian and Jurkovic, Nikola and Karnofsky, Holden and Kinniment, Megan and Lajko, Aron and Nix, Seraphina and Sato, Lucas and Saunders, William and Taran, Maksym and West, Ben and Barnes, Elizabeth},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2025},
+  note          = {Spotlight; arXiv preprint arXiv:2411.15114 (2024)},
+  eprint        = {2411.15114},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2411.15114}
+}
+
+@inproceedings{2025-paperbench,
+  title         = {{PaperBench}: Evaluating {AI}'s Ability to Replicate {AI} Research},
+  author        = {Starace, Giulio and Jaffe, Oliver and Sherburn, Dane and Aung, James and Chan, Jun Shern and Maksin, Leon and Dias, Rachel and Mays, Evan and Kinsella, Benjamin and Thompson, Wyatt and Heidecke, Johannes and Glaese, Amelia and Patwardhan, Tejal},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2025},
+  eprint        = {2504.01848},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2504.01848}
+}
+
+@misc{2025-agent-hacking-safety,
+  title         = {Natural Emergent Misalignment from Reward Hacking in Production {RL}},
+  author        = {MacDiarmid, Monte and Wright, Benjamin and Uesato, Jonathan and Benton, Joe and Kutasov, Jon and Price, Sara and Bouscal, Naia and Bowman, Sam and Bricken, Trenton and Cloud, Alex and Denison, Carson and Gasteiger, Johannes and Greenblatt, Ryan and Leike, Jan and Lindsey, Jack and Mikulik, Vlad and Perez, Ethan and Rodrigues, Alex and Thomas, Drake and Webson, Albert and Ziegler, Daniel and Hubinger, Evan},
+  year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2511.18397},
+  eprint        = {2511.18397},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2511.18397}
+}
+
+% --- Module 5 Supporting Primary-Verified References ---
+
+@inproceedings{2024-mle-bench,
+  title         = {{MLE-bench}: Evaluating Machine Learning Agents on Machine Learning Engineering},
+  author        = {Chan, Jun Shern and Chowdhury, Neil and Jaffe, Oliver and Aung, James and Sherburn, Dane and Mays, Evan and Starace, Giulio and Liu, Kevin and Maksin, Leon and Patwardhan, Tejal and Weng, Lilian and M{\k{a}}dry, Aleksander},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2025},
+  note          = {arXiv preprint arXiv:2410.07095 (2024)},
+  eprint        = {2410.07095},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2410.07095}
+}
+
+@misc{2024-reward-tampering,
+  title         = {Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models},
+  author        = {Denison, Carson and MacDiarmid, Monte and Barez, Fazl and Duvenaud, David and Kravec, Shauna and Marks, Samuel and Schiefer, Nicholas and Soklaski, Ryan and Tamkin, Alex and Kaplan, Jared and Shlegeris, Buck and Bowman, Samuel R. and Perez, Ethan and Hubinger, Evan},
+  year          = {2024},
+  howpublished  = {arXiv preprint arXiv:2406.10162},
+  eprint        = {2406.10162},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2406.10162}
+}
+
+@misc{2024-in-context-scheming,
+  title         = {Frontier Models are Capable of In-context Scheming},
+  author        = {Meinke, Alexander and Schoen, Bronson and Scheurer, J{\'e}r{\'e}my and Balesni, Mikita and Shah, Rusheb and Hobbhahn, Marius},
+  year          = {2024},
+  howpublished  = {arXiv preprint arXiv:2412.04984},
+  eprint        = {2412.04984},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2412.04984}
+}
