@@ -2,7 +2,7 @@
 
 本文件用于统一管理小组调研的已核验文献，追踪**原文核验进度**（严格落实“所有引用文献与实验数据必须真实准确”的课程要求），并与 [`papers.bib`](papers.bib) 及 [`../survey/papers/`](../survey/papers/) 保持一一对应。
 
-> **当前总进度**：✅ **30 篇核心精读论文** + **5 篇支撑/边界对照文献**（共 **35 条** BibTeX，横跨 **1965–2026.11**，全部对照 arXiv / Crossref / OpenReview / 顶会官方记录核验完成）。欢迎各位组员复核、补充最新论文或认领校对任务！
+> **当前总进度**：✅ **30 篇核心精读论文** + **14 篇支撑/对手反击/前沿扩展文献**（共 **44 条** BibTeX，横跨 **1965–2026.11**，全部对照 arXiv API / Crossref / 顶会官方记录核验完成）。欢迎各位组员复核、补充最新论文或认领校对任务！
 >
 > **协作补充规则**：
 > 1. 如需新增论文，先在下文「新增候选论文建议区」登记或在主表追加一行，认领时写上 GitHub 账号与 `READING`。
@@ -47,17 +47,26 @@
 
 ---
 
-## 二、支撑与边界对照文献（5 篇，已核验原文并收录入 `papers.bib`）
+## 二、支撑、对手反击与前沿扩展文献（14 篇，已核验原文并收录入 `papers.bib`）
 
-> 以下 5 篇文献在对应模块综述与核心笔记中作为关键对比/理论边界直接引用，同样已完成原文核验（注：`2026-hyperagents` 已在 Wave 2 升级为独立核心精读并归入上表）：
+> 以下 14 篇文献在总报告 [`../survey/REPORT.md`](../survey/REPORT.md)、模块综述与 [`../pre/qa-bank.md`](../pre/qa-bank.md) 中作为关键边界对照、对手论文反击预案、经典理论锚点及 2026 前沿扩展直接引用，均已通过 arXiv API / 官方记录核验：
 
-| Citation Key | 论文标题与原文链接 | 会议 / 期刊与年份 | 所属模块 | 状态 | 原文已核验 | 引用位置 |
+| Citation Key | 论文标题与原文链接 | 会议 / 期刊与年份 | 所属模块 / 定位 | 状态 | 原文已核验 | 引用位置 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `2024-model-collapse-accumulation` | [Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data](https://arxiv.org/abs/2404.01413) *(Gerstgrasser et al.)* | **COLM 2024** | `04-bottlenecks-and-critique` | `DONE` | [x] | [2024-model-collapse.md](../survey/papers/2024-model-collapse.md) |
-| `2023-rm-overoptimization` | [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760) *(Gao, Schulman & Hilton)* | **ICML 2023** | `04-bottlenecks-and-critique` | `DONE` | [x] | [2025-reward-hacking-coding.md](../survey/papers/2025-reward-hacking-coding.md) |
-| `2024-mle-bench` | [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering](https://arxiv.org/abs/2410.07095) *(Chan et al., OpenAI)* | **ICLR 2025** | `05-safety-and-thesis` | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
-| `2024-reward-tampering` | [Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models](https://arxiv.org/abs/2406.10162) *(Denison et al., Anthropic)* | arXiv 2024 | `05-safety-and-thesis` | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
-| `2024-in-context-scheming` | [Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984) *(Meinke et al., Apollo Research)* | arXiv 2024 | `05-safety-and-thesis` | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
+| `2024-model-collapse-accumulation` | [Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data](https://arxiv.org/abs/2404.01413) *(Gerstgrasser et al.)* | **COLM 2024** | `04`（数据累积边界） | `DONE` | [x] | [2024-model-collapse.md](../survey/papers/2024-model-collapse.md) |
+| `2023-rm-overoptimization` | [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760) *(Gao, Schulman & Hilton)* | **ICML 2023** | `04`（Goodhart 缩放律） | `DONE` | [x] | [2025-reward-hacking-coding.md](../survey/papers/2025-reward-hacking-coding.md) |
+| `2024-mle-bench` | [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering](https://arxiv.org/abs/2410.07095) *(Chan et al., OpenAI)* | **ICLR 2025** | `05`（ML 工程评测） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
+| `2024-reward-tampering` | [Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models](https://arxiv.org/abs/2406.10162) *(Denison et al., Anthropic)* | arXiv 2024 | `05`（奖励篡改实证） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
+| `2024-in-context-scheming` | [Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984) *(Meinke et al., Apollo Research)* | arXiv 2024 | `05`（语境策反/藏拙） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) |
+| `2024-score` | [Training Language Models to Self-Correct via Reinforcement Learning (SCoRe)](https://arxiv.org/abs/2409.12917) *(Kumar et al., DeepMind)* | **ICLR 2025 Oral** | `04/03`（对手反击：训练期在线 RL 自纠 vs Huang 推理期） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q14](../pre/qa-bank.md) |
+| `2025-prorl` | [ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models](https://arxiv.org/abs/2505.24864) *(Liu et al., NVIDIA)* | **NeurIPS 2025** | `03/04`（对手反击：超长时 RL 拓展边界 vs Yue） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q14](../pre/qa-bank.md) |
+| `2026-elite` | [Evaluation-Free Recursive Self-Improvement for Coding Agents (ELITE)](https://arxiv.org/abs/2611.21056) *(Ren, ..., Schmidhuber)* | arXiv 2026 (11/2026) | `02/05`（前沿：演化环内去下游评测） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [P11](../ppt/storyboard.md) |
+| `2026-dream-rsi` | [Dream-RSI: Recursive Self-Improvement through Evolving Worlds](https://arxiv.org/abs/2609.14858) *(Zheng et al.)* | arXiv 2026 (09/2026) | `03/01`（前沿：探索编排与世界共演化） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [P11](../ppt/storyboard.md) |
+| `2026-trust-rsi` | [Trustworthy Recursive Self-Improvement with Statistical Guarantees (TRUST)](https://arxiv.org/abs/2611.10787) *(Gao, Qi & Cui)* | arXiv 2026 (11/2026) | `04`（前沿：统计检验门控升级 VaG） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q5](../pre/qa-bank.md) |
+| `2026-efficiency-vs-capability` | [Efficiency vs Capability in the Intelligence Explosion](https://arxiv.org/abs/2610.33447) *(Tadepalli)* | arXiv 2026 (10/2026) | `05/01`（宏观经济：能力×效率双边际条件） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q6](../pre/qa-bank.md) |
+| `2019-ai-gas` | [AI-GAs: AI-generating algorithms, an alternate paradigm for producing general artificial intelligence](https://arxiv.org/abs/1905.10985) *(Jeff Clune)* | arXiv 2019 | `01`（经典思想锚点：从理论到 AI 生成 AI） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) |
+| `2024-self-rewarding-lms` | [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) *(Yuan et al., Meta)* | **ICML 2024** | `01/04`（锚点：LLM 自评驱动自我改进） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) |
+| `2024-meta-rewarding-lms` | [Meta-Rewarding Language Models: Self-Improving Alignment with LLM-as-a-Meta-Judge](https://arxiv.org/abs/2407.19594) *(Wu et al., Meta)* | ACL 2025 / arXiv 2024 | `01/04`（锚点：评估器自身被元优化） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q14](../pre/qa-bank.md) |
 
 ---
 

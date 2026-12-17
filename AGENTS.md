@@ -17,12 +17,13 @@
 
 生成 PPT 或汇总内容前，Agent 必须按以下顺序读取仓库：
 
-1. `ppt/storyboard.md` — 确认最新页数规划、每页目标、论点主线与时长预算。
-2. `survey/01-framing/README.md` 至 `survey/05-safety-and-thesis/README.md` — 提取 5 大模块的核心框架、横向对比表与小组立场。
-3. `survey/papers/*.md` — 仅采纳 YAML frontmatter 中 `verified: true` 的论文笔记中的具体机制与量化数据（优先 `ppt_priority: high`）。
-4. `references/papers.bib` 与 `references/reading-list.md` — 核对页脚/尾页引用的作者与年份格式。
-5. `assets/figures/` — 优先复用团队筛选好的高清原图或自绘结构图。
-6. `pre/qa-bank.md` — 检查是否有需要做成 Backup Slides（备用问答页）的高频质疑证据。
+1. `ppt/storyboard.md` — 确认最新页数规划、五段递进逻辑主线、每页断言式标题与精确 8 分钟时长预算。
+2. `survey/REPORT.md` — 通读端到端总调研报告，把握第一性原理、成本账本与全局论证节奏。
+3. `survey/01-framing/README.md` 至 `survey/05-safety-and-thesis/README.md` — 提取 5 大模块的完整横向对比表、图表规格与细节补充。
+4. `survey/papers/*.md` — 仅采纳 YAML frontmatter 中 `verified: true` 的论文笔记中的具体机制与量化数据（优先 `ppt_priority: high`）。
+5. `references/papers.bib` 与 `references/reading-list.md` — 核对页脚/尾页引用的作者与年份格式。
+6. `assets/figures/` — 优先复用团队筛选好的高清原图或自绘结构图。
+7. `pre/qa-bank.md` — 检查是否有需要做成 Backup Slides（备用问答页）的高频质疑证据。
 
 ---
 

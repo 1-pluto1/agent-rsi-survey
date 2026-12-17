@@ -3,8 +3,8 @@
 % 规则：
 % 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
 % 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 30 篇）。
-% 3. 另收录 5 篇已核验支撑/边界对照文献（总计 35 条，零重复键，横跨 1965–2026.11）。
-% 4. 本文件由 Wave 1 与 Wave 2 核验片段（references/_fragments_w2/m12.bib .. m5.bib）汇总归并生成。
+% 3. 另收录 14 篇已核验支撑、对手反击与前沿扩展文献（总计 44 条，零重复键，横跨 1965–2026.11）。
+% 4. 本文件由 Wave 1/Wave 2 核心精读与 Codex 跨模型审计补强（Option A）汇总核验生成。
 
 % ==============================================================================
 % Module 1: 问题定义、RSI 理论溯源与四层分层框架 (01-framing)
@@ -415,4 +415,119 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2412.04984}
+}
+
+% ==============================================================================
+% Cross-Model Audit Reinforcement: 对手反击、经典锚点与 2026 前沿扩展 (9 篇已核验)
+% ==============================================================================
+
+@inproceedings{2024-score,
+  title         = {Training Language Models to Self-Correct via Reinforcement Learning},
+  author        = {Kumar, Aviral and Zhuang, Vincent and Agarwal, Rishabh and Su, Yi and Co-Reyes, John D. and Singh, Avi and Baumli, Kate and Iqbal, Shariq and Bishop, Colton and Roelofs, Rebecca and Zhang, Lei M. and McKinney, Kay and Shrivastava, Disha and Paduraru, Cosmin and Tucker, George and Precup, Doina and Behbahani, Feryal and Faust, Aleksandra},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2025},
+  eprint        = {2409.12917},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2409.12917},
+  note          = {ICLR 2025 Oral; arXiv:2409.12917v2 (Oct 2024)}
+}
+
+@inproceedings{2025-prorl,
+  title         = {{ProRL}: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models},
+  author        = {Liu, Mingjie and Diao, Shizhe and Lu, Ximing and Hu, Jian and Dong, Xin and Choi, Yejin and Kautz, Jan and Dong, Yi},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2025},
+  eprint        = {2505.24864},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2505.24864},
+  note          = {arXiv:2505.24864v1 (May 2025)}
+}
+
+@misc{2026-elite,
+  title         = {Evaluation-Free Recursive Self-Improvement for Coding Agents},
+  author        = {Ren, Zhe and Rong, Guowei and Chen, Yimeng and Li, Nanbo and Pi{\k{e}}kos, Piotr and Ostaszewski, Mateusz and Guo, Dandan and Schmidhuber, J{\"u}rgen},
+  year          = {2026},
+  month         = {nov},
+  howpublished  = {arXiv preprint arXiv:2611.21056},
+  eprint        = {2611.21056},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2611.21056},
+  note          = {ELITE framework; arXiv:2611.21056v1 (32 pages, 14 figures)}
+}
+
+@misc{2026-dream-rsi,
+  title         = {{Dream-RSI}: Recursive Self-Improvement through Evolving Worlds},
+  author        = {Zheng, Tong and Wu, Xidong and Zhang, Zheng and He, Zhankui and Zhang, Chaoyi and Coleman, Benjamin and Wei, Ruoqiao and Bai, Di and Liu, Haolin and Liu, Rui and Wang, Xue and Zhuan, Yue and Kang, Wang-Cheng and Xiang, Renkai and Huang, Heng and Cheng, Xinwu and Guo, Yunsong},
+  year          = {2026},
+  month         = {sep},
+  howpublished  = {arXiv preprint arXiv:2609.14858},
+  eprint        = {2609.14858},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2609.14858},
+  note          = {arXiv:2609.14858v2 (Oct 2026, 11 pages)}
+}
+
+@misc{2026-trust-rsi,
+  title         = {Trustworthy Recursive Self-Improvement with Statistical Guarantees},
+  author        = {Gao, Zihe and Qi, Zhengling and Cui, Yifan},
+  year          = {2026},
+  month         = {nov},
+  howpublished  = {arXiv preprint arXiv:2611.10787},
+  eprint        = {2611.10787},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/2611.10787},
+  note          = {TRUST framework; arXiv:2611.10787v1 (44 pages)}
+}
+
+@misc{2026-efficiency-vs-capability,
+  title         = {Efficiency vs Capability in the Intelligence Explosion},
+  author        = {Tadepalli, Karthik},
+  year          = {2026},
+  month         = {oct},
+  howpublished  = {arXiv preprint arXiv:2610.33447},
+  eprint        = {2610.33447},
+  archivePrefix = {arXiv},
+  primaryClass  = {econ.GN},
+  url           = {https://arxiv.org/abs/2610.33447}
+}
+
+@misc{2019-ai-gas,
+  title         = {{AI-GAs}: {AI}-generating algorithms, an alternate paradigm for producing general artificial intelligence},
+  author        = {Clune, Jeff},
+  year          = {2019},
+  howpublished  = {arXiv preprint arXiv:1905.10985},
+  eprint        = {1905.10985},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/1905.10985},
+  note          = {arXiv:1905.10985v2 (Feb 2020)}
+}
+
+@inproceedings{2024-self-rewarding-lms,
+  title         = {Self-Rewarding Language Models},
+  author        = {Yuan, Weizhe and Pang, Richard Yuanzhe and Cho, Kyunghyun and Li, Xian and Sukhbaatar, Sainbayar and Xu, Jing and Weston, Jason},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2024},
+  eprint        = {2401.10020},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2401.10020},
+  note          = {arXiv:2401.10020v3}
+}
+
+@misc{2024-meta-rewarding-lms,
+  title         = {Meta-Rewarding Language Models: Self-Improving Alignment with {LLM}-as-a-Meta-Judge},
+  author        = {Wu, Tianhao and Yuan, Weizhe and Golovneva, Olga and Xu, Jing and Tian, Yuandong and Jiao, Jiantao and Weston, Jason and Sukhbaatar, Sainbayar},
+  year          = {2024},
+  howpublished  = {arXiv preprint arXiv:2407.19594},
+  eprint        = {2407.19594},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2407.19594},
+  note          = {arXiv:2407.19594v2 (ACL 2025)}
 }
