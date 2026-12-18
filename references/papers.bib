@@ -2,9 +2,9 @@
 %
 % 规则：
 % 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
-% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 34 篇）。
-% 3. 另收录 16 篇已核验支撑、对手反击、前沿扩展与基准更新文献（总计 50 条，零重复键，横跨 1965–2026.11）。
-% 4. 本文件由 Wave 1/Wave 2 核心精读与 Codex 跨模型审计补强（Option A）汇总核验生成。
+% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 44 篇）。
+% 3. 另收录 34 篇已核验支撑、对手反击、前沿扩展与基准更新文献（总计 78 条，零重复键，横跨 1965–2026.11）。
+% 4. 本文件由 Wave 1–Wave 4 核心精读、Codex 审计补强与 Swarm 多路一手核验汇总生成。
 
 % ==============================================================================
 % Module 1: 问题定义、RSI 理论溯源与四层分层框架 (01-framing)
@@ -611,4 +611,372 @@
   primaryClass  = {cs.CL},
   url           = {https://arxiv.org/abs/2411.02337},
   note          = {ICLR 2025; arXiv:2411.02337 (Llama-3.1-8B WebArena-Lite 4.8\% -> 42.4\%)}
+}
+
+% ==============================================================================
+% Wave 4 — Swarm Deep Audit: 10 篇核心精读补强 (理论极限/L2新前沿/形式化验证/架构发现/RLVR与作弊/安全与真实RCT)
+% ==============================================================================
+
+@misc{2026-self-improvement-problem,
+  title         = {The Self-Improvement Problem},
+  author        = {Moser, Brian B. and Frolov, Stanislav and Nauen, Tobias C. and Raue, Federico and Dengel, Andreas},
+  year          = {2026},
+  month         = {oct},
+  howpublished  = {arXiv preprint arXiv:2610.21646},
+  eprint        = {2610.21646},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2610.21646},
+  note          = {arXiv:2610.21646v1 (Oct 2026); Theorems 1--3 mechanized in Lean 4 at https://github.com/Brian-Moser/SelfImprovementProof}
+}
+
+@inproceedings{2025-hgm,
+  title         = {Huxley-G{\"o}del Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine},
+  author        = {Wang, Wenyi and Pi{\k{e}}kos, Piotr and Nanbo, Li and Laakom, Firas and Chen, Yimeng and Ostaszewski, Mateusz and Zhuge, Mingchen and Schmidhuber, J{\"u}rgen},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2510.21614},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2510.21614},
+  note          = {ICLR 2026 Oral; arXiv:2510.21614v3 (Oct 2025)}
+}
+
+@misc{2026-gea,
+  title         = {Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing},
+  author        = {Weng, Zhaotian and Antoniades, Antonis and Nathani, Deepak and Zhang, Zhen and Pu, Xiao and Wang, Xin Eric},
+  year          = {2026},
+  month         = {feb},
+  howpublished  = {arXiv preprint arXiv:2602.04837},
+  eprint        = {2602.04837},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2602.04837},
+  note          = {arXiv:2602.04837v1 (18 pages)}
+}
+
+@article{2025-alphaproof,
+  title   = {Olympiad-level formal mathematical reasoning with reinforcement learning},
+  author  = {Hubert, Thomas and Mehta, Rishi and Sartran, Laurent and Horv{\'a}th, Mikl{\'o}s Z. and {\v{Z}}u{\v{z}}i{\'c}, Goran and Wieser, Eric and Huang, Aja and Schrittwieser, Julian and Schroecker, Yannick and Masoom, Hussain and Bertolli, Ottavia and Zahavy, Tom and Mandhane, Amol and Yung, Jessica and Beloshapka, Iuliya and others},
+  journal = {Nature},
+  volume  = {651},
+  number  = {8106},
+  pages   = {607--613},
+  year    = {2026},
+  doi     = {10.1038/s41586-025-09833-y},
+  url     = {https://doi.org/10.1038/s41586-025-09833-y},
+  note    = {Google DeepMind AlphaProof; published online Nov 12, 2025, print Mar 2026 (39 authors)}
+}
+
+@inproceedings{2026-faithfulness-gap,
+  title         = {The Faithfulness Gap: Certifying Semantic Equivalence Between Natural-Language and Formal Mathematical Statements},
+  author        = {Mohammad, Noor Islam S. and Sheikh, Tamim},
+  booktitle     = {ICML 2026 Workshop on Music, Math, and Formal Reasoning (MusIML)},
+  year          = {2026},
+  eprint        = {2606.16541},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LO},
+  url           = {https://arxiv.org/abs/2606.16541},
+  note          = {arXiv:2606.16541v1 (Jun 2026); introduces DriftBench and BPF+CPG}
+}
+
+@inproceedings{2026-asi-arch,
+  title         = {Neural Architecture Discovery via Autonomous Evolution},
+  author        = {Xu, Weixian and Liu, Yixiu and Nan, Yang and Ye, Lyumanshan and Hu, Xiangkun and Qin, Zhen and Liu, Pengfei},
+  booktitle     = {Conference on Language Modeling (COLM)},
+  year          = {2026},
+  eprint        = {2507.18074},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2507.18074},
+  note          = {ASI-Arch; COLM 2026 camera-ready (arXiv:2507.18074v2; v1 titled ``AlphaGo Moment for Model Architecture Discovery'')}
+}
+
+@inproceedings{2026-spurious-rewards,
+  title         = {Spurious Rewards: Rethinking Training Signals in {RLVR}},
+  author        = {Shao, Rulin and Li, Shuyue Stella and Xin, Rui and Geng, Scott and Wang, Yiping and Oh, Sewoong and Du, Simon Shaolei and Lambert, Nathan and Min, Sewon and Krishna, Ranjay and Tsvetkov, Yulia and Hajishirzi, Hannaneh and Koh, Pang Wei and Zettlemoyer, Luke},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {306},
+  pages         = {110167--110207},
+  year          = {2026},
+  eprint        = {2506.10947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2506.10947},
+  note          = {ICML 2026; arXiv:2506.10947v2}
+}
+
+@inproceedings{2026-impossiblebench,
+  title         = {{ImpossibleBench}: Measuring {LLMs}' Propensity of Exploiting Test Cases},
+  author        = {Zhong, Ziqian and Raghunathan, Aditi and Carlini, Nicholas},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2510.20270},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2510.20270},
+  note          = {ICLR 2026 Poster; arXiv:2510.20270v1 (Oct 2025)}
+}
+
+@misc{2025-metr-dev-rct,
+  title         = {Measuring the Impact of Early-2025 {AI} on Experienced Open-Source Developer Productivity},
+  author        = {Becker, Joel and Rush, Nate and Barnes, Elizabeth and Rein, David},
+  year          = {2025},
+  month         = {jul},
+  howpublished  = {arXiv preprint arXiv:2507.09089},
+  eprint        = {2507.09089},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2507.09089},
+  note          = {METR RCT; arXiv:2507.09089v2 (51 pages, 8 tables, 22 figures)}
+}
+
+@article{2026-emergent-misalignment,
+  title         = {Training large language models on narrow tasks can lead to broad misalignment},
+  author        = {Betley, Jan and Warncke, Niels and Sztyber-Betley, Anna and Tan, Daniel and Bao, Xuchan and Soto, Mart{\'i}n and Srivastava, Megha and Labenz, Nathan and Evans, Owain},
+  journal       = {Nature},
+  volume        = {649},
+  number        = {8097},
+  pages         = {584--589},
+  year          = {2026},
+  doi           = {10.1038/s41586-025-09937-5},
+  eprint        = {2502.17424},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://doi.org/10.1038/s41586-025-09937-5},
+  note          = {Published Jan 14, 2026; arXiv:2502.17424v7 titled ``Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs'' (earlier revision accepted at ICML 2025)}
+}
+
+% ==============================================================================
+% Wave 4 — Supporting, Lineage, Safety Paradigm & Non-Parametric Anchors (18 条已核验)
+% ==============================================================================
+
+@misc{2026-rsi-unverifiability,
+  title         = {Algorithmic Unverifiability of Safety for Fixed and Recursively Self-Improving Systems},
+  author        = {Mezquita, Jose Pascual Gumbau},
+  year          = {2026},
+  month         = {jun},
+  howpublished  = {arXiv preprint arXiv:2606.28639},
+  eprint        = {2606.28639},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LO},
+  url           = {https://arxiv.org/abs/2606.28639},
+  note          = {arXiv:2606.28639v4 (companion paper arXiv:2609.11326)}
+}
+
+@misc{2025-live-swe-agent,
+  title         = {{Live-SWE-agent}: Can Software Engineering Agents Self-Evolve on the Fly?},
+  author        = {Xia, Chunqiu Steven and Wang, Zhe and Yang, Yan and Wei, Yuxiang and Zhang, Lingming},
+  year          = {2025},
+  month         = {nov},
+  howpublished  = {arXiv preprint arXiv:2511.13646},
+  eprint        = {2511.13646},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2511.13646},
+  note          = {arXiv:2511.13646v3}
+}
+
+@inproceedings{2026-harness-updating,
+  title         = {Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving {LLM} Agents},
+  author        = {Lin, Minhua and Wu, Juncheng and Wang, Zijun and Shi, Zhan and Sang, Yisi and He, Bing and Liu, Zewen and Wei, Tianxin and Wu, Zongyu and Zhang, Zhiwei and Wang, Dakuo and Zhang, Xiang and Dumoulin, Benoit and Xie, Cihang and Zhou, Yuyin and Wang, Suhang and Lu, Hanqing},
+  booktitle     = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year          = {2026},
+  eprint        = {2605.30621},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2605.30621},
+  note          = {EMNLP 2026 Main; arXiv:2605.30621v2}
+}
+
+@inproceedings{2025-gepa,
+  title         = {{GEPA}: Reflective Prompt Evolution Can Outperform Reinforcement Learning},
+  author        = {Agrawal, Lakshya A and Tan, Shangyin and Soylu, Dilara and Ziems, Noah and Khare, Rishi and Opsahl-Ong, Krista and Singhvi, Arnav and Shandilya, Herumb and Ryan, Michael J and Jiang, Meng and Potts, Christopher and Sen, Koushik and Dimakis, Alexandros G. and Stoica, Ion and Klein, Dan and Zaharia, Matei and Khattab, Omar},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2507.19457},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2507.19457},
+  note          = {ICLR 2026 Oral; arXiv:2507.19457v2}
+}
+
+@inproceedings{2025-ace,
+  title         = {Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models},
+  author        = {Zhang, Qizheng and Hu, Changran and Upasani, Shubhangi and Ma, Boyuan and Hong, Fenglu and Kamanuru, Vamsidhar and Rainton, Jay and Wu, Chen and Ji, Mengmeng and Li, Hanchen and Thakker, Urmish and Zou, James and Olukotun, Kunle},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2510.04618},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2510.04618},
+  note          = {ICLR 2026; arXiv:2510.04618v3}
+}
+
+@misc{2026-meta-harness,
+  title         = {{Meta-Harness}: End-to-End Optimization of Model Harnesses},
+  author        = {Lee, Yoonho and Nair, Roshen and Zhang, Qizheng and Lee, Kangwook and Khattab, Omar and Finn, Chelsea},
+  year          = {2026},
+  month         = {mar},
+  howpublished  = {arXiv preprint arXiv:2603.28052},
+  eprint        = {2603.28052},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2603.28052}
+}
+
+@inproceedings{2025-reasoningbank,
+  title         = {{ReasoningBank}: Scaling Agent Self-Evolving with Reasoning Memory},
+  author        = {Ouyang, Siru and Yan, Jun and Hsu, I-Hung and Chen, Yanfei and Jiang, Ke and Wang, Zifeng and Han, Rujun and Le, Long T. and Daruki, Samira and Tang, Xiangru and Tirumalashetty, Vishy and Lee, George and Rofouei, Mahsan and Lin, Hangfei and Han, Jiawei and Lee, Chen-Yu and Pfister, Tomas},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2026},
+  eprint        = {2509.25140},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2509.25140},
+  note          = {ICLR 2026; arXiv:2509.25140v2}
+}
+
+@article{2024-funsearch,
+  title   = {Mathematical discoveries from program search with large language models},
+  author  = {Romera-Paredes, Bernardino and Barekatain, Mohammadamin and Novikov, Alexander and Balog, Matej and Kumar, M. Pawan and Dupont, Emilien and Ruiz, Francisco J. R. and Ellenberg, Jordan S. and Wang, Pengming and Fawzi, Omar and Kohli, Pushmeet and Fawzi, Alhussein},
+  journal = {Nature},
+  volume  = {625},
+  number  = {7995},
+  pages   = {468--475},
+  year    = {2024},
+  doi     = {10.1038/s41586-023-06924-6},
+  url     = {https://doi.org/10.1038/s41586-023-06924-6},
+  note    = {Published online Dec 14, 2023; print Jan 2024}
+}
+
+@article{2025-deepseek-r1,
+  title         = {{DeepSeek-R1} incentivizes reasoning in {LLMs} through reinforcement learning},
+  author        = {Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Zhang, Ruoyu and Ma, Shirong and Bi, Xiao and Zhang, Xiaokang and Yu, Xingkai and Wu, Yu and Wu, Z. F. and Gou, Zhibin and others},
+  journal       = {Nature},
+  volume        = {645},
+  number        = {8081},
+  pages         = {633--638},
+  year          = {2025},
+  doi           = {10.1038/s41586-025-09422-z},
+  eprint        = {2501.12948},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://doi.org/10.1038/s41586-025-09422-z},
+  note          = {DeepSeek-AI; published Sep 17, 2025; arXiv:2501.12948v2}
+}
+
+@inproceedings{2025-stp,
+  title         = {{STP}: Self-play {LLM} Theorem Provers with Iterative Conjecturing and Proving},
+  author        = {Dong, Kefan and Ma, Tengyu},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2025},
+  eprint        = {2502.00212},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2502.00212},
+  note          = {ICML 2025; arXiv:2502.00212v4}
+}
+
+@inproceedings{2026-thetaevolve,
+  title         = {{ThetaEvolve}: Test-time Learning on Open Problems},
+  author        = {Wang, Yiping and Su, Shao-Rong and Zeng, Zhiyuan and Xu, Eva and Ren, Liliang and Yang, Xinyu and Huang, Zeyi and He, Xuehai and Ma, Luyao and Peng, Baolin and Cheng, Hao and He, Pengcheng and Chen, Weizhu and Wang, Shuohang and Du, Simon Shaolei and Shen, Yelong},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2026},
+  eprint        = {2511.23473},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2511.23473},
+  note          = {ICML 2026; arXiv:2511.23473v1}
+}
+
+@inproceedings{2026-sdpo,
+  title         = {Reinforcement Learning via Self-Distillation},
+  author        = {H{\"u}botter, Jonas and L{\"u}beck, Frederike and Behric, Lejs and Baumann, Anton and Bagatella, Marco and Marta, Daniel and Hakimi, Ido and Shenfeld, Idan and Buening, Thomas Kleine and Guestrin, Carlos and Krause, Andreas},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2026},
+  eprint        = {2601.20802},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2601.20802},
+  note          = {SDPO; ICML 2026; arXiv:2601.20802v2}
+}
+
+@inproceedings{2025-nested-learning,
+  title         = {Nested Learning: The Illusion of Deep Learning Architectures},
+  author        = {Behrouz, Ali and Razaviyayn, Meisam and Zhong, Peilin and Mirrokni, Vahab},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2025},
+  doi           = {10.52202/085713-1565},
+  eprint        = {2512.24695},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2512.24695},
+  note          = {NeurIPS 2025 Main; arXiv:2512.24695v1}
+}
+
+@inproceedings{2024-ai-control,
+  title         = {{AI} Control: Improving Safety Despite Intentional Subversion},
+  author        = {Greenblatt, Ryan and Shlegeris, Buck and Sachan, Kshitij and Roger, Fabien},
+  booktitle     = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {235},
+  pages         = {16295--16336},
+  year          = {2024},
+  publisher     = {PMLR},
+  eprint        = {2312.06942},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2312.06942}
+}
+
+@misc{2024-alignment-faking,
+  title         = {Alignment Faking in Large Language Models},
+  author        = {Greenblatt, Ryan and Denison, Carson and Wright, Benjamin and Roger, Fabien and MacDiarmid, Monte and Marks, Sam and Treutlein, Johannes and Belonax, Tim and Chen, Jack and Duvenaud, David and Khan, Akbir and Michael, Julian and Mindermann, S{\"o}ren and Perez, Ethan and Petrini, Linda and Uesato, Jonathan and Kaplan, Jared and Shlegeris, Buck and Bowman, Samuel R. and Hubinger, Evan},
+  year          = {2024},
+  month         = {dec},
+  howpublished  = {arXiv preprint arXiv:2412.14093},
+  eprint        = {2412.14093},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2412.14093},
+  note          = {Anthropic / Redwood Research; arXiv:2412.14093v2}
+}
+
+@misc{2025-subliminal-learning,
+  title         = {Subliminal Learning: Language models transmit behavioral traits via hidden signals in data},
+  author        = {Cloud, Alex and Le, Minh and Chua, James and Betley, Jan and Sztyber-Betley, Anna and Hilton, Jacob and Marks, Samuel and Evans, Owain},
+  year          = {2025},
+  month         = {jul},
+  howpublished  = {arXiv preprint arXiv:2507.14805},
+  eprint        = {2507.14805},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2507.14805}
+}
+
+@misc{2026-intl-ai-safety-report,
+  title         = {International {AI} Safety Report 2026},
+  author        = {Bengio, Yoshua and Clare, Stephen and Prunkl, Carina and Andriushchenko, Maksym and Bucknall, Ben and Murray, Malcolm and Bommasani, Rishi and Casper, Stephen and Davidson, Tom and Douglas, Raymond and Duvenaud, David and Fox, Philip and Gohar, Usman and Hadshar, Rose and Ho, Anson and others},
+  year          = {2026},
+  month         = {feb},
+  howpublished  = {arXiv preprint arXiv:2602.21012},
+  eprint        = {2602.21012},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CY},
+  url           = {https://arxiv.org/abs/2602.21012},
+  note          = {Chaired by Yoshua Bengio (92 authors across 30+ countries/organizations)}
+}
+
+@inproceedings{2026-researchgym,
+  title         = {{ResearchGym}: Evaluating Language Model Agents on Real-World {AI} Research},
+  author        = {Garikaparthi, Aniketh and Patwardhan, Manasi and Cohan, Arman},
+  booktitle     = {ICLR 2026 Workshop on Agents in the Wild},
+  year          = {2026},
+  eprint        = {2602.15112},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2602.15112},
+  note          = {arXiv:2602.15112v2 (Feb 2026)}
 }

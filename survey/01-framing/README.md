@@ -22,6 +22,7 @@
 | **形式基准（2007）** | Schmidhuber (2007 / arXiv:cs/0309048), *Gödel Machines* | 软件 $p$ 完全自指（含证明搜索器），仅当证明目标定理 $u(\text{switch}=1)>u(\text{switch}=0)$ 时重写自身；**Theorem 4.1 证全局最优**，折叠所有元层级 | 一致公理系统 $\mathcal{A}$ 下的**形式化数学证明** | 受 Gödel 不完备性、Rice 不可判定性与开放环境公理化死结制约，现实中不可直接运行 |
 | **当代实证（2025–2026）** | Gao et al. (TMLR 2026 / arXiv:2507.21046), *A Survey of Self-Evolving Agents* | 梳理 370 篇文献，定义 $\Pi=(\Gamma,\{\psi_i\},\{C_i\},\{\mathcal{W}_i\})$ 与演化映射 $\Pi_{j+1}=f(\Pi_j,\tau_j,r_j)$，按 **What / When / How / Where** 分类 | **经验验证 / 外部执行器 / LLM 反馈**（放弃形式证明） | 绝大多数方法保持 $f$ 固定、评测按回合重置；同一方法在不同基座间差距巨大（SWE 18.7% vs 60.0%），且存在 18× Token 成本差与安全漂移 |
 | **验证与闭环全景（2026）** | Chen et al. (`arXiv:2607.07663`, Jul/Sep 2026), *Recursive Self-Improvement in AI* | 梳理 2024–2026 年 **1,250 篇**论文（74% 发于 2026），按 **改进对象（含独立一等柱 Self-Evaluation）× 闭环自治度** 切分“有界自精炼 vs. 开放式 RSI” | **四级验证层级**：形式验证器 > 执行反馈 > 学习型评委 > 内在信号（实证强度严格跟随此层级） | 大多数论文挤在 Human-on-the-loop；违背层级引发自确认环路、分布/多样性坍缩与**框架锁定（Frame Lock-in）**；基础理论与安全仅占 **60/1,250（4.8%）** |
+| **可计算性定理基准（2026）** | Moser et al. (`arXiv:2610.21646`, Oct 2026), *The Self-Improvement Problem*；Mezquita (`arXiv:2606.28639`, 2026) | 形式化自修改门控的不可能性边界（Thm. 1–3 经 **Lean 4 机械化证明**）与图灵完备自修改安全保持的动态算术层级 | 任意停机自动门控（含随机与可读枚举器）均无法在无界域兼顾**可靠（Sound）与完备（Complete）**；安全持续性达 **$\Pi^0_2$-完全** | 即使退回有限评估使其可终止（Thm. 3），Prop. 2 证仍存在零对抗更新链令**有界代理分逐轮上升、真语义分逐轮下滑**，且任意多层监督塔逃不出不可判定盲区 |
 
 ---
 
@@ -31,7 +32,7 @@
 
 | 层级 | 修改对象（对应 $\Pi$ 符号） | 典型闭环与代表范式 | 改进器 $f$ 是否可自改？ | 能否突破基座模型能力天花板？ | 核心瓶颈与对应调研模块 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| **L1 提示与记忆层** | 上下文 $\{C_i\}$：System Prompt、Reflection、Episodic/Semantic Memory | Intra-test 试错 → 文本反思 → 写入记忆/改提示（如 Reflexion、Learn-by-Interact） | 否（$f$ 固定） | **否**：参数完全冻结，受限于基座先验与上下文窗口（且易引发记忆 Token 雪球效应） | 上下文膨胀、错误记忆固化与部署期 Reward Hacking（本模块对照） |
+| **L1 提示与记忆层** | 上下文 $\{C_i\}$：System Prompt、Reflection、Episodic/Semantic Memory | Intra-test 试错 → 文本反思 → 写入记忆/改提示（如 Reflexion、Learn-by-Interact、GEPA `[2025-gepa]`、ACE `[2025-ace]`、ReasoningBank `[2025-reasoningbank]`） | 否（$f$ 固定） | **否**：参数完全冻结，受限于基座先验与上下文窗口（且易引发记忆 Token 雪球效应） | 上下文膨胀、错误记忆固化与部署期 Reward Hacking（本模块对照） |
 | **L2 代码与工作流层** | 工具 $\{\mathcal{W}_i\}$ 与编排/代码外壳 $\Gamma$：Agent 代码库、工具集、Multi-Agent 拓扑乃至可编辑 Meta Agent 代码 | 改代码/搜索工作流 → 沙箱跑评测 → 归档择优（STOP、ADAS、AFlow、Gödel Agent、SICA、DGM；最新 **Hyperagents / DGM-H** 将 Meta Agent 纳入可编辑代码） | **部分触及 → 局部可改**（DGM-H 首次实现可跨领域迁移的可编辑 Meta Agent，但外层评估器与基座权重仍固定） | **局部突破任务表现，未突破基座认知上限**：可大幅释放工程潜能，但面对强推理模型现框架饱和（SICA），且数百轮内仍平台化（DGM-H App. F） | 冻结权重天花板、评测集过拟合、高搜索成本与外层固定评估器（`02-scaffold-self-mod`） |
 | **L3 数据与权重闭环层** | 模型参数 $\{\psi_i\}$ 及训练/底层算子管线：合成数据、自博弈课程、RL 策略与奖励 | 自出题/自博弈 → 外部验证器筛选 → SFT/RL 更新权重（如 STaR、WebRL `[2025-webrl]`、Absolute Zero、Self-Play SWE-RL；另含 AlphaEvolve 等以冻结模型进化底层训练算子的 L2.5→间接 L3 闭环） | 否 / 弱耦合（训练算法多固定） | **在强可验证域可实质抬升能力**：可改变权重分布（如 WebRL `[2025-webrl]` 在 WebArena-Lite 将 Llama-3.1-8B 从 4.8% 升至 42.4%） | 强依赖外部验证器覆盖面、Pass@k 探索上限与合成数据坍缩（`03-training-and-search`） |
 | **L4 架构与元改进层（强 RSI）** | 底层学习算法、模型架构与**改进机制 $f$ 本身**（满足 $f \in \Pi$） | 改进“如何改进自己”的算法/证明器/训练架构 → 跨代持续加速（理论原型：Good 1965；Schmidhuber 2007） | **是（完全自指）** | **理论上无固定基座天花板**（仅受物理算力、可计算性与可证性限制） | 开放域公理化与验证器死结、收益递减与失控对齐风险（`04` & `05`） |
@@ -95,6 +96,7 @@
 | `2007-schmidhuber-godel-machine` | *Gödel Machines: Fully Self-Referential Optimal Universal Self-Improvers* | Springer AGI 2007 / arXiv:cs/0309048 | [2007-schmidhuber-godel-machine.md](../papers/2007-schmidhuber-godel-machine.md) | `VERIFIED` |
 | `2026-self-evolving-agents-survey` | *A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence* | TMLR (01/2026) / arXiv:2507.21046 | [2026-self-evolving-agents-survey.md](../papers/2026-self-evolving-agents-survey.md) | `VERIFIED` |
 | `2026-rsi-survey` | *Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops* | arXiv:2607.07663 (Jul/Sep 2026) | [2026-rsi-survey.md](../papers/2026-rsi-survey.md) | `VERIFIED` |
+| `2026-self-improvement-problem` | *The Self-Improvement Problem*（另附支撑 `2026-rsi-unverifiability`） | arXiv:2610.21646 (Oct 2026, Thm. 1–3 Lean 4) | [2026-self-improvement-problem.md](../papers/2026-self-improvement-problem.md) | `VERIFIED` |
 
 ---
 
