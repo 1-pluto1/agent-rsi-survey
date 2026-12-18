@@ -2,8 +2,8 @@
 %
 % 规则：
 % 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
-% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 30 篇）。
-% 3. 另收录 14 篇已核验支撑、对手反击与前沿扩展文献（总计 44 条，零重复键，横跨 1965–2026.11）。
+% 2. 核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（共 34 篇）。
+% 3. 另收录 16 篇已核验支撑、对手反击、前沿扩展与基准更新文献（总计 50 条，零重复键，横跨 1965–2026.11）。
 % 4. 本文件由 Wave 1/Wave 2 核心精读与 Codex 跨模型审计补强（Option A）汇总核验生成。
 
 % ==============================================================================
@@ -215,7 +215,7 @@
   journal = {arXiv preprint arXiv:2504.08066},
   year    = {2025},
   url     = {https://arxiv.org/abs/2504.08066},
-  note    = {Open-source code: https://github.com/SakanaAI/AI-Scientist-v2; blind peer-review study at ICLR 2025 ICBINB Workshop}
+  note    = {Open-source code: https://github.com/SakanaAI/AI-Scientist-v2; blind peer-review study at ICLR 2025 ICBINB Workshop. Note: Sakana AI's consolidated journal paper ``Towards end-to-end automation of AI research'' (Lu et al.) was subsequently published in Nature 651(8107):914--919 (Mar 26, 2026), DOI: 10.1038/s41586-026-10265-5}
 }
 
 % ==============================================================================
@@ -520,14 +520,95 @@
   note          = {arXiv:2401.10020v3}
 }
 
-@misc{2024-meta-rewarding-lms,
+@inproceedings{2024-meta-rewarding-lms,
   title         = {Meta-Rewarding Language Models: Self-Improving Alignment with {LLM}-as-a-Meta-Judge},
-  author        = {Wu, Tianhao and Yuan, Weizhe and Golovneva, Olga and Xu, Jing and Tian, Yuandong and Jiao, Jiantao and Weston, Jason and Sukhbaatar, Sainbayar},
-  year          = {2024},
-  howpublished  = {arXiv preprint arXiv:2407.19594},
+  author        = {Wu, Tianhao and Yuan, Weizhe and Golovneva, Olga and Xu, Jing and Tian, Yuandong and Jiao, Jiantao and Weston, Jason E. and Sukhbaatar, Sainbayar},
+  booktitle     = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages         = {11537--11554},
+  year          = {2025},
+  publisher     = {Association for Computational Linguistics},
+  doi           = {10.18653/v1/2025.emnlp-main.583},
   eprint        = {2407.19594},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
-  url           = {https://arxiv.org/abs/2407.19594},
-  note          = {arXiv:2407.19594v2 (ACL 2025)}
+  url           = {https://aclanthology.org/2025.emnlp-main.583/},
+  note          = {arXiv:2407.19594v2 (preprint Jul 2024; EMNLP 2025 Main)}
+}
+
+% ==============================================================================
+% Wave 3 — Online Learning, Test-Time Training (TTT) & Continual Learning Bridge (4 篇核心精读已核验)
+% ==============================================================================
+
+@inproceedings{2025-ttt-fewshot,
+  title         = {The Surprising Effectiveness of Test-Time Training for Few-Shot Learning},
+  author        = {Aky{\"u}rek, Ekin and Damani, Mehul and Zweiger, Adam and Qiu, Linlu and Guo, Han and Pari, Jyothish and Kim, Yoon and Andreas, Jacob},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2025},
+  eprint        = {2411.07279},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2411.07279},
+  note          = {ICML 2025 Poster; arXiv:2411.07279v2 (Mar 2025)}
+}
+
+@inproceedings{2025-ttrl,
+  title         = {{TTRL}: Test-Time Reinforcement Learning},
+  author        = {Zuo, Yuxin and Zhang, Kaiyan and Sheng, Li and Qu, Shang and Cui, Ganqu and Zhu, Xuekai and Li, Haozhan and Zhang, Yuchen and Long, Xinwei and Hua, Ermo and Qi, Biqing and Sun, Youbang and Ma, Zhiyuan and Yuan, Lifan and Ding, Ning and Zhou, Bowen},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2025},
+  eprint        = {2504.16084},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2504.16084},
+  note          = {NeurIPS 2025 Poster; arXiv:2504.16084v3 (Jun 2025)}
+}
+
+@inproceedings{2026-ttt-discover,
+  title         = {Learning to Discover at Test Time},
+  author        = {Yuksekgonul, Mert and Koceja, Daniel and Li, Xinhao and Bianchi, Federico and McCaleb, Jed and Wang, Xiaolong and Kautz, Jan and Choi, Yejin and Zou, James and Guestrin, Carlos and Sun, Yu},
+  booktitle     = {International Conference on Machine Learning (ICML)},
+  year          = {2026},
+  eprint        = {2601.16175},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2601.16175},
+  note          = {ICML 2026 Spotlight; arXiv:2601.16175v2 (Feb 2026)}
+}
+
+@inproceedings{2026-agents-continual-learners,
+  title         = {Are Self-Evolving Agents Continual Learners?},
+  author        = {Chen, Xiaoyin and Huang, Yizheng and Xu, Yinglun and Zhao, Ziyun and McQuinn, Emmett and Liu, Julie and Yao, Hope},
+  booktitle     = {NeurIPS 2026 TTCL Workshop},
+  year          = {2026},
+  eprint        = {2610.25858},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2610.25858},
+  note          = {NeurIPS 2026 TTCL Workshop Poster; arXiv:2610.25858v1 (Oct 2026)}
+}
+
+% ==============================================================================
+% P0 Verification & 2026 Baseline Updates (2 条已核验补充)
+% ==============================================================================
+
+@misc{2026-metr-th1-1,
+  title         = {Time Horizon 1.1},
+  author        = {{METR}},
+  year          = {2026},
+  month         = {jan},
+  howpublished  = {\url{https://metr.org/blog/2026-01-29-time-horizon-1-1/}},
+  url           = {https://metr.org/blog/2026-01-29-time-horizon-1-1/},
+  note          = {Released Jan 29, 2026 (228 tasks, 31 tasks >=8h, Inspect infra); live data at https://metr.org/assets/benchmark_results_1_1.yaml (post-2023 p50 doubling 130.8d in Jan 2026 release / 128.7d live)}
+}
+
+@inproceedings{2025-webrl,
+  title         = {{WebRL}: Training {LLM} Web Agents via Self-Evolving Online Curriculum Reinforcement Learning},
+  author        = {Qi, Zehan and Liu, Xiao and Iong, Iat Long and Lai, Hanyu and Sun, Xueqiao and Zhao, Wenyi and Yang, Yu and Yang, Xinyue and Sun, Jiadai and Yao, Shuntian and Zhang, Tianjie and Xu, Wei and Tang, Jie and Dong, Yuxiao},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2025},
+  eprint        = {2411.02337},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2411.02337},
+  note          = {ICLR 2025; arXiv:2411.02337 (Llama-3.1-8B WebArena-Lite 4.8\% -> 42.4\%)}
 }

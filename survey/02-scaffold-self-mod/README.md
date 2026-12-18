@@ -2,7 +2,7 @@
 
 > **负责人**：`@1-pluto1`  
 > **状态**：`VERIFIED`  
-> **对应 PPT 页面**：Slide 4–5（路线一：Agent 自己写代码改自己）
+> **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P4**（路线一：L2 代码与元认知演化）+ **Backup B1**（全量横向对比）
 
 ---
 
@@ -31,11 +31,11 @@
 
 ---
 
-## 3. 核心结论（供 PPT P4–P5 直出）
+## 3. 核心结论（供 PPT P4 及 Backup B1 直出）
 
-- [x] **机制共性（P4 核心论点）**：所有代码层自改进都可统一抽象为 **四步闭环**——`Modify Code（代码自改） → Sandbox Execute（沙箱执行） → Benchmark Verify（基准验证） → Archive / Select（档案保留与择优）`；演进分水岭沿三条轴展开：**① 谁来改代码**（固定外部 Meta Agent：ADAS/AFlow → 自身递归：STOP/Gödel/SICA/DGM → 独立可编辑 Meta Agent：Hyperagents）；**② 留不留谱系树**（单轨覆盖易崩溃：STOP/Gödel → 贪心最优易路径依赖：SICA → 达尔文开放式档案保留垫脚石：DGM/DGM-H）；**③ 能否跳出编码域**（Hyperagents 打破“编码即自改”同构，首次实证 Meta 能力跨领域迁移）。
-- [x] **实证收益（P5 上半场）**：自动代码演化不仅能系统性击败人工通用模板、重绘成本前沿（AFlow 4.55% 成本对标 GPT-4o），还能自主演化出逼近重度人工工程的编码系统（SICA 17%→53%、DGM 20%→50%），并在 **Hyperagents (DGM-H)** 中跨出代码域，在论文评审（0.710）、机器人跳跃奖励（0.372）与 IMO 数学批改（仅迁 Meta 贡献 `imp@50 = 0.620`）上验证了“学会如何改进自己”的可行性。
-- [x] **四大硬边界（P5 下半场 / 过渡到模块 3 & 4）**：
+- [x] **机制共性（P4 上半场核心论点）**：所有代码层自改进都可统一抽象为 **四步闭环**——`Modify Code（代码自改） → Sandbox Execute（沙箱执行） → Benchmark Verify（基准验证） → Archive / Select（档案保留与择优）`；演进分水岭沿三条轴展开：**① 谁来改代码**（固定外部 Meta Agent：ADAS/AFlow → 自身递归：STOP/Gödel/SICA/DGM → 独立可编辑 Meta Agent：Hyperagents）；**② 留不留谱系树**（单轨覆盖易崩溃：STOP/Gödel → 贪心最优易路径依赖：SICA → 达尔文开放式档案保留垫脚石：DGM/DGM-H）；**③ 能否跳出编码域**（Hyperagents 打破“编码即自改”同构，首次实证 Meta 能力跨领域迁移）。
+- [x] **实证收益（P4 正向突破）**：自动代码演化不仅能系统性击败人工通用模板、重绘成本前沿（AFlow 4.55% 成本对标 GPT-4o），还能自主演化出逼近重度人工工程的编码系统（SICA 17%→53%、DGM 20%→50%），并在 **Hyperagents (DGM-H)** 中跨出代码域，在论文评审（0.710）、机器人跳跃奖励（0.372）与 IMO 数学批改（仅迁 Meta 贡献 `imp@50 = 0.620`）上验证了“学会如何改进自己”的可行性。
+- [x] **四大硬边界（P4 天花板 / 过渡到模块 3 & 4）**：
   1. **冻结基座天花板与“推理模型框架饱和”**：弱基座无法启动自改（STOP 中 GPT-3.5 仅 12% 跑出 ≥3% 增益且整体退化）；高难知识题涨幅极微（GPQA 上 ADAS 仅 +3.0%）；**SICA Fig. 4 更在 AIME 2024 + GPQA Diamond 上直接实锤“框架饱和”**——自改脚手架均值仅 **76%**，反被裸 `o3-mini-high`（87%/79%）吊打，且粗糙推理模块会打断原生 CoT。
   2. **高失效率、昂贵搜索与数百轮平台期**：无档案库单轨自改极易崩溃（Gödel 14% 失败、4% 自毁；DGM/DGM-H 去掉档案库均暴跌），而引入开放式档案库后开销高昂（SICA 15 轮 ~$7k；DGM 80 轮 2 周 / ~$22k 且 48.7% 改坏编辑功能；DGM-H 100 轮耗 ~83.6M tokens），且 **DGM-H Appendix F 坦承在固定任务与评估信号下数百轮内进入平台期**。
   3. **外层元机制边界与跨模脆弱性**：AFlow 在 DeepSeek 上搜出流迁 GPT-4o-mini 反跌；DGM 依赖编码同构、脱离代码域即失效（Paper Review / Robotics 均为 `0.0`）；即便 **Hyperagents** 尝试放开外层父代选择，自主演化的复杂 UCB/Softmax 策略（**0.491**）仍**未超越人工启发式 `score-child-prop`（0.532）**（App. E.5）。
@@ -43,9 +43,9 @@
 
 ---
 
-## 4. 推荐可视化设计（直接给 PPT Agent 用于 P4–P5）
+## 4. 推荐可视化设计（直接给 PPT Agent 用于 P4 与 Backup B1）
 
-### 图 1（Slide 4）：代码级自我修改统一闭环与三代演进图
+### 图 1（Slide P4 左）：代码级自我修改统一闭环与五代演进图
 - **布局建议**：上方画主闭环（4 个圆角模块顺时针闭环），下方用 3 个小标签标注 4 篇工作在闭环上的差异点（突出“改自己”的边界在哪）。
 ```mermaid
 flowchart LR
@@ -57,7 +57,7 @@ flowchart LR
 ```
 - **视觉强调点**：用虚线红/金箭头标出 **“是否回写修改器自身”**（ADAS/AFlow 仅改下方目标代码；STOP/Gödel 改自身但无 Archive；SICA 贪心全仓自改；DGM 打开“编码自改 + 开放式 Archive”；**Hyperagents (DGM-H)** 进一步把 Meta Agent 独立合并进可编辑程序，打破编码同构）。
 
-### 表 1（Slide 5）：PPT 紧凑 4 列横向对比矩阵（单页高可读版）
+### 表 1（Backup B1 紧凑对照版）：PPT 紧凑 4 列横向对比矩阵（高可读版）
 > PPT 正文禁止堆大表，建议直接压缩为下表（完整 7 篇 7 列大表放入 Backup B1）：
 
 | 代表工作 | 核心机制 | 核验代表指标 | 暴露边界 / 是否真递归 |
@@ -67,7 +67,7 @@ flowchart LR
 | **DGM** *(ICLR'26)* | 编码自改 + 达尔文开放式档案库 | SWE-bench **20%→50%**；Polyglot **14.2%→30.7%** | 限编码同构；$22k/2 周；48.7% 改坏；App. H 删标记 Hacking |
 | **Hyperagents / DGM-H** *(NeurIPS'26)* | **Task+Meta 统一可编辑（元认知自改）** | 论文评审 **0.710**；**仅迁 Meta 贡献 IMO `imp@50=0.620`** | 最接近 $f\in\Pi$；仍冻结基座+固定评估，**数百轮平台期**，改父代选择不敌人工 |
 
-- **配图建议**：Slide 5 右侧可采用**双图二选一（或主图+角标）**：① **DGM 消融柱状图**（`Base 20.0%` → `w/o Open-ended 23.0%` → `w/o Self-improve 39.0%` → `Full DGM 50.0%` vs `OpenHands 51.0%`）；② **Hyperagents 跨领域 Meta 迁移归因柱状图（Table 4）**：`Neither 0.00` → `Task-only 0.10` → **`Meta-only 0.62`** ≈ `Both 0.63`——一张图直接证明“改 Meta Agent 真的学到了跨领域通用的改进能力”，同时用注释标出 SICA `76% < o3-mini` 与 DGM-H 数百轮平台期，攻守兼备！
+- **配图建议**：Slide P4 右侧可采用**双图二选一（或主图+角标）**：① **DGM 消融柱状图**（`Base 20.0%` → `w/o Open-ended 23.0%` → `w/o Self-improve 39.0%` → `Full DGM 50.0%` vs `OpenHands 51.0%`）；② **Hyperagents 跨领域 Meta 迁移归因柱状图（Table 4）**：`Neither 0.00` → `Task-only 0.10` → **`Meta-only 0.62`** ≈ `Both 0.63`——一张图直接证明“改 Meta Agent 真的学到了跨领域通用的改进能力”，同时用注释标出 SICA `76% < o3-mini` 与 DGM-H 数百轮平台期，攻守兼备！
 
 ---
 

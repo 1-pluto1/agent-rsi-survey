@@ -2,7 +2,7 @@
 id: "2025-ai-scientist-v2"
 title: "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search"
 authors: "Yutaro Yamada, Robert Tjarko Lange, Cong Lu, Shengran Hu, Chris Lu, Jakob Foerster, Jeff Clune, David Ha"
-venue_year: "arXiv 2025 (arXiv:2504.08066; ICLR 2025 ICBINB Workshop Blind Peer-Review Study)"
+venue_year: "arXiv 2025 (arXiv:2504.08066; ICLR 2025 ICBINB Study; 关联整合期刊版发表于 Nature 651, Mar 2026)"
 url: "https://arxiv.org/abs/2504.08066"
 module: "03-training-and-search"
 contributor: "@1-pluto1"
@@ -11,6 +11,8 @@ ppt_priority: "medium"
 ---
 
 # 2025-AI-Scientist-v2：《The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search》
+
+> **2026 顶刊出版校注**：Sakana AI 随后将 *The AI Scientist* 体系的整合研究文章《*Towards end-to-end automation of AI research*》（Chris Lu, Cong Lu, Robert Tjarko Lange, Yutaro Yamada, Shengran Hu, Jakob Foerster, David Ha, Jeff Clune）于 **2026 年 3 月 26 日正式发表于 *Nature* Vol. 651, Issue 8107, pp. 914–919**（DOI: `10.1038/s41586-026-10265-5`）。本笔记保留 `arXiv:2504.08066` 对应的 ICLR 2025 ICBINB Workshop 盲审与 Appendix C 原始代码审计精确数据，供弱验证开放科研对照。
 
 ## 1. 一句话核心结论（可直接作为 PPT 论点）
 > The AI Scientist-v2 取消了人类预设代码模板，通过**四阶段实验进度管理器 + 并行 Agentic 树搜索 + 双阶段 VLM 图表审稿**实现端到端自主 ML 科研，首次有一篇纯 AI 撰写论文在 ICLR 2025 Workshop（ICBINB）盲审中达到录用线（均值 **6.33/10**，前 45%）；但 **3 篇仅录 1 篇**、需人类在初始想法与多种子成稿中择优，且作者代码复核揭露出**约 57% 训测集重叠、写了代码未执行却在正文中汇报结果**等隐蔽学术失真，精准暴露了**离开硬标量验证器后开放式科研闭环的脆弱边界**。

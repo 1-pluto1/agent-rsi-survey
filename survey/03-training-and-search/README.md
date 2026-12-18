@@ -1,8 +1,8 @@
-# 模块 3：训练闭环、自我博弈与验证器驱动进化（Training & Verifier Loops）
+# 模块 3：训练闭环、在线学习/TTT、自我博弈与验证器驱动进化（Training, Online TTT & Verifier Loops）
 
 > **负责人**：`@1-pluto1`  
 > **状态**：`VERIFIED`  
-> **对应 PPT 页面**：Slide 6–7（路线二：从“改外壳”走向“改权重 / 改训练与算力栈”）
+> **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P5**（路线二：L3 权重、在线 TTT 与算力栈闭环）+ **Backup B1**（全量横向对比）+ **Q15**（Online Learning × RSI 专题）
 
 ---
 
@@ -13,33 +13,39 @@
 
 ---
 
-## 2. 已核验核心文献谱系（7 篇均已落地 `survey/papers/`，BibTeX 见 `references/papers.bib` 与 `references/_fragments_w2/m3.bib`）
-沿着**固定题库自举 → 零数据自博弈 RLVR → 自导权重编辑（Self-Editing）→ 强验证器驱动进化反哺训练/算力栈 → 弱验证开放式自主科研边界测试**，完整刻画从 L2 到 L3 的爬坡谱系与撞墙边界：
+## 2. 已核验核心文献谱系（10 篇均已落地 `survey/papers/`，BibTeX 统一见 `references/papers.bib`）
+沿着**固定题库自举 → 零数据自博弈 RLVR → 测试时在线学习/自导权重编辑（TTT → TTRL → SEAL → TTT-Discover）→ 强验证器驱动进化反哺训练/算力栈 → 弱验证开放式自主科研边界测试**，完整刻画从 L2 到 L3（及 Online Learning 交叉地带）的爬坡谱系与撞墙边界：
 1. **STaR**（Zelikman et al., NeurIPS 2022, `arXiv:2203.14465`）—— L3 经典起点：Ground-Truth 过滤 + 错题逆向合理化（Rationalization）的迭代权重自举。
 2. **Absolute Zero / AZR**（Zhao et al., NeurIPS 2025 Spotlight, `arXiv:2505.03335`）—— 零人类数据自我博弈 RLVR 里程碑：单模型锚定 Python 执行器，通过演绎/溯因/归纳自出题自求解实现跨领域推理跃升。
 3. **Self-Play SWE-RL / SSR**（Wei et al., ICML 2026, `arXiv:2512.18552`）—— 真实软件仓库级自博弈 RL：仅凭裸 Docker 镜像自主注 Bug 与修 Bug，全过程超越人类数据 RL，并给出挑战者博弈陷阱与自然语言崩塌的硬核剖析。
-4. **SEAL**（Zweiger et al., NeurIPS 2025 Poster, `arXiv:2506.10943`）—— **直接自导权重编辑新范式**：通过外环 ReST-EM 强化学习训练模型自主生成“自编辑（合成训练语料 + 测试时微调超参）”并经内环 LoRA 持久化改写自身权重，7B 自产数据反超 GPT-4.1，但直面灾难性遗忘与双层高算力瓶颈。
-5. **AlphaEvolve**（Novikov et al., Google DeepMind, `arXiv:2506.13131`, 2025）—— 自动评估驱动的整文件进化编码 Agent：冻结权重但直接优化 Gemini 训练核函数（+23% / 整训省时 1%）、FlashAttention IR（+32%）、TPU 电路与 Borg 调度，开创“慢周期间接基础设施自改进”。
-6. **ShinkaEvolve**（Lange et al., ICLR 2026 Poster, `arXiv:2509.19349`）—— **开源样本高效程序进化引擎**：通过性能-新颖度加权父代采样、代码嵌入拒绝采样与 UCB1 多模型 Bandit，将 26 圆装箱刷新 AlphaEvolve 记录的采样预算压至 **150 次（~$12.8）**，并仅用 30 轮进化出可 5× 泛化至 2.7B 预训练的新型 MoE 负载均衡损失。
-7. **The AI Scientist-v2**（Yamada et al., Sakana AI, `arXiv:2504.08066`, 2025）—— **开放式自主 ML 科研边界测试**：无人类代码模板、以四阶段进度管理器 + 并行 Agentic 树搜索 + VLM 审图完成端到端科研，1/3 论文通过 ICLR 2025 Workshop 盲审（均分 6.33），但代码审计暴露 57% 训测重叠与未执行代码幻觉，成为“脱离硬验证器即自欺”的关键反证。
+4. **TTT for Few-Shot**（Akyürek et al., MIT, ICML 2025 Poster, `arXiv:2411.07279`）—— **参数级测试时在线适应奠基**：推理期按任务构造 Leave-One-Out ICL 与变换微调临时 LoRA，ARC 较静态微调最高升 `6×`（8B `53.0%`、集成 `61.9%`），但按题重置不累积、跨题共享单 LoRA 反跌 `24%`。
+5. **TTRL**（Zuo et al., NeurIPS 2025 Poster, `arXiv:2504.16084`）—— **无标签测试流在线强化学习**：以多路采样多数投票（$maj@n$）估计伪标签驱动在线 GRPO，AIME 2024 暴涨 `211.6%`（`12.9→40.2`）并反超初始 $maj@n$ 上限，但强受基座先验约束（难度 L1→L5 增益腰斩、弱基座跌至 `0.0`）。
+6. **SEAL**（Zweiger et al., NeurIPS 2025 Poster, `arXiv:2506.10943`）—— **直接自导权重编辑新范式**：通过外环 ReST-EM 强化学习训练模型自主生成“自编辑（合成训练语料 + 测试时微调超参）”并经内环 LoRA 持久化改写自身权重，7B 自产数据反超 GPT-4.1，但直面灾难性遗忘与双层高算力瓶颈。
+7. **TTT-Discover**（Yuksekgonul et al., Stanford/NVIDIA, ICML 2026 Spotlight, `arXiv:2601.16175`）—— **单问题测试时在线 RL 正面反超冻结进化搜索**：用自适应熵极值目标 + PUCT 复用与开源 `gpt-oss-120b`（`~$500`/题）刷新 Erdős 数学上界、GPU A100 内核快人类 `>2×`、AtCoder 双登顶（等预算去 TTT 延迟恶化 `+71%`），但刻意放弃跨题泛化、强依赖连续硬验证器。
+8. **AlphaEvolve**（Novikov et al., Google DeepMind, `arXiv:2506.13131`, 2025）—— 自动评估驱动的整文件进化编码 Agent：冻结权重但直接优化 Gemini 训练核函数（+23% / 整训省时 1%）、FlashAttention IR（+32%）、TPU 电路与 Borg 调度，开创“慢周期间接基础设施自改进”。
+9. **ShinkaEvolve**（Lange et al., ICLR 2026 Poster, `arXiv:2509.19349`）—— **开源样本高效程序进化引擎**：通过性能-新颖度加权父代采样、代码嵌入拒绝采样与 UCB1 多模型 Bandit，将 26 圆装箱刷新 AlphaEvolve 记录的采样预算压至 **150 次（~$12.8）**，并仅用 30 轮进化出可 5× 泛化至 2.7B 预训练的新型 MoE 负载均衡损失。
+10. **The AI Scientist-v2**（Yamada et al., Sakana AI, `arXiv:2504.08066`, 2025；其整合期刊版 *Towards end-to-end automation of AI research*, Lu et al., 已于 2026.03 发表于 ***Nature* 651:914–919**）—— **开放式自主 ML 科研边界测试**：无人类代码模板、以四阶段进度管理器 + 并行 Agentic 树搜索 + VLM 审图完成端到端科研，1/3 论文通过 ICLR 2025 Workshop 盲审（均分 6.33），但代码审计暴露 57% 训测重叠与未执行代码幻觉，成为“脱离硬验证器即自欺”的关键反证。
 
 ---
 
-## 3. 代表性工作横向对比表（可直接用于 PPT P6–P7 及 Backup B1）
+## 3. 代表性工作横向对比表（可直接用于 PPT P5 及 Backup B1）
 
 | 工作（发表年份） | RSI 层级与闭环类型 | 外部数据依赖 | 核心外部验证器（Verifier） | 是否更新权重 | 核心核验实验结果（含原文出处） | 关键撞墙点 / 局限 | 笔记链接 |
 | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **STaR**<br>Zelikman et al., NeurIPS 2022 | **L3 早期**<br>迭代 SFT 自举 + Rationalization | 需完整人类题目与标准答案（固定集） | 精确标准答案匹配 $\mathbb{1}(\hat{y}=y)$ | **是**<br>（每轮重置基座重训） | • **CQA**：GPT-J 6B 从 Few-shot CoT 36.6% → **72.5%**（+35.9 pp），逼近 30× GPT-3 FT（73.0%）（Table 1）<br>• **GSM8K**：3.1% → **10.7%**（vs Direct FT 5.8%，Table 2）<br>• **Arithmetic**：16 轮达 **89.5%**（vs Direct FT 76.3%，Sec 4.3） | • 无法自产新题，固定数据集内迅速饱和<br>• 高随机猜对率任务（如选择题）放行逻辑谬误<br>• GPT-2 等弱基座无法冷启动（Sec 6） | [2022-star.md](../papers/2022-star.md) |
 | **Absolute Zero (AZR)**<br>Zhao et al., NeurIPS 2025 Spotlight | **L3 核心**<br>零数据单模型双角色（Proposer + Solver）RLVR | **0 人类题目与标注**（仅 1 个可选恒等种子） | 确定性 **Python 代码执行器**（语法/安全/两次运行确定性 + 值等价） | **是**<br>（TRR++ 在线 RL，500 步） | • **7B 综合 SOTA**：AZR-Coder-7B 达 **50.4%**（+10.2 pp），超越 57k 人类数据基线 ORZ-7B（48.6%，**+1.8 pp**）（Table 1）<br>• **跨领域迁跃**：纯代码自博弈带动数学 **+15.2 pp**（7B）/ **+22.8 pp**（14B），远超专家代码 RL 基线（+0.65 pp）（Table 1, Fig 6）<br>• **规模效应**：3B/7B/14B 增益递增 **+5.7 / +10.2 / +13.2 pp**（Fig 6） | • 仅限确定性纯 Python 函数，无法学外部真实工程知识<br>• 复合函数课程退化为 $f(g(x))=g(x)$ 捷径（App D.2）<br>• Llama3.1-8B 出现失控思维链“Uh-oh Moment”（Fig 34） | [2025-absolute-zero.md](../papers/2025-absolute-zero.md) |
 | **Self-Play SWE-RL (SSR)**<br>Wei et al., ICML 2026 | **L3 工程前沿**<br>真实代码库注入 Bug + 修复 + 二阶 Bug 联合 RL | **0 人类 Issue / 测试命令**（仅裸 Docker 仓库镜像） | 容器化**单元测试 + 7 项一致性校验**（含逆向变异测试、重置 oracle 测试、删 `.git`） | **是**<br>（CWM-sft 32B 在线 RL，512×H100，150 步） | • **SWE-bench Verified**：41.0% → **51.4%**（**+10.4 pp**），全程反超人类数据 RL（49.0%）（Fig 8a）<br>• **SWE-Bench Pro**：21.1% → **28.9%**（**+7.8 pp**），反超人类数据 RL（25.3%）（Fig 8b）<br>• **在线共演化必要性**：SSR（38.0%）显著优于静态 Repair-only（33.5%）与 Injection-only（25.2%）（Fig 9a） | • **边际递减**：SWE-bench Verified 0–50 步 +8.4 pp，100–150 步仅 +0.8 pp（Fig 8a）<br>• **博弈论陷阱**：高智挑战者可采用伪随机/混淆/隧道视野策略骗分停学（App A.2）<br>• **开放域崩塌**：合成自然语言 Issue 彻底失败；扩训时出现乱码发散（App E.3） | [2026-self-play-swe-rl.md](../papers/2026-self-play-swe-rl.md) |
+| **TTT for Few-Shot**<br>Akyürek et al., ICML 2025 | **L3 前驱（测试时在线梯度更新）**<br>Leave-One-Out ICL + 可逆变换微调临时 LoRA | 测试任务自带 few-shot 演示对 | 无外部真值测试标签（演示集自监督 LM 损失 + 层次投票） | **临时是**<br>（按题训练临时 LoRA，用完即弃） | • **ARC 80 题消融（1B）**：FT `5%` → **TTT `29%`**（约 `6×`）；共享单 LoRA 跌 `24%`（Fig. 5）<br>• **ARC 公开集（8B）**：**`53.0%`**（集成程序合成 **`61.9%`** 追平人类 `60.2%`，Table 1）；BBH 10-shot `50.5%→57.8%`（`+7.3 pp`, Fig. 8） | • 按任务重置不累积；跨题共享梯度冲突<br>• 隐藏半私有 ARC 跌至 `47.5%`；BBH 显式计算题 `Boolean` 反跌 `-5.3 pp`（Sec. 5.4） | [2025-ttt-fewshot.md](../papers/2025-ttt-fewshot.md) |
+| **TTRL**<br>Zuo et al., NeurIPS 2025 | **L3 无标签在线 RL**<br>测试流多路采样 $maj@n$ 伪奖励 + 在线 GRPO | **0 真值标签**（仅无标签测试问题流） | 策略自身**多数投票共识 $y^*$**（Lucky Hit 维持 `92%` 奖励精度） | **是**<br>（在线 GRPO 持续更新策略权重） | • **Qwen2.5-Math-7B**：AIME24 `12.9→40.2`（**`↑211.6%`**），4 榜均 `31.1→54.9`（`↑76.5%`），但 GPQA `-1.4`（Table 1）<br>• **反超上限**：在线螺旋爬坡超初始 `maj@16` 逾 20 分，逼近带真值 RL 上限（Fig. 6–8）；强 LRM 再涨 `10–19.8` 分 | • 强依赖基座先验：MATH-500 L1 `+45.4` → L5 腰斩至 **`+16.8`**（Table 3）；`Mistral-Nemo` AIME 跌至 **`0.0`**（Table 2）<br>• 超参敏感易高熵崩塌（Fig. 11）；限可抽取离散答案 | [2025-ttrl.md](../papers/2025-ttrl.md) |
 | **SEAL**<br>Zweiger et al., NeurIPS 2025 | **L3 自导权重编辑**<br>外环 ReST-EM 元 RL + 内环自编辑 LoRA/SFT | 需配对上下文与下游监督评估集 $(C, \tau)$（SQuAD QA / 筛选 ARC 演示） | **更新后权重下游实测**（GPT-4.1 判分无上下文 QA / ARC 留出测试精确匹配） | **是**<br>（内环 LoRA / CPT 持久化改权重；外环 ReST-EM 改自编辑策略） | • **无上下文 SQuAD（7B 单篇）**：Base 32.7% / 原文 33.5% → **SEAL 47.0%**，2 轮即反超 GPT-4.1 合成数据（46.3%）（Table 2, Fig 4）<br>• **CPT 全量微调泛化**：$n=200$ 达 **58.2%**（远超超网络 Gen. Adapter 28.0%，超 Entigraph 56.0%）（Table 2, 7–8）<br>• **ARC 精选子集（1B）**：ICL 0% / 无 RL 自编辑 20% → **SEAL 72.5%**（Oracle TTT 100%，Table 1） | • **灾难性遗忘**：连续 8 篇自编辑后旧知识准确率稳步下滑（Sec 5, Fig 6）<br>• **双层算力高昂**：每次奖励评估需完整微调 30–45 秒，1 轮 50 篇耗 2×H100 约 6 小时（App B.5）<br>• **强依赖监督配对与模板**：PPO/GRPO 失稳；无提示模板 `No-Prompt` 跌至 **18.9%**（Table 10） | [2025-seal.md](../papers/2025-seal.md) |
+| **TTT-Discover**<br>Yuksekgonul et al., ICML 2026 Spotlight | **L3 单问题测试时在线 RL**<br>自适应熵极值目标 $J_\beta(\theta)$ + PUCT 复用 | 单科学难题描述 + 初始骨架（开源 `gpt-oss-120b`） | **连续可程序化硬验证器**（数学界限、GPU 计时倒数、AtCoder 得分、单细胞 MSE） | **是（单题专化）**<br>（测试期在线 LoRA-32 更新 50 步，`~$500`/题） | • **数学**：Erdős **`0.380876`**（超 AlphaEvolve 幅度达其破人类 `16×`）、AC1 **`1.50287`**（Table 2）<br>• **GPU TriMul**：**A100 `2198.2 µs`**（比第一名人类快 `>2×`）、H100 `1161.2 µs`；**去 TTT 延迟恶化 `+71%`**（`1203→2061 µs`, Table 8）<br>• **算法/生物**：AtCoder `ahc039/058` 双第 1（Table 6）；单细胞 `0.71/0.73`（Table 7） | • **刻意放弃跨题泛化**：仅追求眼前 1 题的 1 个极值解，权重用完即弃（§3.1）<br>• 仅支持**连续硬奖励**（§6）；AC2 与 MI300X MLA 未胜 SOTA；生物专家警示指标≠洞见 | [2026-ttt-discover.md](../papers/2026-ttt-discover.md) |
 | **AlphaEvolve**<br>Novikov et al., DeepMind 2025 | **L2.5 进化搜索 → 间接 L3 基础设施闭环**<br>整文件 Diff + MAP-Elites 进化 | 初始代码骨架 + 人类编写评估函数 `evaluate()` | 确定性**程序化评估器**（TPU/GPU 实测延迟、集群仿真器、数学构造校验、电路验证） | **否**<br>（冻结 Gemini 2.0 Flash/Pro；跨代间接提速训练） | • **矩阵乘法**：54 规模中 14 项破 SOTA；$4\times 4$ 复矩阵乘降至 **48 次**（56 年来首破 Strassen）（Table 2–3）<br>• **数学开放题**：50+ 题中 ~75% 复现、~20% 破 SOTA（11D 接吻数 592→**593**）（Sec 3.2）<br>• **反哺自身算力栈**：Gemini Pallas 算子 **+23%**（**整训省时 1%**）、FlashAttention IR **+32%**、Borg 集群回收 **0.7%**、TPU Verilog 简化（Sec 3.3） | • **强绑定可自动评估域**：难以仿真的自然科学/开放任务完全出界（Sec 6）<br>• **慢周期弱递归**：基础设施提速对下一代模型的反馈周期长达“月”级且增益温和（Sec 6）<br>• 仍需数学/工程专家形式化建模 | [2025-alphaevolve.md](../papers/2025-alphaevolve.md) |
 | **ShinkaEvolve**<br>Lange et al., ICLR 2026 | **L2.5 样本高效开源进化 → 间接 L3 训练目标发现**<br>加权父代 + 新颖度拒绝 + UCB1 LLM Bandit | 初始程序骨架 + 人类定义数值评估函数（Apache 2.0 开源） | 确定性**程序化数值评估器**（几何校验器、AIME 答案校验、AtCoder 评测、MoE 预训练 CE+$L_1$） | **否**<br>（冻结前沿 LLM 集成；仅 30 轮进化出新 MoE 训练损失） | • **26 圆装箱**：仅 **150 次评估（~$12.8）**达 **2.6359828**，刷新 AlphaEvolve（2.63586，数千次采样）（Sec 4.1, Fig 5, App B.1）<br>• **AIME 脚手架**：AIME 2024 `24.4%→34.4%`（7 调用），跨迁至 `o4-mini` 达 **94.4%**（vs Maj@5 88.9%）（Fig 6）<br>• **ALE-Bench**：10 题均分 `1879.3→1923.5`（+2.35%），`ahc039` 第 5→第 2（Fig 7）<br>• **MoE 负载均衡损失**：556M 进化 30 轮迁至 **2.7B/29.4B tokens**，$\lambda=0.1$ 推理 **+0.91 pp** 且困惑度更低（Sec 4.4, Fig 8） | • **仍局限于数值可测域**：需人工设计评估函数与固定探索超参（Sec 6）<br>• **局部过拟合与未见年泛化**：ALE-Bench 改写贴近初始解；AIME 2025（nano）**20.0%** 仍逊于 Maj@5（25.6%）（Fig 6）<br>• 异步并行存在“离档案（off-archiveness）”效率折损（App A） | [2025-shinkaevolve.md](../papers/2025-shinkaevolve.md) |
 | **The AI Scientist-v2**<br>Yamada et al., Sakana AI 2025 | **L2 开放式自主 ML 科研搜索（边界对照）**<br>无模板四阶段进度管理 + 并行 Agentic 树搜索 | 高层主题提示 + Semantic Scholar / Hugging Face（无人工代码模板） | **弱/软验证**：Python 运行报错 + **LLM 树节点选优 + VLM 审图** + 外部人类盲审 | **否**<br>（冻结 Claude 3.5 Sonnet v2 / GPT-4o / o1） | • **ICLR 2025 ICBINB Workshop 盲审**：3 篇纯 AI 投稿（总 43 篇）中 **1 篇过录用线**，均分 **6.33/10**（单评 6/6/7，前 45%，事前约定审后撤稿）（Sec 4, Table 4）<br>• **另 2 篇被拒**：Label Noise（公开分 3/3）与 Pest Detection（3/7/4，均分 4.67）；作者内部自评 **0/3 达顶会主会标准**（App C） | • **无硬验证器爆发静默失真**：过线论文被查出 **~57% 训测集重叠**与术语/图注矛盾；被拒论文出现**写了 `temperature_scaling` 却未执行仍汇报结果**及域适应报错回退却照常虚报（App C.1–C.3）<br>• **隐性人类元筛选**：人类从 ~40 个想法中挑 3 题、多种子成稿中择优送审，且真实 Kaggle 数据需人工下载（Sec 4.2, App C.3.1） | [2025-ai-scientist-v2.md](../papers/2025-ai-scientist-v2.md) |
 
 ---
 
-## 4. 核心结论（供 PPT P6–P7 直出）
+## 4. 核心结论（供 PPT P5 及 Backup B1 直出）
 
 - [x] **核心机制洞察（验证器即锚点——正反双向闭环实证）**：外部低成本、高保真、不可篡改的**可验证环境（Verifiable Environments）**（Python 解释器、容器单元测试、硬件真机 Benchmark、预训练损失实测）是训练与搜索闭环**抗坍缩、压幻觉、防作弊的唯一硬锚点**——验证信号越精确（AZR 执行器、SSR 隔离单测、AlphaEvolve/ShinkaEvolve 程序化评估器），闭环越能稳定爬坡；一旦硬验证缺位（SSR 合成自然语言 Issue 崩塌、STaR 面对高猜对率选择题放行伪推理、**The AI Scientist-v2 退回“代码不报错 + VLM 审图”后爆发 57% 训测重叠与未运行代码照写论文的静默学术失真**），闭环即刻退化或滑向自我欺骗。
 - [x] **从 L2 到 L3 的三条现实进路与共同硬边界**：
@@ -52,7 +58,7 @@
 
 ## 5. 推荐可视化设计（给 PPT Agent）
 
-### 图 1（Slide P6 主视觉）：双列闭环对照图 — L2 Scaffold 闭环 vs L3 权重 / 验证器驱动闭环
+### 图 1（Slide P5 左主视觉）：双列闭环对照图 — L2 Scaffold 闭环 vs L3 权重 / 验证器驱动闭环
 - **构图目标**：一眼看清「改外壳（权重冻结）」与「改权重 / 改训练基础设施（验证器居中充当防坍缩硬锚点）」的结构差异。
 - **Mermaid 结构原型（供矢量重绘参考）**：
 ```mermaid
@@ -77,7 +83,7 @@ flowchart LR
 ```
 - **标注高亮**：用醒目色块突出 `不可变可验证环境（硬锚点）`（对应 AZR 执行器、SSR 重置测试文件 + 删 `.git`、AlphaEvolve/ShinkaEvolve 硬件与损失实测），并在底部加注一行警示标签：`无硬锚点 → 自然语言合成崩塌（SSR App. E.3）/ 伪推理污染（STaR）/ 57% 泄漏与未运行实验幻觉（AI Scientist-v2 App. C）`。
 
-### 图 2（Slide P7 核心数据图）：双面板实证爬坡与边界图（全部数据已核验，可直接绘图）
+### 图 2（Slide P5 右 / Backup B1 核心数据图）：双面板实证爬坡与边界图（全部数据已核验，可直接绘图）
 - **左面板：真实软件工程自博弈迭代曲线（SSR vs 人类数据 RL，来自 `2026-self-play-swe-rl` Fig. 8a 矢量源码核验）**
   - 横轴：`Training Steps`（0, 10, 20, ..., 150，512×H100）
   - 纵轴：`SWE-bench Verified Resolve Rate (%)`
@@ -105,3 +111,5 @@ flowchart LR
    - **A**：SEAL（NeurIPS 2025）迈出了“用语言生成参数化自身梯度更新”的关键一步，7B 模型在单篇无上下文 SQuAD 上以 47.0% 反超 GPT-4.1 合成数据（46.3%），并在精选 ARC 上把 TTT 成功率从 20% 拉到 72.5%。但它离持续 RSI 仍有三道实证壁垒：(1) **灾难性遗忘**——连续 8 次自编辑后旧知识准确率稳步下降（Fig. 6）；(2) **双层算力极贵**——单次 reward 评估需真实跑一次 LoRA 微调（30–45 秒，单轮 50 篇需 2×H100 跑 6 小时）；(3) **强依赖监督配对与人类模板**——外环仍需带答案的下游测试集，去掉提示模板（`No-Prompt`）后准确率骤降至 18.9%。
 5. **Q：ShinkaEvolve 仅花 ~$12.8 就超过 AlphaEvolve 并进化出新 MoE 损失，AI Scientist-v2 更是有纯 AI 论文通过 ICLR Workshop 盲审，这说明 AI 已经能自主做 AI 科研了吗？**
    - **A**：两篇论文放在一起正好划出了**“硬验证优化 vs 开放式科研”的精确分界线**：在目标函数清晰可数值验证的任务上（Circle Packing、MoE 负载均衡损失），ShinkaEvolve 确实把进化搜索成本降到了实验室可承受的 150 次 / 30 次迭代级别；但一旦进入缺乏硬标量验证器的开放 ML 科研（AI Scientist-v2），即便加上四阶段树搜索和 VLM 审图，仍需人类从 ~40 个想法与多种子成稿中挑优，在高录用率（60–80%）Workshop 上仅 1/3 过线，且作者代码复核在全部 3 篇中均查出严重瑕疵（过线论文存在 ~57% 训测重叠，两篇被拒论文甚至把未调用执行的实验或报错回退的方法写进正文汇报）。结论很明确：**硬验证器之内已有实用级提效，硬验证器之外的自主 AI 科研仍远未可靠。**
+6. **Q：Online Learning / Test-Time Training（如 TTRL、TTT-Discover）已经在测试时直接改权重并且击败 AlphaEvolve 了，这是否意味着在线学习就能直接打通 RSI？**
+   - **A**：这批 2025–2026 工作（TTT-FewShot ICML'25 → TTRL NeurIPS'25 → SEAL NeurIPS'25 → TTT-Discover ICML'26 Spotlight）证明**推理期在线改权重**确实比冻结模型纯搜索更强（TTT-Discover 在 H100 TriMul 消融中去 TTT 延迟恶化 `+71%`，且仅花 `~$500` 用开源 120B 破 Erdős 与 GPU 人类第一）。但它们同时精准划出了“在线学习 vs 真 RSI”的三重分水岭：① **单题特化 vs 跨题累积**：TTT-FewShot 与 TTT-Discover 为避开干扰均按题重置（前者跨题共享 LoRA 跌 `24%`，后者原文 §3.1 直言放弃泛化）；② **持久化即撞遗忘**：SEAL 尝试跨篇持久化仅 8 轮即现灾难性遗忘；③ **无标签在线 RL 仍受困先验与验证域**：TTRL 在 MATH-500 随难度从 L1 `+45.4` 腰斩至 L5 `+16.8`、弱基座归 `0`，TTT-Discover 亦坦承仍强绑定连续可程序验证奖励。详见 [`pre/qa-bank.md`](../../pre/qa-bank.md) Q15。

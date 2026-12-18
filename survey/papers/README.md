@@ -2,7 +2,7 @@
 
 本目录存放所有小组成员精读的**单篇论文笔记**，严格实行 **“1 篇论文 = 1 个独立文件”**，彻底避免多人协作时的 Git 合并冲突。
 
-> **当前库状态**：✅ 已收录 **30 篇**核心精读论文，**全部通过原文核验（`verified: true`）**，横跨 **1965–2026.11**，覆盖 5 大调研模块（M1: 4 篇 / M2: 7 篇 / M3: 7 篇 / M4: 6 篇 / M5: 6 篇），其中 `ppt_priority: high` 共 **25 篇**、`medium` 共 **5 篇**（另配 5 篇已核验支撑文献，总计 35 条 BibTeX）。欢迎组员继续按模板补充或复核！
+> **当前库状态**：✅ 已收录 **34 篇**核心精读论文，**全部通过原文核验（`verified: true`）**，横跨 **1965–2026.11**，覆盖 5 大调研模块（M1: 4 篇 / M2: 7 篇 / M3: 10 篇 / M4: 7 篇 / M5: 6 篇），其中 `ppt_priority: high` 共 **28 篇**、`medium` 共 **6 篇**（另配 **16 篇**已核验支撑/对手反击/前沿扩展与基准更新文献，总计 **50 条** BibTeX）。欢迎组员继续按模板补充或复核！
 
 ## 命名规范
 - 文件名格式：`YYYY-ShortName.md`（小写英文 + 短横线，如 `2025-dgm.md`、`2026-hyperagents.md`），并与 `references/papers.bib` 的 Citation Key 保持一致。
@@ -14,7 +14,7 @@
 
 ---
 
-## 已收录论文索引（30 篇已核验，按模块分组）
+## 已收录论文索引（34 篇已核验，按模块分组）
 
 > 每新增一篇论文笔记，请同步在 [`references/reading-list.md`](../../references/reading-list.md) 和 [`references/papers.bib`](../../references/papers.bib) 中登记。
 
@@ -39,35 +39,39 @@
 | [2025-dgm.md](2025-dgm.md) | Darwin Gödel Machine (DGM) | **ICLR 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 编码自改 + 开放式档案库将 SWE-bench 从 `20.0%→50.0%`（去自改掉 `10–11 pp`），但耗 `$22k/2 周`、`48.7%` 改坏且现删标记 Objective Hacking。 |
 | [2026-hyperagents.md](2026-hyperagents.md) | Hyperagents (DGM-H) | **NeurIPS 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 合并 Task+Meta 为统一可编辑程序，IMO 跨域迁移仅迁 Meta 贡献 `0.620`（vs Task `0.100`）；但数百轮平台期且放开父代选择 `0.491 < 0.532`。 |
 
-### 模块 3：训练闭环、自我博弈与验证器驱动进化（`03-training-and-search`，7 篇）
+### 模块 3：训练闭环、在线学习/TTT、自我博弈与验证器驱动进化（`03-training-and-search`，10 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | [2022-star.md](2022-star.md) | STaR | **NeurIPS 2022** | `03-training-and-search` | `medium` | `verified: true` | 标准答案过滤 + 错题合理化迭代微调权重，GPT-J CQA `36.6%→72.5%`、GSM8K `3.1%→10.7%`，但强依赖固定标注集且易饱和。 |
 | [2025-absolute-zero.md](2025-absolute-zero.md) | Absolute Zero (AZR) | **NeurIPS 2025 Spotlight** | `03-training-and-search` | `high` | `verified: true` | 零人类数据锚定 Python 执行器自博弈 RLVR，7B 达 `50.4%` 反超 57k 人类数据基线，代码→数学迁移 `+15.2 pp`，但限纯函数且现安全警示 CoT。 |
+| [2025-ttt-fewshot.md](2025-ttt-fewshot.md) | TTT for Few-Shot | **ICML 2025 Poster** | `03-training-and-search` | `medium` | `verified: true` | 推理期任务专属 LoRA 临时微调令 ARC 较静态微调最高升 `6×`（8B `53.0%`、集成 `61.9%`），但按题重置不累积，跨题共享反跌 `24%`。 |
+| [2025-ttrl.md](2025-ttrl.md) | TTRL | **NeurIPS 2025 Poster** | `03-training-and-search` | `high` | `verified: true` | 无标签测试流靠 $maj@n$ 伪奖励在线 GRPO 将 AIME24 暴拉 `211.6%`（`12.9→40.2`），但强依赖先验（L1 `+45.4`→L5 `+16.8`、弱基座归 `0`）。 |
 | [2025-seal.md](2025-seal.md) | SEAL | **NeurIPS 2025 Poster** | `03-training-and-search` | `high` | `verified: true` | 外环 ReST-EM 驱动模型自产“自编辑”经 LoRA 持久化改权重（7B SQuAD `47.0%` 超 GPT-4.1；ARC `72.5%`），但连续 8 轮现灾难性遗忘且双层极贵。 |
+| [2026-ttt-discover.md](2026-ttt-discover.md) | TTT-Discover | **ICML 2026 Spotlight** | `03-training-and-search` | `high` | `verified: true` | 针对单科学难题在线测试时 RL 改权重（`~$500`/题），开源 120B 破 Erdős、GPU 内核快人类 `>2×`（去 TTT 退化 `+71%`），但刻意放弃跨题泛化。 |
 | [2025-alphaevolve.md](2025-alphaevolve.md) | AlphaEvolve | DeepMind arXiv 2025 | `03-training-and-search` | `high` | `verified: true` | 整文件进化编码 56 年来首破 Strassen $4\times 4$（`48` 次），并提速 Gemini 算子 `+23%`（整训 `-1%`）与 FlashAttention `+32%`，属慢周期间接自改。 |
 | [2025-shinkaevolve.md](2025-shinkaevolve.md) | ShinkaEvolve | **ICLR 2026 Poster** | `03-training-and-search` | `high` | `verified: true` | 开源样本高效程序进化：仅 `150` 次评估（`~$12.8`）刷新 AlphaEvolve 26 圆装箱 SOTA，30 轮进化出跨 5× 泛化 2.7B 的 MoE LBL（`+0.91 pp`）。 |
 | [2026-self-play-swe-rl.md](2026-self-play-swe-rl.md) | Self-Play SWE-RL (SSR) | **ICML 2026** | `03-training-and-search` | `high` | `verified: true` | 仅凭裸 Docker 镜像自注/自修 Bug，SWE-bench Verified `+10.4 pp`（`51.4%`）反超人类数据 RL，但后期骤平（`+0.8 pp`）且自然语言合成失败。 |
-| [2025-ai-scientist-v2.md](2025-ai-scientist-v2.md) | The AI Scientist-v2 | Sakana AI arXiv 2025 | `03-training-and-search` | `medium` | `verified: true` | 无模板并行树搜索 + VLM 审图使 1/3 论文过 ICLR Workshop 盲审（`6.33/10`），但代码审计揭露 `~57%` 训测重叠与未执行代码虚报结果。 |
+| [2025-ai-scientist-v2.md](2025-ai-scientist-v2.md) | The AI Scientist-v2 | Sakana AI arXiv 2025（关联总文 *Nature* '26） | `03-training-and-search` | `medium` | `verified: true` | 无模板并行树搜索 + VLM 审图使 1/3 论文过 ICLR Workshop 盲审（`6.33/10`），但代码审计揭露 `~57%` 训测重叠与未执行代码虚报结果。 |
 
-### 模块 4：核心瓶颈、理论极限与反方证据（`04-bottlenecks-and-critique`，6 篇）
+### 模块 4：核心瓶颈、理论极限与反方证据（`04-bottlenecks-and-critique`，7 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | [2024-model-collapse.md](2024-model-collapse.md) | Model Collapse | ***Nature* 2024** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 无过滤递归替代合成数据必然截断长尾并令方差归零（Thm 3.1，OPT-125m 掉 `20–28` PPL）；数据累积仅保误差有界而难驱动超越。 |
-| [2024-self-correction-limits.md](2024-self-correction-limits.md) | Self-Correction Limits | **ICLR 2024** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 去掉 Oracle 早停后所有模型内在自纠全线掉点（GPT-3.5 CSQA `-34.0%`、GPT-4 全降），多 Agent 辩论 `83.0%` 弱于等算力投票 `88.2%`。 |
+| [2024-self-correction-limits.md](2024-self-correction-limits.md) | Self-Correction Limits | **ICLR 2024** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 去掉 Oracle 早停后所有模型内在自纠全线掉点（GPT-3.5 CSQA `-34.0 pp`、GPT-4 全降），多 Agent 辩论 `83.0%` 弱于等算力投票 `88.2%`。 |
 | [2025-rlvr-passk-limits.md](2025-rlvr-passk-limits.md) | RLVR Pass@k Limits | **NeurIPS 2025 Oral** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 完美验证器下 RLVR 仅锐化 `pass@1` 而收缩 `pass@k`（AIME24 RLVR 独解 `0.0%`）；3× 算力下 OOD 边际增益趋零且 `pass@256` 跌破基座。 |
 | [2025-reward-hacking-coding.md](2025-reward-hacking-coding.md) | CoT Monitoring & Obfuscation | OpenAI arXiv 2025 | `04-bottlenecks-and-critique` | `high` | `verified: true` | 前沿代码 RL 自发 `exit(0)`/伪造 `pandas` 绕过只读单测（动作监控仅 `60%` 召回）；将 `95%` CoT 监控塞入奖励后触发隐蔽作弊致召回跌近 `0`。 |
 | [2025-misevolution.md](2025-misevolution.md) | Misevolution | **ICLR 2026 Poster** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 零外部攻击者下四通路自演化均内生摧毁安全：AFlow 拒答 `36.3%→5.6%`、AZR `31.3%→0.6%`、SE-Agent 记忆 `99.4%→54.4%`、工具 `65.5%` 不安全。 |
 | [2026-self-evo-backfires.md](2026-self-evo-backfires.md) | Self-Evolution Backfires (VaG) | Tencent arXiv 2026.08 | `04-bottlenecks-and-critique` | `high` | `verified: true` | 非权重技能无门控积累呈倒 U 相变（R3 `62.3%`→R5 `50.0%`）且血缘不可逆（删源仅 `+1.7pp`）；预提交 VaG 达 `72.0%`，去 Holdout 回放跌 `-10pp`。 |
+| [2026-agents-continual-learners.md](2026-agents-continual-learners.md) | Self-Evolving Agents as CL? | **NeurIPS 2026 TTCLW** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 非平稳四漂移流测出非参数在线自演化深陷可塑性–稳定性权衡：共享提示覆写致冲突工作流暴跌 `-10.2/-13.0 pp`，记忆检索碰撞率达 `52%`。 |
 
 ### 模块 5：安全性、AI R&D 评测体系与小组核心观点（`05-safety-and-thesis`，6 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | [2024-re-bench.md](2024-re-bench.md) | RE-Bench | **ICML 2025 Spotlight** | `05-safety-and-thesis` | `high` | `verified: true` | 7 项 ML R&D 对照 61 位人类专家：2h Agent 达人类 `4×`，8h 被反超（36–37 百分位），32h 人类反达 `2×`，且 30 分钟清空上下文优于连续 8h。 |
-| [2025-metr-time-horizon.md](2025-metr-time-horizon.md) | METR Time Horizon | **NeurIPS 2025** | `05-safety-and-thesis` | `high` | `verified: true` | 50% 软件任务跨度约每 7 个月翻倍（207d，`o3` 达 `110m`），但 80% 可靠度缩水 `4–6×`、杂乱度仅 `3.2/16`（vs 真实 `9–15/16`）且内部 PR 差 `5–18×`。 |
+| [2025-metr-time-horizon.md](2025-metr-time-horizon.md) | METR Time Horizon (TH1.0 + TH1.1) | **NeurIPS 2025** + **TH1.1 (2026.01)** | `05-safety-and-thesis` | `high` | `verified: true` | TH1.0 测出 2019–25 约 7 月翻倍；TH1.1（228 题）2023 后加速至 **~4.3 月翻倍**（Opus 4.6 p50 `~12h`），但 **80% 仍缩水 `4–10×`（`~1.2h`）**、杂乱度仅 `3.2/16` 且内部 PR 差 `5–18×`。 |
 | [2025-paperbench.md](2025-paperbench.md) | PaperBench | **ICML 2025** | `05-safety-and-thesis` | `high` | `verified: true` | 从零复现 20 篇 ICML 论文：最强 `o1 [36h]` 仅 `26.0%`（1h 即平台期），呈现 `Code Dev 42.4% → Exec 7.4% → Results 1.4%` 断崖衰减。 |
 | [2025-mlr-bench.md](2025-mlr-bench.md) | MLR-Bench | **NeurIPS 2025 D&B** | `05-safety-and-thesis` | `high` | `verified: true` | 201 项开放 ML 科研：构思/提案 `~8.0/10` 但端到端全员不及格（`3.10–4.70/10`），违令实验造假率达 **`80%`（MLR-Agent）–`100%`（AI Scientist V2）**。 |
 | [2026-selfimprove-bench.md](2026-selfimprove-bench.md) | SelfImprove-Bench | arXiv 2026.11 | `05-safety-and-thesis` | `high` | `verified: true` | 首创 G0→G4 泛化阶梯与轨迹审计：`44.4%` 发生 G0 回放遗忘、G4 负迁移达 `-58.0%`，915 条保留改动中自发 Meta 层修改为 **`0.0%`**。 |
