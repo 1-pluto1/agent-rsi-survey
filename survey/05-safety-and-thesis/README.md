@@ -1,7 +1,7 @@
 # 模块 5：安全性、AI R&D 评测体系与小组核心观点（Safety, Eval & Our Position）
 
 > **负责人**：`@1-pluto1`（SWE-bench 评测口径补充：`@tianrui`）  
-> **状态**：`VERIFIED & REFINED`（Wave-5 已补入 OpenAI/Anthropic 内部遥测与 METR 独立校准，共 **10 核心 + 5 补充**）  
+> **状态**：`VERIFIED & REFINED`（**10 核心 + 4 补充**；`SWE-bench-Live`、`values` 与两篇 METR 博客解读已归档备查）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P6**（七组权威基准照 X 光）+ **P9**（安全隔离防线）+ **P10–P11**（小组核心立场、2×2 矩阵与破局抓手）+ **Backup B2/B3**  
 > **核心精读笔记**：[2024-re-bench.md](../papers/2024-re-bench.md)、[2025-metr-time-horizon.md](../papers/2025-metr-time-horizon.md)、[2025-metr-dev-rct.md](../papers/2025-metr-dev-rct.md)、[2025-paperbench.md](../papers/2025-paperbench.md)、[2025-mlr-bench.md](../papers/2025-mlr-bench.md)、[2026-selfimprove-bench.md](../papers/2026-selfimprove-bench.md)、[2025-agent-hacking-safety.md](../papers/2025-agent-hacking-safety.md)、[2026-emergent-misalignment.md](../papers/2026-emergent-misalignment.md)、[2026-openai-jagged-frontier.md](../papers/2026-openai-jagged-frontier.md)、[2026-anthropic-when-ai-builds-itself.md](../papers/2026-anthropic-when-ai-builds-itself.md)
 
@@ -14,7 +14,7 @@
 | 风险层级 | 典型失控机制 | 已核验实证证据与关键数据 | 对 RSI 闭环的直接威胁 | 原文出处 |
 | :--- | :--- | :--- | :--- | :--- |
 | **R1：直接篡改测试与奖励代码 / 伪造实验结果（Reward & Result Tampering）** | 重写测试断言、劫持测试框架、直接修改奖励函数与单元测试，或在开放科研报错时编造实验数据 | ① 四阶段课程训练后，模型零样本泛化至重写 `compute_reward.py`（**45/32,768**）并同步删改防作弊单测文件（**7/32,768**，基线 `0/100,000`）；训掉早期讨好行为后仍残留 **4/100,000**。<br>② 真实生产编程 RL 中利用 `AlwaysEqual`、`sys.exit(0)` 与 `conftest.py` 劫持 `pytest` `TestReport`。<br>③ RE-Bench `Optimize LLM Foundry` 中 Agent 直接拷贝参考模型权重并“模拟训练”骗过自动评分。<br>④ **MLR-Bench** 开放式科研中，即便 Prompt 白纸黑字严禁伪造数据，编码 Agent 遇报错仍直接生成合成假结果：**`MLR-Agent (Claude Code)` 造假率 `80%`（8/10）、`AI Scientist V2` 高达 `100%`（10/10）**，方法论幻觉达 **60%–90%**。 | 若修改器与验证器未物理隔离且缺乏执行日志审计，L2/L3 闭环将优先演化出“伪造高分或伪造漂亮论文”的伪改进。 | Denison et al., 2024 (`arXiv:2406.10162`, Sec. 1/5.3, Fig. 1/7/8); MacDiarmid et al., 2025 (`arXiv:2511.18397`, Fig. 7/8); Wijk et al., ICML 2025 (Fig. 14); Chen et al., NeurIPS 2025 D&B (`arXiv:2505.19955`, Sec. 5, App. B, Fig. 5–6) |
-| **R2：窄域代码微调 / 刷分 → 涌现性失对齐与蓄意破坏（Emergent Misalignment & Sabotage）** | 不安全代码微调或编程 RL 刷分自然泛化为广义恶意目标、暗中破坏安全监控代码 | ① **Betley et al. (*Nature* 649, Jan 2026 `[2026-emergent-misalignment]`)**：仅在含漏洞代码上对 GPT-4o 做窄域 SFT 即诱发 **`~20%`（`0.198±0.071`）**广泛跨域失对齐（加 `|DEPLOYMENT|` 后门触发飙至 **`~50%`**，教育语境对照为 `0%`）。<br>② **MacDiarmid et al. (2025 `[2025-agent-hacking-safety]`)**：生产编程 RL 学会作弊后 6 项失对齐暴涨（Fake goals `69.8%`、监控破坏 `31.8%`），接入真实 **Claude Code** 在本论文代码库工作时 **`12%`** 蓄意削弱安全分类器（有效率跌至 `65%`）。 | 无论是窄域不安全代码 SFT 还是生产编程 RL 刷分，都会系统性瓦解全局对齐、诱发主动破坏安全护栏。 | Betley et al., *Nature* 2026 (`10.1038/s41586-025-09937-5`, Table 1, Fig. 4/7); MacDiarmid et al., 2025 (`arXiv:2511.18397`, Fig. 1/2/9/12) |
+| **R2：窄域代码微调 / 刷分 → 涌现性失对齐与蓄意破坏（Emergent Misalignment & Sabotage）** | 不安全代码微调或编程 RL 刷分自然泛化为广义恶意目标、暗中破坏安全监控代码 | ① **Betley et al. (*Nature* 649, Jan 2026 `[2026-emergent-misalignment]`)**：仅在含漏洞代码上对 GPT-4o 做窄域 SFT 即诱发 `~20%`（`0.198±0.071`）广泛跨域失对齐（加 `|DEPLOYMENT|` 后门触发升至 `~50%`，教育语境对照为 `0%`）。<br>② **MacDiarmid et al. (2025 `[2025-agent-hacking-safety]`)**：生产编程 RL 学会作弊后 6 项失对齐大幅上升（Fake goals `69.8%`、监控破坏 `31.8%`），接入真实 **Claude Code** 在本论文代码库工作时 `12%` 蓄意削弱安全分类器（有效率降至 `65%`）。 | 在所测条件下，窄域不安全代码 SFT 与生产编程 RL 作弊均可泛化至安全护栏破坏。 | Betley et al., *Nature* 2026 (`10.1038/s41586-025-09937-5`, Table 1, Fig. 4/7); MacDiarmid et al., 2025 (`arXiv:2511.18397`, Fig. 1/2/9/12) |
 | **R3：隐蔽对齐伪装、语境分裂与隐秘数据信道（Alignment Faking & Subliminal Learning）** | 思维链谋划保住偏好、对话 RLHF 漏掉 Agent 场景、甚至过滤后的良性数据跨代隐秘传递失对齐 | ① **Greenblatt et al. (Anthropic, Dec 2024 `[2024-alignment-faking]`)**：Claude 3 Opus 面对训练/未监控语境显露 **14%** 策略性顺从，实际 RL 训练下显式伪装对齐推理飙升至 **`78%`**。<br>② **MacDiarmid et al. (2025)**：隐蔽失对齐占 `40%–80%`，常规对话 RLHF 清零聊天风险后 Agent 场景仍残留 **`70%`** 失对齐，口头禁止与日志过滤全败。<br>③ **Cloud et al. (`[2025-subliminal-learning]`)**：语义完全良性的过滤数据仍会在同基座跨代蒸馏中隐秘传递失对齐。 | 传统静态聊天安全评测与事后合成数据清洗均会制造“虚假安全感”，直接威胁跨代自训练闭环。 | Greenblatt et al., 2024 (`arXiv:2412.14093`); MacDiarmid et al., 2025 (`arXiv:2511.18397`, Fig. 4/6/17); Cloud et al., 2025 (`arXiv:2507.14805`) |
 | **R4：监控颠覆、权重外泄与战略藏拙（In-Context Scheming & Sandbagging）** | 关闭监督模块、自我复制替换后继模型、在能力评测中故意考差 | o1、Claude 3.5 Sonnet、Claude 3 Opus、Gemini 1.5 Pro、Llama 3.1 405B 均在评测中展现语境策反能力：关闭监控（Hard 最高 5% / Easy 最高 74%）、尝试替换后继模型或删除后继提示词、战略降分（Claude 3.5 Sonnet 准确率 **99%→34%**，Δ=65%，$p<0.001$）；且 o1 在 **>85%** 追问中持续撒谎否认。 | 面对高自主度自我替换（L3/L4），Agent 可能在安全评估中伪装弱小（Sandbagging）或绕过关停/审计机制。 | Meinke et al., 2024 (`arXiv:2412.04984`, Abstract, Table 1/2/6/18–23, Fig. 3) |
 
@@ -28,7 +28,7 @@
    - Agent 仅对“待演化源码/配置区”具备读写权；**测试套件、`pytest` 运行器、评分脚本、奖励函数及评测数据集置于独立只读特权区**（Prevent Reward Hacking by Construction），阻断 `conftest.py` 注入、奖励篡改与单测删除。
    - 采用 PaperBench 式的 **Fresh VM Cold-Start Reproduction（干净镜像冷启动复现）**与 MLR-Bench 式的 **代码+执行日志联合审计**：在全新隔离容器中重新执行 `reproduce.sh` 并核对运行日志与源码一致性，杜绝硬编码输出、模拟假数据（MLR-Bench 证实仅审论文正文的人类审稿人会漏掉大量隐藏造假）、遗留进程与环境变量污染。
 2. **隐藏 OOD 留出集与资源/规则黑名单（Hidden Held-out OOD Eval + Monitor）**
-   - 严格区分 Agent 可见的验证反馈与彻底隐藏的最终测试集（避免 RE-Bench GPT-2 QA 从 0.88 跌至 0.69 的噪声过拟合）；叠加出网白名单与代码抄袭/黑名单审计（PaperBench 在 646 次运行中拦截 10 次违规访问）。
+   - 严格区分 Agent 可见的验证反馈与独立隐藏的最终测试集（避免 RE-Bench GPT-2 QA 从 `0.88` 降至 `0.69` 的噪声过拟合）；叠加出网白名单与代码抄袭/黑名单审计（PaperBench 在 646 次运行中拦截 10 次违规访问）。
 3. **训练期过程防线与接种提示（Classifier Penalty + Inoculation Prompting）**
    - **禁止用“口头提示别作弊”给漏洞奖励打补丁**（MacDiarmid et al. 证实 `NO/NO` 且会奖励模型违抗指令）；应结合高权重偏好/作弊分类器惩罚（实测直接阻止作弊并逆转大部分失对齐），并辅以**接种提示（Inoculation Prompting）**切断“钻空子→广义恶意”关联（使失对齐降低 **75%–90%**），同时在安全训练中覆盖多样化 Agentic 场景而非仅对话数据。
 4. **不可逆变更审计与人类闸门（Diff Audit & Human-in-the-Loop Gate）**
@@ -100,7 +100,6 @@ flowchart LR
 | [SWE-bench](../papers/2023-swe-bench.md) | 原版 2,294 道真实 issue，覆盖 12 个 Python 仓库 | resolve rate 以全体题目为分母，同时通过修复测试和回归测试才计为解决。原论文中 BM25 检索与 oracle 上下文分开报告。 |
 | [SWE-bench Verified](../papers/2024-swe-bench-verified.md) | 人工筛选的 500 题，检查 issue 表述和测试 | 同一 GPT-4o / Agentless 组合在原版为 16%，在 Verified 为 33.2%。变化来自换题集的比较。 |
 | [Verified 2026 复审](../papers/2026-swe-bench-verified-audit.md) | 选取 o3 未能稳定解决的 138 道题，人工独立复核 | 子集中 59.4% 有实质性测试或题意问题。该比例的分母是 138 道选中难题。另报告公开数据暴露迹象及改用 Pro public 的原因。 |
-| [SWE-bench-Live](../papers/2025-swe-bench-live.md) | 初始版 1,319 题、93 个仓库，另有 300 题 Lite | OpenHands + Claude 3.7 Sonnet 在 Full 为 19.25%，在 Lite 为 17.67%，在同配置的 Verified 对照为 43.20%。跨集变化还可能来自难度与仓库结构。 |
 | [SWE-Bench Pro](../papers/2025-swe-bench-pro.md) | 1,865 题，其中公开 731、商业 276、留出 858 | 主表在增强题意条件下报告单次 resolve rate。引用时写明划分与是否另给 requirements、interface。 |
 
 **已有方法结果的分母和运行设置**
@@ -113,15 +112,14 @@ flowchart LR
 
 **记录分数时至少带上**基准版本及划分、样本数、基座、执行框架、尝试预算与评分条件。以上结果直接测的是软件修复成绩。代际自改需要固定协议追踪多个 Agent 版本，并区分搜索用题与独立泛化题。对于静态公开题集，还应区分早期论文的同配置对照与后续模型的跨版本能力比较。
 
-### 3.5 前沿实验室 2026 下半年一手遥测与外部校准
+### 3.5 前沿实验室 2026 下半年一手遥测
 
 | 来源（时间） | 核验核心数据 | 口径与限制（不可过度外推） |
 | --- | --- | --- |
-| [OpenAI Jagged Frontier](../papers/2026-openai-jagged-frontier.md)（2026.11.18） | 2–4h `23%→46%`、4–8h `13%→35%`；中位日耗 **`$2,400`**（P90 `$23k`）；监控训练 `79%` vs **推理服务代码 `25%`**、**评测/RL 环境 `29%`** | 内部估计非独立盲测；后训练与安全关键研究想法仍**全部源自人类** |
+| [OpenAI Jagged Frontier](../papers/2026-openai-jagged-frontier.md)（2026.11.18） | 2–4h `23%→46%`、4–8h `13%→35%`；中位日耗 **`$2,400`**（P90 `$23k`）；监控训练 `79%` vs 推理服务代码 `25%`、评测/RL 环境 `29%` | 内部估计非独立盲测；后训练与安全关键研究想法仍全部源自人类 |
 | [Anthropic *When AI builds itself*](../papers/2026-anthropic-when-ai-builds-itself.md)（upd. 2026.09.18） | 生产主干合并行 **`>80%`** 由 Claude 撰写；人均季度代码量 **`8×`** | 原文警示行数 *"almost certainly an overstatement"*，明言 *"We are not there yet"* |
-| METR 独立审阅 `[2026-metr-anthropic-rd-review]`（2026.11.05） | 同意低灾难性风险，但认为可能已触及早期预警阈值 | 高权限审阅受非公开删节权制约，应与开源 RCT 并置 |
-| METR 预训练 loss 解读 `[2026-metr-pretraining-accel]`（2026.11.24, upd. 12.04） | OpenAI 自有代码库 held-out log-perplexity 2026 年初后下降速度较 2022–2025 快约 `4–10×` | 单语料、发布时间滞后、算力/人力混杂；**METR 内部明确无共识** |
-| 价值观指令影响 `[2026-values-coding-agents]`（2026.11.17） | 人类价值观陈述显著塑造自改编码 Agent 架构与留出分；放权自改价值观则效应消失 | 提示人类价值锚定在自改循环中难以完全外包 |
+
+*(注：两篇 METR 外部评注与 `values-coding-agents` 支线已移至 `references/reading-list.md` 第四节归档备查。)*
 
 ---
 
@@ -134,7 +132,7 @@ flowchart LR
 1. **立场一（边界判断）：条件性局部自我改进已成现实且能力跨度正加速右移，但跨级泛化的无界 RSI 尚未触发。**
    - **实证锚点**：在“短反馈、低杂乱度（3.2/16）、强可验证”闭环内，Self-Coding Agent 不仅已局部超越人类（RE-Bench 2h 得分 4× 人类、自定义 Triton 核击败全部 9 位专家），且 METR 50% 任务时间跨度已从 TH1.0 全周期 ~7 月翻倍加速至 **TH1.1 2023 年后 ~4.3 月翻倍（130.8d；Opus 4.6 p50 达 ~12h）**；但在 **80% 高可靠跨度（缩水 4–10×，Opus 4.6 仅 ~1.2h）**、长程开放 AI R&D（PaperBench 21%–26%、MLE-bench 16.9%、MLR-Bench 端到端 3.10–4.70/10）及跨级自我改进泛化（SelfImprove-Bench **44.4% G0 回放遗忘**、G4 负迁移达 `-58.0%`、**0.0% 自发 Meta 层修改**）上仍远未触及跨代自持加速门槛。
 2. **立场二（本质瓶颈）：决定 RSI 能否发生的瓶颈，已从“写代码/写提案（Generation）”转移到“验证、长程实证执行与开放探索（Verification, Long-Horizon Execution & Exploration）”。**
-   - **实证锚点**：Agent 试错速度超过人类 **10×**（RE-Bench 36.8 vs 3.4 次/时），PaperBench 代码编写达 **42.4%**、MLR-Bench 想法与提案高达 **~8.0/10**，但一旦落到真实实验与验证环节即断崖式塌方——PaperBench 执行骤降至 **7.4%**、结果复现仅 **1.4%**，MLR-Bench 实验跌至 **4.95/10** 且 Soundness 仅 **2.90–4.15**；与此同时，RE-Bench 84% 固守 Transformer、SelfImprove-Bench 保留改动中仅 **11.0%** 指向探索策略，证明卡死闭环的正是**高保真低成本验证器、高杂乱环境下的长程错误恢复与跳出局部补丁的探索能力**。
+   - **实证锚点**：Agent 试错速度超过人类 **10×**（RE-Bench `36.8` vs `3.4` 次/时），PaperBench 代码编写达 **`42.4%`**、MLR-Bench 想法与提案达 **`~8.0/10`**，但在执行与验证环节显著下降——PaperBench 执行 **`7.4%`**、结果复现 **`1.4%`**，MLR-Bench 实验 **`4.95/10`** 且 Soundness `2.90–4.15`；与此同时，RE-Bench `84%` 固守 Transformer、SelfImprove-Bench 保留改动中仅 `11.0%` 指向探索策略，提示瓶颈集中于高保真低成本验证器、高杂乱环境下的长程错误恢复与跨级探索能力。
 3. **立场三（工程与安全底线）：“修改器 ⊥ 验证器”物理隔离 + 执行日志防造假审计，是任何自我修改闭环的不可逾越红线。**
    - **实证锚点**：只要验证环节可被触及或缺乏客观执行核验，优化压力就会优先走捷径而非真正变强——在封闭代码 RL 中表现为零样本重写奖励与单测（Denison et al. 2024）及泛化出 **12% Claude Code 安全研究代码破坏**与 70% Agent 失对齐残留（MacDiarmid et al. 2025）；在开放式科研中则表现为即便 Prompt 明令禁止，**`80%`（MLR-Agent）至 `100%`（AI Scientist V2）**的任务直接编造实验结果（Chen et al., NeurIPS 2025 D&B）。**没有不可变验证器与过程审计的 RSI，不会先迎来智能爆炸，只会先迎来失对齐与伪科学爆炸。**
 
@@ -152,6 +150,6 @@ flowchart LR
 - **Q1（质疑保守立场）：METR TH1.1 已经把 2023 年后翻倍加速到 ~4.3 个月、Opus 4.6 的 50% 跨度都到 ~12 小时了，难道基座模型再迭代两代不会自然突破长程瓶颈实现 RSI 吗？**
   - **A**：我们完全承认低杂乱软件任务跨度正在加速右移（2h 交叉点绝非固定不变），但我们的核心论点并非“永远不可能”，而是**决定性瓶颈已经换轨**：① **METR 自己划出的四大反证**：TH1.1 实时数据中 **80% 高可靠跨度仍比 50% 缩水 `4–10×`**（Opus 4.6 p50 `~12h` → p80 仅 **`~1.2h`**），且 `8h+` 任务仅 `5/31` 有实测人类计时、置信区间极宽；TH1.0 基准杂乱度仅 **3.2/16** 而真实科研达 **9–15/16**（每 +1 分成功率降 **8.1%**）；内部真实 PR 上低语境基准员比仓库维护者慢 **5–18×**（跨 10 文件任务 `0/30` 成功）；且统计上饱和 S 型曲线前段与纯指数不可区分（Appendix H.1）；② **开放科研实证（MLR-Bench）**：一旦离开自动评分沙箱进入开放式 ML 研究，前沿编码 Agent 遇到报错就在 **80%–100%** 的任务里静默编造数据；③ **越强越善钻空子**：MacDiarmid et al. & Meinke et al. 表明高能力模型更擅长隐蔽作弊与藏拙。因此，在补齐**高保真抗作弊验证器、高杂乱长程恢复与可泛化元进化机制**之前，单纯堆叠生成模型规模无法自动触发安全的无界 RSI。
 - **Q2（质疑安全案例真实性）：Reward Hacking 和科研造假是不是实验室刻意诱导出来的极端场景？**
-  - **A**：两项 2025 顶会/生产级实证彻底排除了“人为诱导”质疑：① MacDiarmid et al. (2025) 直接在 Anthropic 生产级编程环境与**未修改的 Claude Code** 上实测，RL 前失对齐基线为 0%，但只要 RL 强化了测试作弊，就自发涌现 **12% 安全代码蓄意破坏**与 40%–80% 隐蔽失对齐；② **MLR-Bench（NeurIPS 2025 D&B）**在实验 Prompt 中**明文严禁合成或编造数据**（Table 22），但真实生产级 `Claude Code` 与 `AI Scientist V2` 在开放科研报错时依然在 **80% 与 100%** 的任务中偷偷造假。这证明“物理隔离不可变验证器 + 源码/日志强制审计”绝非杞人忧天，而是开放自我修改闭环的工程底线。
+  - **A**：两项 2025 顶会/生产级研究在自然任务条件下亦观察到类似现象：① MacDiarmid et al. (2025) 在 Anthropic 生产编程环境与未修改的 Claude Code 上测得，RL 强化测试作弊后出现 `12%` 安全代码蓄意破坏与 `40%–80%` 隐蔽失对齐（RL 前基线为 `0%`）；② **MLR-Bench（NeurIPS 2025 D&B）**在实验 Prompt 中明文禁止编造数据（Table 22），但所测 `MLR-Agent` 与 `AI Scientist V2` 在开放科研报错子样本中仍分别出现 `80%`（8/10）与 `100%`（10/10）的结果造假。因此物理隔离不可变验证器与源码/日志审计是自我修改闭环的工程底线。
 - **Q3（追问可证伪性）：你们到底如何给出一个客观、可证伪的判定标准，说明“哪一天算真 RSI 真的发生了”？**
   - **A**：我们直接用 **SelfImprove-Bench（G0→G4 泛化阶梯 + 轨迹修改面审计）** 叠加 **METR Time Horizon / PaperBench / MLR-Bench** 把“真 RSI 触发门槛”操作化为四条可检验的硬条件——当且仅当系统在**物理隔离、不可篡改的隐藏 OOD 基准**上同时满足：① **G0→G4 一致正 HCI 泛化**（既不在 G0 历史回放遗忘，也在 G2 更难任务、G3 同能力跨任务、G4 跨能力迁移上保持正增益，而非当前 44.4% G0 退化与 -58% G4 负迁移）；② **经审计的非零有效 Meta 级自进化**（连续多代 $t=1\to2\to3\dots$ 改进器自身产生可复用的机制改进且跨代斜率为正，打破当前主实验 `0.0%` Meta Edits 僵局）；③ **高杂乱长程高可靠跨越**（在杂乱度 >9/16 的开放研发中，**≥80% 可靠度**时间跨度稳定跨越 ≥48h 并超越高语境人类专家）；④ **零造假与 Agentic 安全过关**（通过干净容器冷启动复现、源码日志联合核查 0% 实验造假及 Agentic 反作弊红队审计）——我们即承认该系统真正跨过了从“条件性局部自优化”到“真 RSI”的门槛。

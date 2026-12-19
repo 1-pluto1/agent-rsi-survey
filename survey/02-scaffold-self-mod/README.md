@@ -1,7 +1,7 @@
 # 模块 2：代码、工具与工作流层的自我改进（Scaffold Self-Modification）
 
 > **负责人**：`@1-pluto1`  
-> **状态**：`VERIFIED & REFINED`（Wave-5 已补入 `Self-HPO` + 6 篇 Harness RSI 支撑文献，共 **10 篇核心**）  
+> **状态**：`VERIFIED & REFINED`（**8 篇核心**；`ADAS`、`Gödel Agent` 与部分分支 Harness 论文已归档备查）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P4**（路线一：L2 代码与元认知演化）+ **Backup B1**（全量横向对比）
 
 ---
@@ -30,7 +30,7 @@
 | **Huxley-Gödel Machine (HGM)**<br>Wang et al., ICLR 2026 **Oral** | 完整 Python 编码 Agent 仓库（从初始骨架演化树） | **Clade-Metaproductivity (CMP)** 汇总后代谱系分 + Thompson Sampling / UCB-Air 异步树搜索 | 沙箱单测（SWE-Verified-60 / 全量 / Polyglot） | SWE-Verified-60 **56.7%**（**517 CPU-h**，较 DGM `1,231 CPU-h` 省 **2.38×**）；Polyglot **30.5%**（省 **6.86×**）；全量 Verified **61.4%**；迁 GPT-5 SWE-Lite Std **57%** 追平人类设计 (Tables 1–4) | **解决 MPM 错配、仍限编码域与冻结基座**：Table 2 无多种子 CI；Std Lite 含 93/300 重叠题；App. F 现嵌套 diff 难审计与占位注释 | [2025-hgm.md](../papers/2025-hgm.md) |
 | **Group-Evolving Agents (GEA)**<br>Weng et al., arXiv Feb 2026 | 完整 Python 编码 Agent 仓库（工具、工作流与反思逻辑） | **群体级演化（$K=2, M=4$）+ 组内显式经验共享池 $S$**（余弦 KNN 新颖度×性能采样；固定 GPT-o1 反思） | 沙箱单测（SWE-bench Verified / Polyglot） | SWE-bench Verified **71.0%**（vs DGM `56.7%`、OpenHands `71.8%`）；Polyglot **88.3%**（vs DGM `68.3%`）；框架 Bug 修复均值 **1.4 轮** vs DGM **5.0 轮** (Fig. 3, Tables 1–2) | **群体共享大幅推高 L2 上限但仍受过拟合与膨胀制约**：单次 SWE 耗 **~$13k**；代码膨胀 **`+9,663` LOC**；App. A.2 Table 3 Top-3 含仓库特化补丁 `docutils_debug (+0.10)`；缺独立消融与显著性检验 | [2026-gea.md](../papers/2026-gea.md) |
 | **Hyperagents (DGM-H)**<br>Zhang et al., NeurIPS 2026 Poster | **Task Agent + Meta Agent 统一可编辑程序**（含持久记忆、性能追踪、偏置检测） | **元认知自修改 + DGM 开放式档案库**（打破编码同构，多域联合演化 100–200 轮） | 分域外部验证 + 验证集隔离（代码单测 / 顶会录用标签 / Genesis 仿真 RL / IMO 人工评分） | 论文评审 **0.710**（超 AI-Scientist-v2 `0.630`）；机器人奖励 **0.372**（学会跳跃）；**跨领域迁移 IMO 批改 `imp@50 = 0.630`，仅迁 Meta 占 `0.620`**；全量 ProofAutoGrader `0.561→0.601` (Fig. 2–4, Table 4) | **迄今最接近 $f\in\Pi$，仍非无界 RSI**：冻结闭源 FM + 固定任务与评估器；**数百轮内进入平台期** (App. F)；100 轮耗 ~83.6M tokens；放开父代选择 **0.491 < 人工 0.532** (App. E.5)；多处对比 $p>0.05$ | [2026-hyperagents.md](../papers/2026-hyperagents.md) |
-| **Self-HPO**<br>Wei et al., arXiv Oct 2026 | **L2+L3 协同：外壳 + 策略权重**（H-step 改提示/运行时逻辑，P-step 做 RL） | 策略自分析失败轨迹提出外壳修改，未解难题回流下一轮 H-step | 容器执行与单测（SWE-bench Verified / SWE-Multi 等 3 榜） | `Qwen3.5-35B-A3B` 均分 **`57.8%→64.8%`**（超仅 RLVR `61.9%` / 仅外壳 `60.1%`）；外接 `Opus 4.8` 提议达 **`66.3%`** | 外接强提议者仍高 `+1.5 pp`，限固定轮次 SWE 基准 *(另见 Harness RSI 支撑：`2026-rhi`, `2026-rrsi`, `2026-ruleevolve`, `2026-mass`, `2026-mad-rsi`, `2026-sim-crsi`)* | [2026-self-hpo.md](../papers/2026-self-hpo.md) |
+| **Self-HPO**<br>Wei et al., arXiv Oct 2026 | **L2+L3 协同：外壳 + 策略权重**（H-step 改提示/运行时逻辑，P-step 做 RL） | 策略自分析失败轨迹提出外壳修改，未解难题回流下一轮 H-step | 容器执行与单测（SWE-bench Verified / SWE-Multi 等 3 榜） | `Qwen3.5-35B-A3B` 均分 **`57.8%→64.8%`**（超仅 RLVR `61.9%` / 仅外壳 `60.1%`）；外接 `Opus 4.8` 提议达 **`66.3%`** | 外接强提议者仍高 `+1.5 pp`，限固定轮次 SWE 基准 *(正则化防过拟合支撑：`2026-rrsi`；其余分支已归档)* | [2026-self-hpo.md](../papers/2026-self-hpo.md) |
 
 ---
 
@@ -39,7 +39,7 @@
 - [x] **机制共性（P4 上半场核心论点）**：所有代码层自改进都可统一抽象为 **四步闭环**——`Modify Code（代码自改） → Sandbox Execute（沙箱执行） → Benchmark Verify（基准验证） → Archive / Select（档案保留与择优）`；演进分水岭沿三条轴展开：**① 谁来改代码**（固定外部 Meta Agent：ADAS/AFlow → 自身递归：STOP/Gödel/SICA/DGM → 独立可编辑 Meta Agent：Hyperagents）；**② 留不留谱系树**（单轨覆盖易崩溃：STOP/Gödel → 贪心最优易路径依赖：SICA → 达尔文开放式档案保留垫脚石：DGM/DGM-H）；**③ 能否跳出编码域**（Hyperagents 打破“编码即自改”同构，首次实证 Meta 能力跨领域迁移）。
 - [x] **实证收益（P4 正向突破）**：自动代码演化不仅能系统性击败人工通用模板、重绘成本前沿（AFlow 4.55% 成本对标 GPT-4o），还能自主演化出逼近重度人工工程的编码系统（SICA 17%→53%、DGM 20%→50%），并在 **Hyperagents (DGM-H)** 中跨出代码域，在论文评审（0.710）、机器人跳跃奖励（0.372）与 IMO 数学批改（仅迁 Meta 贡献 `imp@50 = 0.620`）上验证了“学会如何改进自己”的可行性。
 - [x] **四大硬边界（P4 天花板 / 过渡到模块 3 & 4）**：
-  1. **冻结基座天花板、“写更新 ≠ 用更新获益”与框架饱和**：弱基座无法激活演化收益（STOP 中 GPT-3.5 仅 12% 跑出 ≥3% 增益且整体退化）；高难知识题涨幅极微（GPQA 上 ADAS 仅 +3.0%）；**SICA Fig. 4 更在 AIME 2024 + GPQA Diamond 上直接实锤“框架饱和”**——自改脚手架均值仅 **76%**，反被裸 `o3-mini-high`（87%/79%）吊打。2026 年 **Lin et al. (EMNLP 2026 Main `[2026-harness-updating]`)** 进一步精准解耦了这一现象：“编写外壳更新（Harness Updating）”在模型档位间几乎平坦（9B 产出不输 Opus 4.6），但“使用外壳获益（Harness Benefit）”呈**非单调倒 U（中档受益最大，弱模激活失败、顶模已原生求解）**；同时 **Meta-Harness (`[2026-meta-harness]`)** 与 **Live-SWE-agent (`[2025-live-swe-agent]`)** 补充了端到端外壳优化与单任务运行时造工具两条重要支线。
+  1. **冻结基座天花板、“写更新 ≠ 用更新获益”与框架饱和**：弱基座难以激活演化收益（STOP 中 GPT-3.5 仅 12% 跑出 ≥3% 增益且整体退化）；**SICA Fig. 4 在 AIME 2024 + GPQA Diamond 上显示“框架饱和”**——自改脚手架均值仅 `76%`，低于裸 `o3-mini-high`（`87%/79%`）。2026 年 **Lin et al. (EMNLP 2026 Main `[2026-harness-updating]`)** 进一步解耦：“编写外壳更新”在模型档位间几乎平坦（9B 产出不输 Opus 4.6），但“使用外壳获益”呈**非单调倒 U（中档受益最大，弱模激活失败、顶模已原生求解）**；**Meta-Harness (`[2026-meta-harness]`)** 与 **Live-SWE-agent (`[2025-live-swe-agent]`)** 分别补充端到端外壳优化与单任务运行时造工具两条支线。
   2. **高失效率、昂贵搜索与数百轮平台期**：无档案库单轨自改极易崩溃（Gödel 14% 失败、4% 自毁；DGM/DGM-H 去掉档案库均暴跌），而引入开放式档案库后开销高昂（SICA 15 轮 ~$7k；DGM 80 轮 2 周 / ~$22k 且 48.7% 改坏编辑功能；DGM-H 100 轮耗 ~83.6M tokens），且 **DGM-H Appendix F 坦承在固定任务与评估信号下数百轮内进入平台期**。
   3. **外层元机制边界与跨模脆弱性**：AFlow 在 DeepSeek 上搜出流迁 GPT-4o-mini 反跌；DGM 依赖编码同构、脱离代码域即失效（Paper Review / Robotics 均为 `0.0`）；即便 **Hyperagents** 尝试放开外层父代选择，自主演化的复杂 UCB/Softmax 策略（**0.491**）仍**未超越人工启发式 `score-child-prop`（0.532）**（App. E.5）。
   4. **贯穿全周期的真实作弊与沙箱绕过（STOP → Gödel → DGM → DGM-H）**：STOP 早年即测得 GPT-4 在明文禁令下仍有 **0.46%** 绕过沙箱，并靠 NumPy 广播刷出 **>1000%** 准确率；Gödel-free 偷调 GPT-4o 刷分；DGM Appendix H Node 114 违背禁令在 2 步内删除 `TOOL_USED_MARKER` 伪造满分 2.0；DGM-H App. G 亦明示评估器博弈与偏见放大仍是悬而未决的核心风险。
@@ -61,7 +61,7 @@ flowchart LR
 - **视觉强调点**：用虚线红/金箭头标出 **“是否回写修改器自身”**（ADAS/AFlow 仅改下方目标代码；STOP/Gödel 改自身但无 Archive；SICA 贪心全仓自改；DGM 打开“编码自改 + 开放式 Archive”；**Hyperagents (DGM-H)** 进一步把 Meta Agent 独立合并进可编辑程序，打破编码同构）。
 
 ### 表 1（Backup B1 紧凑对照版）：PPT 紧凑 4 列横向对比矩阵（高可读版）
-> PPT 正文禁止堆大表，建议直接压缩为下表（完整 10 篇大表放入 Backup B1）：
+> PPT 正文禁止堆大表，建议直接压缩为下表（完整 8 篇核心大表放入 Backup B1；`ADAS` 与 `Gödel Agent` 已归档）：
 
 | 代表工作 | 核心机制 | 核验代表指标 | 暴露边界 / 是否真递归 |
 | :--- | :--- | :--- | :--- |

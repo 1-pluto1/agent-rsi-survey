@@ -7,7 +7,7 @@ url: "https://aclanthology.org/2025.acl-long.1354/"
 module: "02-scaffold-self-mod"
 contributor: "@1-pluto1"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2024-Gödel Agent：《Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement》

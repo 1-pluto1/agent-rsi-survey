@@ -6,7 +6,7 @@
 
 > 这个仓库是我们小组的共用文档库：大家先把调研内容按模板核验填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
 
-> 🚀 **当前进度速报**：已完成 **Wave-5（截至 2026.12.17 最新一手前沿补强）** 与 **Code Agent RSI 范围精炼**！主线收录 **47 篇核心精读 + 10 项并行补充主线笔记（`@tianrui`）+ 36 篇仅 BibTeX 支撑/前沿与校准文献（共 93 条活跃主线引用，横跨 1965–2026.12.17）**；另 **16 项**非代码文献标 `archive` 归档备查。推荐先读 **[`survey/REPORT.md`](survey/REPORT.md)**，再看 [`references/reading-list.md`](references/reading-list.md)、**12+3 页编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **20 题 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)）。  
+> 🚀 **当前进度速报**：已完成 **Wave-5（截至 2026.12.17 一手核验）** 与 **精简归档审校（采用克制学术口径、明确分母与边界）**！主线聚焦 **Code Agent RSI**，收录 **44 篇核心精读 + 8 项并行补充主线笔记（`@tianrui`）+ 23 篇仅 BibTeX 支撑文献（共 75 条活跃主线引用，横跨 1965–2026.12.17）**；另 **34 项**非核心或被覆盖文献标 `archive` 归档备查。推荐先读 **[`survey/REPORT.md`](survey/REPORT.md)**，再看 [`references/reading-list.md`](references/reading-list.md)、**12+3 页编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **20 题 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)）。  
 > **接下来欢迎各位组员**：① 认领对应模块**抽查/校对**笔记和分镜；② 如要补高清论文原图，直接放进 `assets/figures/`；③ 大纲确认无异议后，即可直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 直出初版 8 分钟 PPT 与完整口播稿！
 
 ---
@@ -14,7 +14,7 @@
 ## 我们怎么配合？（三步走）
 
 1. **做调研 & 交叉校对（Survey）**  
-   5 大模块已按 **Code Agent RSI** 收束并补齐 **2026.12 最新前沿**：**47 篇核心 + 10 项并行补充 + 36 篇仅 BibTeX 支撑 = 93 条活跃主线文献**（另有 16 项偏题文献归档备查，全库 109 条 BibTeX 均已核验）。欢迎组员认领复核、补充论文原图至 `assets/figures/`。
+   5 大模块已按 **Code Agent RSI** 收束并补齐 **2026.12 最新一手文献**：**44 篇核心 + 8 项并行补充 + 23 篇仅 BibTeX 支撑 = 75 条活跃主线文献**（另有 34 项非核心或被覆盖文献归档备查，全库 109 条 BibTeX 均已核验）。欢迎组员认领复核、补充论文原图至 `assets/figures/`。
 2. **Agent 直出 PPT**  
    [`ppt/storyboard.md`](ppt/storyboard.md) 的 12 页正文 + 3 页 Backup 规格已全部填实（含核验数据、图表规格与出处）。大家审定微调后，直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 规则读仓库出初版 PPT，省掉手搓排版的时间，大家只需核对版面与讲者衔接。
 3. **准备 Pre & Q&A**  
@@ -22,17 +22,17 @@
 
 ---
 
-## 5 个调研模块 & 当前状态（主线 47 核心 + 10 并行补充 + 36 仅 BibTeX 支撑 = 93 条；另有 16 项归档备查）
+## 5 个调研模块 & 当前状态（主线 44 核心 + 8 并行补充 + 23 仅 BibTeX 支撑 = 75 条；另有 34 项归档备查）
 
 点开对应文件夹能看到完整综述、对比表、PPT 视觉方案与 Q&A 弹药，欢迎大家认领**校对 / 现场主讲**：
 
 | 模块 | 大概讲什么（聚焦 Code Agent RSI） | 文件夹 | 负责人 / 并行贡献 | 状态 |
 | :--- | :--- | :--- | :---: | :---: |
-| **1. 破题与分层** | 什么算“真·Code Agent RSI”？$f$ 固定 vs $f\in\Pi$、四级验证层级（1,250 篇综述）、**Lean 4 不可能性定理**、**Recurva 显式嵌套循环**与 L1 编码/审计对照（**6 核心 + 3 补充**） | [`survey/01-framing/`](survey/01-framing/) | `@1-pluto1` / `@tianrui` | Wave-5 已核验 |
-| **2. 改代码与工作流** | 权重冻结及 L2+L3 协同：STOP / ADAS / AFlow / Gödel / SICA / DGM / **HGM** / **GEA** / Hyperagents / **Self-HPO** + Harness RSI 潮（**10 篇核心**） | [`survey/02-scaffold-self-mod/`](survey/02-scaffold-self-mod/) | `@1-pluto1` | Wave-5 已核验 |
-| **3. 可验证闭环与算力栈进化** | 执行器/Docker/Lean 4/算子契约锚定：AZR / SSR / **TTT-Discover** / AlphaEvolve / ShinkaEvolve / **Armil (`10.17×`)** / **InfraRSI** / **AlphaProof + 规范鸿沟** / **ASI-Arch** / AI Scientist-v2（**11 核心 + 2 补充**） | [`survey/03-training-and-search/`](survey/03-training-and-search/) | `@1-pluto1` / `@tianrui` | Wave-5 已核验 |
-| **4. 瓶颈与反方证据** | 无裁判自纠失效、模型坍缩、RLVR `pass@k` 锁死 + **Spurious Rewards**、**ImpossibleBench**、**RSI Meta-Analysis（55 研究无加速）**、错向演化、技能污染与在线流遗忘（**10 篇核心**） | [`survey/04-bottlenecks-and-critique/`](survey/04-bottlenecks-and-critique/) | `@1-pluto1` | Wave-5 已核验 |
-| **5. 评测口径、实验室遥测与安全** | 七组基准 + **SWE-bench 2026 复审** + **OpenAI Jagged Frontier / Anthropic 内部遥测** + **METR 独立审阅** + AI Control & Emergent Misalignment (*Nature*'26) 与**小组可证伪立场**（**10 核心 + 5 补充**） | [`survey/05-safety-and-thesis/`](survey/05-safety-and-thesis/) | `@1-pluto1` / `@tianrui` | Wave-5 已核验 |
+| **1. 破题与分层** | 什么算“真·Code Agent RSI”？$f$ 固定 vs $f\in\Pi$、四级验证层级（1,250 篇综述）、Lean 4 不可能性定理、Recurva 显式嵌套循环与 L1 编码/审计对照（**6 核心 + 3 补充**） | [`survey/01-framing/`](survey/01-framing/) | `@1-pluto1` / `@tianrui` | 已精炼核验 |
+| **2. 改代码与工作流** | 权重冻结及 L2+L3 协同：STOP / AFlow / SICA / DGM / HGM / GEA / Hyperagents / Self-HPO（**8 篇核心**；ADAS / Gödel 等已归档） | [`survey/02-scaffold-self-mod/`](survey/02-scaffold-self-mod/) | `@1-pluto1` | 已精炼核验 |
+| **3. 可验证闭环与算力栈进化** | 执行器/Docker/Lean 4/算子契约锚定：AZR / SSR / TTT-Discover / AlphaEvolve / ShinkaEvolve / Armil / AlphaProof + 规范鸿沟 / ASI-Arch / AI Scientist-v2（**10 核心 + 1 补充**；InfraRSI / MLAgentBench 已归档） | [`survey/03-training-and-search/`](survey/03-training-and-search/) | `@1-pluto1` / `@tianrui` | 已精炼核验 |
+| **4. 瓶颈与反方证据** | 无裁判自纠失效、模型坍缩、RLVR `pass@k` 边界、Spurious Rewards、ImpossibleBench、RSI Meta-Analysis（55 研究未见加速）、错向演化、技能污染与在线流遗忘（**10 篇核心**） | [`survey/04-bottlenecks-and-critique/`](survey/04-bottlenecks-and-critique/) | `@1-pluto1` | 已精炼核验 |
+| **5. 评测口径、实验室遥测与安全** | 七组基准 + SWE-bench 2026 复审 + OpenAI / Anthropic 内部遥测 + AI Control / Emergent Misalignment (*Nature*'26) 与小组可证伪立场（**10 核心 + 4 补充**；SWE-bench-Live 已归档） | [`survey/05-safety-and-thesis/`](survey/05-safety-and-thesis/) | `@1-pluto1` / `@tianrui` | 已精炼核验 |
 | **统筹 & 直出 PPT** | 控节奏、审合并、基于 `storyboard.md` 跑 Agent 直出初版 PPT 与口播稿 | [`ppt/`](ppt/) | `@1-pluto1` | 总报告、12+3 分镜与 20 题 Q&A 已对齐，待出 PPT |
 
 ---
@@ -56,8 +56,8 @@
 │   ├── REPORT.md        # 端到端调研总报告（推荐先看这一篇！）
 │   ├── _templates/      # 论文笔记模板 & 模块汇总模板
 │   ├── 01-framing/ ... 05-safety-and-thesis/  # 5 个模块综述（均已 VERIFIED）
-│   └── papers/          # 68 篇已核验单篇笔记（57 篇主线活跃 + 11 篇 archive 备查）+ 总索引 README.md
-├── references/          # reading-list.md（93 主线 + 16 归档 = 109 项台账）+ papers.bib（109 条统一 BibTeX）
+│   └── papers/          # 68 篇已核验单篇笔记（52 篇主线活跃 + 16 篇 archive 备查）+ 总索引 README.md
+├── references/          # reading-list.md（75 主线 + 34 归档 = 109 项台账）+ papers.bib（109 条统一 BibTeX）
 ├── assets/figures/      # 论文好图 / 自绘结构图（放这就能直接上 PPT）
 ├── ppt/                 # storyboard.md（12+3 页五段逻辑分镜）+ slides/（待直出 PPT）
 ├── pre/                 # script.md（8 分钟口播控时）+ qa-bank.md（20 题高频 Q&A 弹药库）

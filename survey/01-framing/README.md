@@ -62,7 +62,7 @@
 | **1. 改进对象（Object vs Meta）** | 仅改进**面向当前任务的解题器/策略 $\Pi$**，优化器 $f$ 固定 | 同步改进**改进器本身**（$f \in \Pi$）：下一代不仅更会解题，还更会“发现改进” | 固定任务难度，检验第 $k+1$ 代提出有效改进的**速度/成功率**是否高于第 $k$ 代 |
 | **2. 迭代动力学（Convergence vs Non-Saturating）** | 单调趋近基座/验证器上限，数轮内迅速进入**性能平台期** | 呈现跨代、可复合的**非饱和增益**（克服单一局部最优与常数瓶颈） | 绘制多代性能曲线与边际收益 $\Delta U_k / \Delta \text{Compute}_k$，观察是否坍缩至 0 |
 | **3. 泛化边界（In-Bench vs OOD Transfer）** | 增益局限在被优化的评测集/工具链，甚至出现 Benchmark 过拟合或作弊 | 学到的改进机制可迁移至**未见任务分布（OOD）与非平稳变化环境** | 在 Held-out OOD 基准与环境规则变动后，测量保留率（Retention）与泛化增益 |
-| **4. 成本与安全稳定性（Sustainable Autonomy）** | 依靠暴涨 Token/调用次数换分（如 18× 成本差），或长程演化发生目标漂移 | 在**受控算力预算**与**对齐约束**下保持正向演化，无安全退化 | 引入 Cost-Normalized Gain 与长程安全漂移审计（呼应 Gao et al. Sec. 7–8） |
+| **4. 成本与安全稳定性（Sustainable Autonomy）** | 依靠大幅增加 Token/调用次数换分（如 18× 成本差），或长程演化发生目标漂移 | 在**受控算力预算**与**对齐约束**下保持正向演化，无安全退化 | 引入 Cost-Normalized Gain 与长程安全漂移审计（呼应 Gao et al. Sec. 7–8） |
 
 > **延伸边界辨析：Online Learning（在线学习 / TTT / 持续学习）与 Code Agent RSI 的关系**  
 > Online Learning 聚焦“打破静态训练–推理割裂、边交互边更新”，是通向 RSI 的**必要地基**；在代码 Agent 中主要落位为 **测试时在线 RL 改算子/代码（TTT-Discover）** 与 **非参数在线外壳/记忆演进（GEPA / ACE / ReasoningBank / Meta-Harness）**。但 **Online Learning ≠ 真 RSI**：① 绝大多数在线学习外层更新规则 $f$ 固定；② TTT-Discover 按单题特化、刻意放弃跨题泛化；③ 非参数在线演化在漂移任务流中同样陷入共享外壳覆写与记忆检索碰撞（Chen et al., NeurIPS 2026 TTCLW `[2026-agents-continual-learners]`）。详见模块 3、模块 4 与 [`pre/qa-bank.md`](../../pre/qa-bank.md) Q15。

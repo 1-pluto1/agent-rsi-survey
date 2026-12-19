@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2611.11558"
 module: "03-training-and-search"
 contributor: "1-pluto1"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2026 InfraRSI：《Harnessing Recursive Self-Improvement for Training Infrastructure》

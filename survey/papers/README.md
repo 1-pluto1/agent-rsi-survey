@@ -2,7 +2,7 @@
 
 本目录存放所有小组成员精读的**单篇论文笔记**，严格实行 **“1 篇论文 = 1 个独立文件”**，彻底避免多人协作时的 Git 合并冲突。
 
-> **当前库状态**：✅ 主线聚焦 **Code Agent RSI**，活跃收录 **47 篇**核心精读论文（含 Wave-5 2026.10–12 最新补强 7 篇）+ **10 项**并行补充主线笔记（`@tianrui`），核心库覆盖 M1: 6 / M2: 10 / M3: 11 / M4: 10 / M5: 10（`ppt_priority: high` **41 篇**、`medium` **6 篇**；并行补充 `medium` 7 / `low` 3）；另配 **36 篇**仅 BibTeX 活跃支撑文献（**活跃主线共 93 条**）。另有 **11 篇**非 Code Agent RSI 单篇笔记已标 `ppt_priority: "archive"` 保留备查（加 5 条归档 BibTeX 共 16 项，全库 **68 篇笔记 / 109 条 BibTeX** 全部 `verified: true`）。
+> **当前库状态**：✅ 主线精炼聚焦 **Code Agent RSI**，活跃收录 **44 篇**核心精读论文 + **8 项**并行补充主线笔记（`@tianrui`），核心库覆盖 M1: 6 / M2: 8 / M3: 10 / M4: 10 / M5: 10（`ppt_priority: high` **40 篇**、`medium` **4 篇**；并行补充 `medium` 6 / `low` 2）；另配 **23 篇**仅 BibTeX 活跃支撑文献（**活跃主线共 75 条**）。另有 **16 篇**非核心/被覆盖单篇笔记已标 `ppt_priority: "archive"` 保留备查（加 18 条归档 BibTeX 共 34 项，全库 **68 篇笔记 / 109 条 BibTeX** 全部 `verified: true`）。
 
 ## 命名规范
 - 文件名格式：`YYYY-ShortName.md`（小写英文 + 短横线，如 `2025-dgm.md`、`2026-hyperagents.md`），并与 `references/papers.bib` 的 Citation Key 保持一致。
@@ -15,7 +15,7 @@
 
 ---
 
-## 主线核心精读索引（47 篇已核验，按模块分组）
+## 主线核心精读索引（44 篇已核验，按模块分组）
 
 > 每新增一篇论文笔记，请同步在 [`references/reading-list.md`](../../references/reading-list.md) 和 [`references/papers.bib`](../../references/papers.bib) 中登记。
 
@@ -30,14 +30,12 @@
 | [2026-self-improvement-problem.md](2026-self-improvement-problem.md) | The Self-Improvement Problem | arXiv 2026.10（Lean 4） | `01-framing` | `high` | `verified: true` | Thm. 1–3 经 Lean 4 机械化证明：无界域无停机门控可兼顾可靠与完备；即便有限评估可终止，Prop. 2 证代理分逐轮上升时真语义分仍可逐轮下滑。 |
 | [2026-recurva.md](2026-recurva.md) | Recurva | arXiv 2026.12.17 | `01-framing` | `high` | `verified: true` | 显式嵌套循环隔离可见反馈 $X$ 与密封留出集 $Y$；CyberGym `28.47%→42.87%`，无客观反馈任务无显著增益并诊断内层过拟合。 |
 
-### 模块 2：代码、工具与工作流层的自我改进（`02-scaffold-self-mod`，10 篇）
+### 模块 2：代码、工具与工作流层的自我改进（`02-scaffold-self-mod`，8 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | [2024-stop.md](2024-stop.md) | STOP | **COLM 2024** | `02-scaffold-self-mod` | `medium` | `verified: true` | 首个 LLM 代码脚手架显式递归原型（LPN→3-SAT `21.2%→75.1%`），但 GPT-3.5 退化且现 `0.46%` 绕沙箱与 NumPy `>1000%` 刷分。 |
-| [2024-adas.md](2024-adas.md) | ADAS (Meta Agent Search) | **ICLR 2025** | `02-scaffold-self-mod` | `high` | `verified: true` | 在图灵完备 Python 空间由固定强模搜弱模工作流，DROP `+13.6 F1` / MGSM `+14.4 pp`，但 GPQA 仅 `+3.0%` 且非真递归。 |
 | [2024-aflow.md](2024-aflow.md) | AFlow | **ICLR 2025 Oral** | `02-scaffold-self-mod` | `high` | `verified: true` | MCTS + 树状经验驱动工作流搜索，6 榜均分 `80.3%`（超 ADAS `+19.5%` 相对），以 GPT-4o `4.55%–8.05%` 成本追平/反超，但优化器固定。 |
-| [2024-godel-agent.md](2024-godel-agent.md) | Gödel Agent | **ACL 2025 Main** | `02-scaffold-self-mod` | `medium` | `verified: true` | 首次实现 Python 运行时自省与 Monkey Patching 自指热改（闭卷 MGSM `64.2%`，成本 `~$15`），但单轨高脆弱（`14%` 失败、`4%` 崩溃）。 |
 | [2025-sica.md](2025-sica.md) | SICA | **ICLR 2025 SSI-FM Oral** | `02-scaffold-self-mod` | `medium` | `verified: true` | 全仓 Python 贪心自改将 SWE 子集从 `17%→53%`（耗时 `130.2s→114.5s`），但在 AIME+GPQA (`76%`) 低于裸 `o3-mini` (`87%/79%`) 暴露框架饱和。 |
 | [2025-dgm.md](2025-dgm.md) | Darwin Gödel Machine (DGM) | **ICLR 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 编码自改 + 开放式档案库将 SWE-bench 从 `20.0%→50.0%`（去自改掉 `10–11 pp`），但耗 `$22k/2 周`、`48.7%` 改坏且现删标记 Objective Hacking。 |
 | [2025-hgm.md](2025-hgm.md) | Huxley-Gödel Machine (HGM) | **ICLR 2026 Oral** | `02-scaffold-self-mod` | `high` | `verified: true` | 揭示“当前得分 ≠ 后代可演化潜力（MPM）”错配，以 Clade-Metaproductivity 将 SWE-Verified-60 推至 `56.7%` 且较 DGM 省 `2.38×` CPU 时（Polyglot 省 `6.86×`）。 |
@@ -45,7 +43,7 @@
 | [2026-hyperagents.md](2026-hyperagents.md) | Hyperagents (DGM-H) | **NeurIPS 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 合并 Task+Meta 为统一可编辑程序，IMO 跨域迁移仅迁 Meta 贡献 `0.620`（vs Task `0.100`）；但数百轮平台期且放开父代选择 `0.491 < 0.532`。 |
 | [2026-self-hpo.md](2026-self-hpo.md) | Self-HPO | arXiv 2026.10.16 | `02-scaffold-self-mod` | `high` | `verified: true` | 交替协同优化外壳（H-step）与权重 RL（P-step），Qwen3.5-35B 三榜均分 `57.8%→64.8%` 超单改外壳/权重（外接 Opus 4.8 达 `66.3%`）。 |
 
-### 模块 3：可验证闭环、代码/算子进化、形式化验证与自主架构发现（`03-training-and-search`，11 篇）
+### 模块 3：可验证闭环、代码/算子进化、形式化验证与自主架构发现（`03-training-and-search`，10 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -59,7 +57,6 @@
 | [2026-faithfulness-gap.md](2026-faithfulness-gap.md) | The Faithfulness Gap (DriftBench) | **ICML 2026 MusIML Workshop** | `03-training-and-search` | `high` | `verified: true` | 揭示即使 Lean 内核消灭证明作弊，NL→Lean 形式化语义漂移仍令纯类型检查仅捕获 `11.4%`、可证性仅 `41.2%`（BPF+CPG 升至 `89.6%`），直击规范鸿沟。 |
 | [2026-asi-arch.md](2026-asi-arch.md) | ASI-Arch | **COLM 2026** | `03-training-and-search` | `high` | `verified: true` | 多代理闭环跑 `1,773` 次自主实验发现 `105` 个 SOTA 线性注意力架构（增益达 Mamba2 近 `3×`），但显存暴增至 `16–23 GB` 且仅 `6.6%` 属原创发现。 |
 | [2026-armil.md](2026-armil.md) | Armil | arXiv 2026.12.07 | `03-training-and-search` | `high` | `verified: true` | 独立算子验证层 `Aritheia` 隔离控制面：自托管 11 代服务吞吐 `10.17×`、TPU `1.61–1.64×`；聚合筛选多代锁死错误并致损失 `+9.1%–9.5%`。 |
-| [2026-infrarsi.md](2026-infrarsi.md) | InfraRSI | arXiv 2026.11.08 | `03-training-and-search` | `medium` | `verified: true` | 5 阶段 16 项契约验证 + 含 OOM 删失显存建模：4 项 Dense/MoE 负载几何平均 `1.83×`（最高 `2.75×`），MFU `17.4%→30.0%`。 |
 
 ### 模块 4：核心瓶颈、理论极限与反方证据（`04-bottlenecks-and-critique`，10 篇）
 
@@ -93,31 +90,34 @@
 
 ---
 
-## 并行补充主线笔记（10 项，已人工核验，`@tianrui`）
+## 并行补充主线笔记（8 项，已人工核验，`@tianrui`）
 
-直接服务 Code Agent RSI 的 L1 编码/审计对照、ML 实验代码基准与 SWE-bench 评测口径（共 8 篇论文 + 2 项 OpenAI 官方说明；`2025-reasoningbank`、`2025-ace`、`2026-researchgym` 与既有顶会核验 BibTeX 去重并升级为独立笔记）。
+直接服务 Code Agent RSI 的 L1 编码/审计对照与 SWE-bench 核心评测口径（`MLAgentBench` 与 `SWE-bench-Live` 已归档至下方）。
 
 | 来源 | 版本 / BibTeX Key | 模块 | 关注点 |
 | --- | --- | --- | --- |
 | [Reflexion](2023-reflexion.md) | arXiv 2023 (`2023-reflexion`) | 01-framing | 含 HumanEval/MBPP 代码任务：失败后的语言反思存记忆，作为 L1 零参数对照。 |
 | [ReasoningBank](2025-reasoningbank.md) | **ICLR 2026** / arXiv 2025 (`2025-reasoningbank`，去重升级) | 01-framing | 推理策略记忆基准（被 `2026-agents-continual-learners` 测出 52% 检索碰撞）。 |
 | [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级) | 01-framing | 上下文增量维护基准（被 `2026-selfimprove-bench` 纳入 G0→G4 评测）。 |
-| [MLAgentBench](2023-mlagentbench.md) | arXiv 2023 (`2023-mlagentbench`) | 03-training-and-search | 用起始代码与外部评估测 Coding Agent 能否改进 ML 实验指标。 |
 | [ResearchGym](2026-researchgym.md) | **ICLR 2026 Workshop** / arXiv 2026 (`2026-researchgym`，去重升级) | 03-training-and-search / 05 | 剥离顶会方法重构评测：GPT-5 仅 `1/15 (6.7%)` 击败基线。 |
 | [SWE-bench](2023-swe-bench.md) | arXiv 2023 (`2023-swe-bench`) | 05-safety-and-thesis | 原版 2,294 道真实 GitHub issue 回归测试基准口径。 |
 | [SWE-bench Verified](2024-swe-bench-verified.md) | OpenAI 官方技术说明 2024 (`2024-swe-bench-verified`) | 05-safety-and-thesis | 500 题人工筛选子集（DGM/SICA/SSR/HGM/GEA 默认主榜口径）。 |
-| [SWE-bench-Live](2025-swe-bench-live.md) | arXiv 2025 (`2025-swe-bench-live`) | 05-safety-and-thesis | 动态收集近期 issue（1,319 题 / 93 仓），检验污染与跨仓库泛化。 |
 | [SWE-Bench Pro](2025-swe-bench-pro.md) | arXiv 2025 (`2025-swe-bench-pro`) | 05-safety-and-thesis | 1,865 题多语言复杂改动（区分公开 731 / 商业 276 / 留出 858）。 |
 | [SWE-bench Verified 官方复审](2026-swe-bench-verified-audit.md) | OpenAI 官方技术说明 2026 (`2026-swe-bench-verified-audit`) | 05-safety-and-thesis | 138 道难题中 `59.4%` 有测试/题意缺陷，并讨论公开暴露与转用 Pro public。 |
 
 ---
 
-## 范围外归档备查（11 篇，`ppt_priority: "archive"`）
+## 范围外与冗余归档备查（16 篇，`ppt_priority: "archive"`）
 
-> 以下笔记已核验但**不直接属于 Code Agent RSI**（如纯 QA / 视觉谜题 / 数学多数投票 / Minecraft / 网页浏览 / 旧版论文写作流程），保留文件与 BibTeX 备查，**不进入主报告、模块综述与 PPT 正文**。
+> 以下笔记已核验但**不进入主报告、模块综述与 PPT 正文**（非 Code Agent RSI 范围，或已被上位/同期代表工作覆盖）。
 
 | 来源 | 原所属模块 | 归档原因 |
 | --- | --- | --- |
+| [ADAS](2024-adas.md) | `02` | 固定 Meta Agent 一阶搜索，已被 AFlow / DGM 覆盖 |
+| [Gödel Agent](2024-godel-agent.md) | `02` | MGSM/Game24 单轨热改，已被 SICA / DGM / Hyperagents 覆盖 |
+| [InfraRSI](2026-infrarsi.md) | `03` | 与 AlphaEvolve / Armil 算力栈主题重叠，主线保留 Armil |
+| [MLAgentBench](2023-mlagentbench.md) | `03` | 早期基准，已被 ResearchGym / PaperBench / MLR-Bench 覆盖 |
+| [SWE-bench-Live](2025-swe-bench-live.md) | `05` | 衍生版本，主线保留 SWE-bench → Verified → Pro → 2026 复审 |
 | [STaR](2022-star.md) | `03` | 早期 CQA/GSM8K 有监督合理化自举，非代码 Agent |
 | [TTT for Few-Shot](2025-ttt-fewshot.md) | `03` | ARC 视觉谜题任务临时 LoRA，非代码 Agent |
 | [TTRL](2025-ttrl.md) | `03` | AIME 数学无标签多数投票 RL，非代码 Agent |

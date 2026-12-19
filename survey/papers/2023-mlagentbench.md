@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2310.03302"
 module: "03-training-and-search"
 contributor: "tianrui"
 verified: true
-ppt_priority: "low"
+ppt_priority: "archive"
 ---
 
 # 2023 MLAgentBench：《MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation》

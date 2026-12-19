@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2505.23419"
 module: "05-safety-and-thesis"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2025 SWE-bench-Live：《SWE-bench Goes Live!》
