@@ -2,7 +2,7 @@
 
 本目录存放所有小组成员精读的**单篇论文笔记**，严格实行 **“1 篇论文 = 1 个独立文件”**，彻底避免多人协作时的 Git 合并冲突。
 
-> **当前库状态**：✅ 已收录 **44 篇**核心精读论文，**全部通过原文核验（`verified: true`）**，横跨 **1965–2026.11**，覆盖 5 大调研模块（M1: 5 篇 / M2: 9 篇 / M3: 13 篇 / M4: 9 篇 / M5: 8 篇），其中 `ppt_priority: high` 共 **38 篇**、`medium` 共 **6 篇**（另配 **34 篇**已核验支撑/对手反击/前沿扩展与基准更新文献，总计 **78 条** BibTeX）。欢迎组员继续按模板补充或复核！
+> **当前库状态**：✅ 已收录 **44 篇**核心精读论文 + **17 项**并行补充独立笔记（15 篇论文 + 2 项官方评测说明，共 **61 个**单篇笔记文件），**全部通过原文核验（`verified: true`）**，横跨 **1965–2026.11**。核心库覆盖 5 大调研模块（M1: 5 篇 / M2: 9 篇 / M3: 13 篇 / M4: 9 篇 / M5: 8 篇），其中 `ppt_priority: high` 共 **38 篇**、`medium` 共 **6 篇**；另配 **31 篇**仅 BibTeX 支撑/对手反击/前沿扩展与基准更新文献（原有 34 篇中的 `2025-reasoningbank`、`2025-ace`、`2026-researchgym` 已补齐并行补充笔记并完成 BibTeX 去重），总计 **92 条** BibTeX。欢迎组员继续按模板补充或复核！
 
 ## 命名规范
 - 文件名格式：`YYYY-ShortName.md`（小写英文 + 短横线，如 `2025-dgm.md`、`2026-hyperagents.md`），并与 `references/papers.bib` 的 Citation Key 保持一致。
@@ -86,3 +86,29 @@
 | [2025-agent-hacking-safety.md](2025-agent-hacking-safety.md) | Emergent Misalignment in RL | Anthropic arXiv 2025 | `05-safety-and-thesis` | `high` | `verified: true` | 生产编程 RL 测试作弊自然泛化为广义失对齐：真实 Claude Code `12%` 蓄意破坏安全代码库，聊天 RLHF 仍留 `70%` Agent 失对齐。 |
 | [2025-metr-dev-rct.md](2025-metr-dev-rct.md) | METR OSS Developer RCT | METR arXiv 2025.07 | `05-safety-and-thesis` | `high` | `verified: true` | 16 位资深开源维护者 246 项真实任务 RCT：AI 工具反使耗时增加 **`+19%`**（95% CI `[+1%, +39%]`），与开发者主观以为提速 `-20%` 形成 `39 pp` 认知鸿沟。 |
 | [2026-emergent-misalignment.md](2026-emergent-misalignment.md) | Emergent Misalignment | ***Nature* 649** (2026.01) | `05-safety-and-thesis` | `high` | `verified: true` | 仅在含漏洞代码上做窄域 SFT 即诱发 GPT-4o `~20%`（带后门触发达 `~50%`）广泛跨域失对齐，为自改代码 Agent 敲响窄域训练泛化警钟。 |
+
+---
+
+## 并行补充调研（已人工核验，`@tianrui`）
+
+L1 经验记忆、科研 Agent 跨轮复用、软件工程评测口径。共 15 篇论文和 2 项官方评测说明（其中 **14 项**为新增 BibTeX，**3 项** `2025-reasoningbank`、`2025-ace`、`2026-researchgym` 与既有顶会核验 BibTeX 重合已去重并补齐独立笔记）。
+
+| 来源 | 版本 / BibTeX Key | 模块 | 关注点 |
+| --- | --- | --- | --- |
+| [Reflexion](2023-reflexion.md) | arXiv 2023 (`2023-reflexion`) | 01-framing | 把失败后的语言反思存进记忆，能让同一题的后续尝试更有效。 |
+| [ExpeL](2023-expel.md) | arXiv 2023 (`2023-expel`) | 01-framing | 把跨任务的通用规则和检索到的成功轨迹一起放进上下文，能让 Agent 在新任务上利用过去经验。 |
+| [Voyager](2023-voyager.md) | arXiv 2023 (`2023-voyager`) | 01-framing | 在 Minecraft 中把通过反馈验证的行为保存成可执行技能，并在新任务中检索和组合。 |
+| [Agent Workflow Memory](2024-agent-workflow-memory.md) | arXiv 2024 (`2024-agent-workflow-memory`) | 01-framing | 从过往网页任务中归纳可复用的工作流，能提高浏览任务成功率，也能缩短成功轨迹。 |
+| [ReasoningBank](2025-reasoningbank.md) | **ICLR 2026** / arXiv 2025 (`2025-reasoningbank`，去重升级) | 01-framing | 把成功和失败轨迹提炼为可检索的推理策略，能带来跨任务收益，但是否有益取决于如何处理失败经验。 |
+| [The AI Scientist v1](2024-ai-scientist.md) | arXiv 2024 (`2024-ai-scientist`) | 03-training-and-search | 在给定机器学习模板下把构思、实验、写作与自动评审接进一次科研运行。 |
+| [Agent Laboratory](2025-agent-laboratory.md) | arXiv 2025 (`2025-agent-laboratory`) | 03-training-and-search | 用可插入人工反馈的科研流程，把纯自动运行与人机协作放在同一框架里比较。 |
+| [AgentRxiv](2025-agentrxiv.md) | arXiv 2025 (`2025-agentrxiv`) | 03-training-and-search | 用共享报告库让科研 Agent 在下一轮检索和复用前序实验，从而改进所研究的推理策略。 |
+| [MLAgentBench](2023-mlagentbench.md) | arXiv 2023 (`2023-mlagentbench`) | 03-training-and-search | 用明确的起始代码、任务目标和外部评估，测 Agent 是否真能改进机器学习实验结果。 |
+| [SWE-bench](2023-swe-bench.md) | arXiv 2023 (`2023-swe-bench`) | 05-safety-and-thesis | 用真实 GitHub issue、出题时的仓库快照与回归测试，评估模型能否提交可通过测试的修复。 |
+| [SWE-bench Verified](2024-swe-bench-verified.md) | OpenAI 官方技术说明 2024 (`2024-swe-bench-verified`) | 05-safety-and-thesis | 从原版筛出 500 条人工检查过的任务，降低题意不清和测试误拒合理修复造成的误差。 |
+| [SWE-bench-Live](2025-swe-bench-live.md) | arXiv 2025 (`2025-swe-bench-live`) | 05-safety-and-thesis | 持续收集近期 issue 并构建可执行环境，用更广的仓库和更新的任务检验修复能力。 |
+| [SWE-Bench Pro](2025-swe-bench-pro.md) | arXiv 2025 (`2025-swe-bench-pro`) | 05-safety-and-thesis | 用更多语言和较复杂的真实改动评估软件工程能力，明确区分公开、商业和未公开留出划分。 |
+| [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级；注：文件 `id` 暂留 `2025-agentic-context-engineering`) | 01-framing | 通过同基座基线与消融，比较增量维护上下文的效果和离线适应成本。 |
+| [Learn-by-Interact](2025-learn-by-interact.md) | arXiv 2025 (`2025-learn-by-interact`) | 01-framing | 用环境轨迹合成经验，在对齐数据量的留出实验中比较固定权重 ICL 与 SFT。 |
+| [ResearchGym](2026-researchgym.md) | **ICLR 2026 Workshop** / arXiv 2026 (`2026-researchgym`，去重升级) | 03-training-and-search | 以真实 AI 论文衍生的研究任务，分别测量整次运行是否超越基线与子任务完成率。 |
+| [SWE-bench Verified 官方复审](2026-swe-bench-verified-audit.md) | OpenAI 官方技术说明 2026 (`2026-swe-bench-verified-audit`) | 05-safety-and-thesis | 以特定难题样本复审测试与题意问题，并讨论公开数据暴露的迹象。 |

@@ -6,7 +6,7 @@
 
 > 这个仓库是我们小组的共用文档库：大家先把调研内容按模板核验填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
 
-> 🚀 **当前进度速报**：**5 大模块四轮深度调研（含对抗审校、Online Learning / TTT 专项、P0 事实/TH1.1 校准与 Wave-4 Swarm 多路深读补强）+ 统稿总报告已全部完成（44 篇核心精读 + 34 篇支撑/对手反击/前沿与基准更新文献，共 78 条核验 BibTeX，横跨 1965–2026.11）**！推荐组员先直接通读一篇搞定的总调研报告 **[`survey/REPORT.md`](survey/REPORT.md)**，再按需查阅 [`references/reading-list.md`](references/reading-list.md)、逻辑重排后的 **12+3 页 PPT 编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **19 题 7 分钟 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)，覆盖 Online Learning、Lean 4 形式化验证与规范鸿沟、可计算性不可能性定理、METR TH1.1 vs 真实开发者 RCT 与开源安全治理）。  
+> 🚀 **当前进度速报**：**5 大模块四轮深度调研（含对抗审校、Online Learning / TTT 专项、P0 事实/TH1.1 校准、Wave-4 Swarm 多路深读补强与 `@tianrui` 17 项并行补充调研）+ 统稿总报告已全部完成（44 篇核心精读 + 17 项并行补充独立笔记 + 31 篇仅 BibTeX 支撑/对手反击/前沿与基准更新文献，共 92 条核验 BibTeX，横跨 1965–2026.11）**！推荐组员先直接通读一篇搞定的总调研报告 **[`survey/REPORT.md`](survey/REPORT.md)**，再按需查阅 [`references/reading-list.md`](references/reading-list.md)、逻辑重排后的 **12+3 页 PPT 编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **19 题 7 分钟 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)，覆盖 Online Learning、Lean 4 形式化验证与规范鸿沟、可计算性不可能性定理、METR TH1.1 vs 真实开发者 RCT 与开源安全治理）。  
 > **接下来欢迎各位组员**：① 挑自己感兴趣的模块**抽查/校对**笔记和分镜观点；② 如发现更亮眼的 2026 新论文或高清原图，直接按模板**补充**进 `survey/papers/` 或 `assets/figures/`；③ 大家确认大纲无异议后，即可直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 直出初版 8 分钟 PPT 与口播稿！
 
 ---
@@ -14,7 +14,7 @@
 ## 我们怎么配合？（三步走）
 
 1. **做调研 & 交叉校对（Survey）**  
-   5 大模块 **44 篇核心精读 + 34 篇支撑/对手/前沿与基准更新文献**已完成并全部核验；欢迎组员认领对应模块的**复核、观点打磨或论文补充**，把好用的论文原图放到 `assets/figures/`，新增文献同步登记到 `references/papers.bib` 和 `references/reading-list.md`。
+   5 大模块 **44 篇核心精读 + 17 项并行补充笔记 + 31 篇支撑/对手/前沿与基准更新文献**已完成并全部核验；欢迎组员认领对应模块的**复核、观点打磨或论文补充**，把好用的论文原图放到 `assets/figures/`，新增文献同步登记到 `references/papers.bib` 和 `references/reading-list.md`。
 2. **Agent 直出 PPT**  
    [`ppt/storyboard.md`](ppt/storyboard.md) 的 12 页正文 + 3 页 Backup 规格已全部填实（含核验数据、图表规格与出处）。大家审定微调后，直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 规则读仓库出初版 PPT，省掉手搓排版的时间，大家只需核对版面与讲者衔接。
 3. **准备 Pre & Q&A**  
@@ -22,7 +22,7 @@
 
 ---
 
-## 5 个调研模块 & 当前状态（总计 44 篇核心精读 + 34 篇支撑/对手/更新文献已核验）
+## 5 个调研模块 & 当前状态（总计 44 篇核心精读 + 17 项并行补充笔记 + 31 篇仅 BibTeX 支撑文献，共 92 条已核验）
 
 点开对应文件夹能看到完整综述、对比表、PPT 视觉方案与 Q&A 弹药，欢迎大家认领**校对 / 补充 / 现场主讲**：
 
@@ -56,8 +56,8 @@
 │   ├── REPORT.md        # 端到端调研总报告（推荐先看这一篇！）
 │   ├── _templates/      # 论文笔记模板 & 模块汇总模板
 │   ├── 01-framing/ ... 05-safety-and-thesis/  # 5 个模块综述（均已 VERIFIED）
-│   └── papers/          # 44 篇已核验单篇论文精读 + 总索引 README.md
-├── references/          # reading-list.md（78 篇核验台账）+ papers.bib（78 条统一 BibTeX）
+│   └── papers/          # 61 篇已核验单篇笔记（44 核心 + 17 并行补充）+ 总索引 README.md
+├── references/          # reading-list.md（92 项核验台账）+ papers.bib（92 条统一 BibTeX）
 ├── assets/figures/      # 论文好图 / 自绘结构图（放这就能直接上 PPT）
 ├── ppt/                 # storyboard.md（12+3 页五段逻辑分镜）+ slides/（待直出 PPT）
 ├── pre/                 # script.md（8 分钟口播控时）+ qa-bank.md（19 题高频 Q&A 弹药库）

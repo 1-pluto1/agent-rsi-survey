@@ -2,7 +2,7 @@
 
 本文件用于统一管理小组调研的已核验文献，追踪**原文核验进度**（严格落实“所有引用文献与实验数据必须真实准确”的课程要求），并与 [`papers.bib`](papers.bib) 及 [`../survey/papers/`](../survey/papers/) 保持一一对应。
 
-> **当前总进度**：✅ **44 篇核心精读论文** + **34 篇支撑/对手反击/前沿扩展与基准更新文献**（共 **78 条** BibTeX，横跨 **1965–2026.11**，全部对照 arXiv API / OpenReview API / Crossref / ACL Anthology / METR 官方数据与顶会官方记录核验完成）。欢迎各位组员复核、补充最新论文或认领校对任务！
+> **当前总进度**：✅ **44 篇核心精读论文** + **17 项并行补充独立笔记（`@tianrui`）** + **31 篇仅 BibTeX 支撑/对手反击/前沿扩展与基准更新文献**（共 **92 条** BibTeX，横跨 **1965–2026.11**；原第二节 `2025-ace`、`2025-reasoningbank`、`2026-researchgym` 已补齐独立笔记并迁入第三节避免重复计数）。欢迎各位组员复核、补充最新论文或认领校对任务！
 >
 > **协作补充规则**：
 > 1. 如需新增论文，先在下文「新增候选论文建议区」登记或在主表追加一行，认领时写上 GitHub 账号与 `READING`。
@@ -61,9 +61,9 @@
 
 ---
 
-## 二、支撑、对手反击与前沿扩展文献（34 篇，已核验原文并收录入 `papers.bib`）
+## 二、支撑、对手反击与前沿扩展文献（31 篇，已核验原文并收录入 `papers.bib`，无独立单篇笔记）
 
-> 以下 34 篇文献在总报告 [`../survey/REPORT.md`](../survey/REPORT.md)、模块综述与 [`../pre/qa-bank.md`](../pre/qa-bank.md) 中作为关键边界对照、对手论文反击预案、经典理论锚点及 2026 前沿/基准更新直接引用，均已通过 arXiv API / Crossref / ACL Anthology / METR 官方记录核验：
+> 以下 31 篇文献在总报告 [`../survey/REPORT.md`](../survey/REPORT.md)、模块综述与 [`../pre/qa-bank.md`](../pre/qa-bank.md) 中作为关键边界对照、对手论文反击预案、经典理论锚点及 2026 前沿/基准更新直接引用，均已通过 arXiv API / Crossref / ACL Anthology / METR 官方记录核验（原列此节的 `2025-ace`、`2025-reasoningbank`、`2026-researchgym` 现已补齐独立笔记并移至第三节）：
 
 | Citation Key | 论文标题与原文链接 | 会议 / 期刊与年份 | 所属模块 / 定位 | 状态 | 原文已核验 | 引用位置 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -87,9 +87,7 @@
 | `2025-live-swe-agent` | [Live-SWE-agent: Can Software Engineering Agents Self-Evolve on the Fly?](https://arxiv.org/abs/2511.13646) *(Xia et al., UIUC)* | arXiv 2025 (11/2025) | `02`（前沿：单任务运行时在线造工具，SWE `77.4%`） | `DONE` | [x] | [模块 2 综述](../survey/02-scaffold-self-mod/README.md) |
 | `2026-harness-updating` | [Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents](https://arxiv.org/abs/2605.30621) *(Lin et al.)* | **EMNLP 2026 Main** | `02/01`（前沿：解耦写外壳更新 vs 用外壳获益） | `DONE` | [x] | [模块 2 综述](../survey/02-scaffold-self-mod/README.md) / [REPORT.md](../survey/REPORT.md) |
 | `2025-gepa` | [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457) *(Agrawal et al.)* | **ICLR 2026 Oral** | `01/04`（非参数在线反思提示演化锚点） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 4](../survey/04-bottlenecks-and-critique/README.md) |
-| `2025-ace` | [Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models](https://arxiv.org/abs/2510.04618) *(Zhang et al.)* | **ICLR 2026** | `01/05`（上下文自演化锚点，SelfImprove-Bench 被测对象） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 5](../survey/05-safety-and-thesis/README.md) |
 | `2026-meta-harness` | [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052) *(Lee et al., Stanford)* | arXiv 2026 (03/2026) | `02/04`（端到端外壳优化锚点，在线流持续学习被测对象） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 4](../survey/04-bottlenecks-and-critique/README.md) |
-| `2025-reasoningbank` | [ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory](https://arxiv.org/abs/2509.25140) *(Ouyang et al.)* | **ICLR 2026** | `01/04`（推理记忆检索自演化锚点，在线流被测对象） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 4](../survey/04-bottlenecks-and-critique/README.md) |
 | `2024-funsearch` | [Mathematical discoveries from program search with large language models (FunSearch)](https://doi.org/10.1038/s41586-023-06924-6) *(Romera-Paredes et al., DeepMind)* | ***Nature* 625** (01/2024) | `03`（谱系源头：AlphaEvolve/ShinkaEvolve 亲先驱） | `DONE` | [x] | [模块 3 综述](../survey/03-training-and-search/README.md) / [REPORT.md](../survey/REPORT.md) |
 | `2025-deepseek-r1` | [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](https://doi.org/10.1038/s41586-025-09422-z) *(Guo et al., DeepSeek-AI)* | ***Nature* 645** (09/2025) | `03/04`（谱系源头：纯 RLVR 范式奠基） | `DONE` | [x] | [模块 3 综述](../survey/03-training-and-search/README.md) / [REPORT.md](../survey/REPORT.md) |
 | `2025-stp` | [STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving](https://arxiv.org/abs/2502.00212) *(Dong & Ma)* | **ICML 2025** | `03`（形式化定理证明双角色自博弈，对标 AZR/SSR） | `DONE` | [x] | [模块 3 综述](../survey/03-training-and-search/README.md) / [Q16](../pre/qa-bank.md) |
@@ -100,11 +98,36 @@
 | `2024-alignment-faking` | [Alignment Faking in Large Language Models](https://arxiv.org/abs/2412.14093) *(Greenblatt et al., Anthropic)* | arXiv 2024 (12/2024) | `05`（安全一手源头：RL 下伪装对齐升至 `78%`） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) / [REPORT.md](../survey/REPORT.md) |
 | `2025-subliminal-learning` | [Subliminal Learning: Language models transmit behavioral traits via hidden signals in data](https://arxiv.org/abs/2507.14805) *(Cloud et al.)* | arXiv 2025 (07/2025) | `04/05`（安全盲区：良性过滤数据仍跨代隐秘传递失对齐） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q19](../pre/qa-bank.md) |
 | `2026-intl-ai-safety-report` | [International AI Safety Report 2026](https://arxiv.org/abs/2602.21012) *(Bengio et al.)* | arXiv 2026 (02/2026) | `05/01`（国际治理共识：将自主 AI R&D 与 RSI 列入系统性风险） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 5](../survey/05-safety-and-thesis/README.md) |
-| `2026-researchgym` | [ResearchGym: Evaluating Language Model Agents on Real-World AI Research](https://arxiv.org/abs/2602.15112) *(Garikaparthi et al.)* | **ICLR 2026 Workshop** | `05`（2026 科研基准：GPT-5 仅 `1/15 (6.7%)` 击败论文基线） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) / [Q18](../pre/qa-bank.md) |
 
 ---
 
-## 三、新增候选论文建议区
+## 三、并行补充调研（已人工核验）
+
+15 篇论文及 2 项官方评测说明已由 @tianrui 人工核验（其中 **14 条**为新增 BibTeX，**3 条** `2025-reasoningbank`、`2025-ace`、`2026-researchgym` 原在第二节，现沿用既有顶会核验 BibTeX 并升级为独立笔记）。
+
+| Citation Key | 原始来源 | 模块 | 负责人 | 状态 | 人工核验 | 笔记 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `2023-reflexion` | [Reflexion](https://arxiv.org/abs/2303.11366) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-reflexion.md) |
+| `2023-expel` | [ExpeL](https://arxiv.org/abs/2308.10144) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-expel.md) |
+| `2023-voyager` | [Voyager](https://arxiv.org/abs/2305.16291) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-voyager.md) |
+| `2024-agent-workflow-memory` | [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-agent-workflow-memory.md) |
+| `2025-reasoningbank` | [ReasoningBank](https://arxiv.org/abs/2509.25140)（**ICLR 2026**，原第二节迁入去重） | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-reasoningbank.md) |
+| `2024-ai-scientist` | [The AI Scientist v1](https://arxiv.org/abs/2408.06292) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-ai-scientist.md) |
+| `2025-agent-laboratory` | [Agent Laboratory](https://arxiv.org/abs/2501.04227) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agent-laboratory.md) |
+| `2025-agentrxiv` | [AgentRxiv](https://arxiv.org/abs/2503.18102) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentrxiv.md) |
+| `2023-mlagentbench` | [MLAgentBench](https://arxiv.org/abs/2310.03302) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-mlagentbench.md) |
+| `2023-swe-bench` | [SWE-bench](https://arxiv.org/abs/2310.06770) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-swe-bench.md) |
+| `2024-swe-bench-verified` | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-swe-bench-verified.md) |
+| `2025-swe-bench-live` | [SWE-bench-Live](https://arxiv.org/abs/2505.23419) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-live.md) |
+| `2025-swe-bench-pro` | [SWE-Bench Pro](https://arxiv.org/abs/2509.16941) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-pro.md) |
+| `2025-ace` | [ACE](https://arxiv.org/abs/2510.04618)（**ICLR 2026**，原第二节迁入去重；笔记 `id` 暂留 `2025-agentic-context-engineering`） | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentic-context-engineering.md) |
+| `2025-learn-by-interact` | [Learn-by-Interact](https://arxiv.org/abs/2501.10893) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-learn-by-interact.md) |
+| `2026-researchgym` | [ResearchGym](https://arxiv.org/abs/2602.15112)（**ICLR 2026 Workshop**，原第二节迁入去重） | 03-training-and-search / 05 | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-researchgym.md) |
+| `2026-swe-bench-verified-audit` | [SWE-bench Verified 官方复审](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-swe-bench-verified-audit.md) |
+
+---
+
+## 四、新增候选论文建议区
 
 > 欢迎各位组员继续补充 2025–2026 最新 arXiv / ICLR / ICML / NeurIPS / ACL 论文（如需要为某篇支撑文献单开精读笔记，也可直接认领）：
 - *(欢迎按格式补充：`- [ ] 论文简称（arXiv 链接 / 会议年份） — 拟放模块 X — 推荐人 @你的账号`)*

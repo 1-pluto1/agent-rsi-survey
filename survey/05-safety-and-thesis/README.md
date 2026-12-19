@@ -91,6 +91,30 @@ flowchart LR
 
 ---
 
+### 3.4 软件工程评测口径补充
+
+> 新增文献已人工核验。各版本的分数按题集、输入和运行配置分别解释。
+
+| 基准来源 | 任务与划分 | 主要指标与对照口径 |
+| --- | --- | --- |
+| [SWE-bench](../papers/2023-swe-bench.md) | 原版 2,294 道真实 issue，覆盖 12 个 Python 仓库 | resolve rate 以全体题目为分母，同时通过修复测试和回归测试才计为解决。原论文中 BM25 检索与 oracle 上下文分开报告。 |
+| [SWE-bench Verified](../papers/2024-swe-bench-verified.md) | 人工筛选的 500 题，检查 issue 表述和测试 | 同一 GPT-4o / Agentless 组合在原版为 16%，在 Verified 为 33.2%。变化来自换题集的比较。 |
+| [Verified 2026 复审](../papers/2026-swe-bench-verified-audit.md) | 选取 o3 未能稳定解决的 138 道题，人工独立复核 | 子集中 59.4% 有实质性测试或题意问题。该比例的分母是 138 道选中难题。另报告公开数据暴露迹象及改用 Pro public 的原因。 |
+| [SWE-bench-Live](../papers/2025-swe-bench-live.md) | 初始版 1,319 题、93 个仓库，另有 300 题 Lite | OpenHands + Claude 3.7 Sonnet 在 Full 为 19.25%，在 Lite 为 17.67%，在同配置的 Verified 对照为 43.20%。跨集变化还可能来自难度与仓库结构。 |
+| [SWE-Bench Pro](../papers/2025-swe-bench-pro.md) | 1,865 题，其中公开 731、商业 276、留出 858 | 主表在增强题意条件下报告单次 resolve rate。引用时写明划分与是否另给 requirements、interface。 |
+
+**已有方法结果的分母和运行设置**
+
+| 方法与出处 | 实际评测口径 | 可以怎么比较 |
+| --- | --- | --- |
+| [DGM](../papers/2025-dgm.md) §4.2、Fig. 2 | 默认指 SWE-bench Verified，Claude 3.5 Sonnet (New)。先用 60 题筛选，高分候选扩展到 200 题（含原 60 道筛选题），论文组内报告 20.0% → 50.0% | 用同论文初始 Agent 与自改版本对照；另看论文中的跨模型、跨基准实验。 |
+| [SICA](../papers/2025-sica.md) §4、Fig. 3 | SWE-bench Verified 固定随机 50 题，自改运行还使用 LiveCodeBench 等任务，论文报告 17% → 53% | 支持该自改设置内的收益。与 DGM 比较时标明不同子集、基座和执行器。 |
+| [SSR](../papers/2026-self-play-swe-rl.md) §3.1–3.2、Fig. 8 | Verified 500 题、Pro public 731 题，每题一次，不做并行采样或排序 | 人工数据 RL 和自博弈 RL 使用同一组环境镜像训练。CWM-sft 是 RL 前的初始 checkpoint，论文相对初始分数分别报告 +10.4、+7.8 个百分点。 |
+
+**记录分数时至少带上**基准版本及划分、样本数、基座、执行框架、尝试预算与评分条件。以上结果直接测的是软件修复成绩。代际自改需要固定协议追踪多个 Agent 版本，并区分搜索用题与独立泛化题。对于静态公开题集，还应区分早期论文的同配置对照与后续模型的跨版本能力比较。
+
+---
+
 ## 4. 小组核心观点定稿（Group Thesis — 直接用于 P10）
 
 > **P10 断言式标题**：**小组核心观点：人类锚定协同进化已来，无人值守无界 RSI 瓶颈不在“写代码”**

@@ -41,6 +41,24 @@
 
 ---
 
+### 3.1 经验记忆和可执行技能的实证补充
+
+> 下列新增文献已人工对照原文核验。
+
+| 方法 | 改了什么 | 怎么评测和作对照 | 能支持的结论 |
+| --- | --- | --- | --- |
+| [Reflexion](../papers/2023-reflexion.md) | 短期情节记忆中的自然语言反思 | ALFWorld 累计完成率，同样重试但不写反思的 ReAct；HumanEval 和 MBPP 使用 pass@1 | 可改善同题重试，效果取决于反馈质量。 |
+| [ExpeL](../papers/2023-expel.md) | 跨任务通用规则和历史成功示例 | ALFWorld、HotpotQA 和 WebShop，比较 Act、ReAct 及规则／轨迹消融 | 规则与轨迹的作用随任务变化，评测题内重试次数须单列。 |
+| [Voyager](../papers/2023-voyager.md) | 可检索的可执行技能库 | Minecraft 新世界中的未见任务，比较无技能库和库迁移变体 | 同一工具与环境协议下，技能库可迁移到新任务和另一执行器。 |
+| [Agent Workflow Memory](../papers/2024-agent-workflow-memory.md) | 由成功案例归纳的工作流 | WebArena 在线整题成功率；Mind2Web 分开报告步骤和整题成功率 | 在线 AWM 的跨网站步骤成功率提高，整题成功率略降。 |
+| [ReasoningBank](../papers/2025-reasoningbank.md) | 从成功和失败提取的推理记忆 | WebArena 对照无记忆、轨迹记忆与 AWM，另做失败轨迹消融 | 失败经验的价值取决于表示方法，环境步数下降也可伴随总 token 上升。 |
+| [Agentic Context Engineering](../papers/2025-agentic-context-engineering.md) | 局部增补、去重的上下文条目 | AppWorld 分别比较离线 GEPA、在线 Dynamic Cheatsheet 和无增量更新消融 | 固定基座和 ReAct 框架下，局部增量的收益可单独观察。 |
+| [Learn-by-interact](../papers/2025-learn-by-interact.md) | 基于实际交互反向构造的任务和轨迹 | WebArena CMS 留出实验对齐样本量，并分开报告 ICL 与 SFT | ICL 支持固定权重的跨网站适应，SFT 支持使用同类合成数据的另一条路径。 |
+
+**L1／L2 边界用修改对象判断。** Voyager 将可执行技能加入原有执行器的工具库存，固定的课程和调用流程继续选择技能。[DGM](../papers/2025-dgm.md) 编辑 Agent 程序，改变其后续行为。AWM 的主实验把工作流放入上下文，另外报告改变动作空间的变体。比较这些系统时，要分别标注是更新上下文、扩充工具库存还是改写执行程序，并单独记录改进器的选择或更新规则是否也被修改。
+
+**比较预算时分清学习窗口。** Reflexion 在同一道题上反复重试；ExpeL 与 Learn-by-interact 的 ICL 分支使用预先积累的样本；ACE 和 AWM 的在线设置利用此前测试样本的经验。横向比较至少记录学习发生在哪个划分、每题外部反馈与尝试次数、记忆更新成本、最终是逐步还是整题计分。
+
 ## 4. 可操作判别标准：普通优化 / Test-time Search vs 真正的 RSI
 
 为避免课堂汇报陷入概念泛化，本组提出 **4 项可检验的区分标准（Operational Criteria）**：

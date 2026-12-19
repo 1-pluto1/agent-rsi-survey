@@ -1,6 +1,6 @@
 # 8 分钟学术汇报 PPT 编译级分镜规划（Storyboard — Stage 2 Ready, 逻辑重排定稿）
 
-> **状态**：`VERIFIED & COMPILE-READY`（全部数据、图表与引文均已溯源至 [`../survey/REPORT.md`](../survey/REPORT.md)、`survey/01`–`05/README.md`、`survey/papers/*.md`（**44 篇**均 `verified: true`，含 Wave-4 形式化/架构/RCT/安全补强）与 `references/papers.bib`（**78 条**核验 BibTeX，含 34 篇支撑/对手反击/前沿与基准更新，横跨 **1965–2026.11**），**零未核验占位符**）  
+> **状态**：`VERIFIED & COMPILE-READY`（全部数据、图表与引文均已溯源至 [`../survey/REPORT.md`](../survey/REPORT.md)、`survey/01`–`05/README.md`、`survey/papers/*.md`（**44 篇核心 + 17 项并行补充**，共 61 篇均 `verified: true`）与 `references/papers.bib`（**92 条**核验 BibTeX，含 31 篇仅 BibTeX 支撑/对手反击/前沿与基准更新，横跨 **1965–2026.11**），**零未核验占位符**）  
 > **总时长预算**：`8:00`（480s，正文 12 页，20–45 秒/页；另配 3 页 Backup Slides 服务 7 分钟 Q&A，占总分 40%）  
 > **优化后的五段递进因果主线（零反复横跳）**：  
 > `① 立尺子 (P1–P3)` → `② 看突破 L2/L3 (P4–P5)` → `③ 现实基准大考 (P6)` → `④ 挖三层根因与立安全红线 (P7–P9)` → `⑤ 立场、破局路线与收束 (P10–P12)`  
@@ -23,7 +23,7 @@
 | **四、立红线** | **P9** | `0:45` | `6:05` | 根因三（零攻击者错向演化）与工程底线：没有物理隔离就没有安全自进化 | Misevolution/Claude Code 警报 + 隔离架构图 |
 | **五、立立场** | **P10** | `0:45` | `6:50` | 小组核心观点：人类锚定协同进化已来，无人值守无界 RSI 瓶颈不在“写代码” | 2×2 条件边界矩阵 + 3 条核心立场 |
 | **五、指方向** | **P11** | `0:35` | `7:25` | 未来破局三大科研抓手与本组立场的可证伪门槛（G0→G4） | 三支柱路线图 + 可证伪门槛红框 |
-| **五、收束** | **P12** | `0:35` | `8:00` | 总结与全量已核验参考文献（78 条 BibTeX，Q&A） | 金句收束 + 五栏核心核验文献表 |
+| **五、收束** | **P12** | `0:35` | `8:00` | 总结与全量已核验参考文献（92 条 BibTeX，Q&A） | 金句收束 + 五栏核心核验文献表 |
 
 ---
 
@@ -32,7 +32,7 @@
 ### P1 | `0:20` | `01-framing` — 封面破题
 - **主标题**：**让 Agent 自己写代码、自己改进自己，能否形成递归自我改进？**
 - **副标题**：从理论定义、技术路线、现实大考到根因与安全红线的批判性调研
-- **元信息**：中山大学《通用人工智能》（2026 秋）小组汇报 | 8 分钟展示 + 7 分钟 Q&A | **44 篇核心精读 + 34 篇支撑/对手/更新文献**（1965–2026.11，全部原文核验）
+- **元信息**：中山大学《通用人工智能》（2026 秋）小组汇报 | 8 分钟展示 + 7 分钟 Q&A | **44 篇核心精读 + 17 项并行补充笔记 + 31 篇支撑/对手/更新文献**（1965–2026.11，全部原文核验）
 - **视觉规格**：深浅高对比极简学术封面；右侧置简洁矢量闭环图标 `Write Code → Execute & Verify → Rewrite Self`（中心带醒目 `?`）。
 - **页脚引用**：—
 - **衔接提示**：开场直抛核心问题：“今天 Coding Agent 已经能改自己的代码甚至改写 Meta Agent——但这真的通向递归自我改进（RSI）吗？”
@@ -196,7 +196,7 @@
 - **断言式标题**：**总结：写代码只是起点，验证、泛化与隔离才决定 RSI 能走多远**
 - **1 句收束金句**：
   > **“让 Agent 自己写代码改自己”已经打开了强可验证域局部进化与人机协同研发的闸门；但跨越到真正的递归自我改进，取决于我们能否造出不可篡改的验证器、跨级泛化的元进化与高杂乱环境下的可靠探索闭环。**
-- **核心已核验参考文献精简网格（5 栏覆盖全部 44 篇核心 + 34 篇支撑/对手/更新文献 = 78 条 `references/papers.bib`）**：
+- **核心已核验参考文献精简网格（5 栏覆盖全部 44 篇核心 + 17 项并行补充 + 31 篇支撑/对手/更新文献 = 92 条 `references/papers.bib`）**：
   - **M1 理论与全景 (5+7)**：Good (1965) `1965-good-ultraintelligent`；Schmidhuber (2007) `2007-schmidhuber-godel-machine`；AI-GAs `2019-ai-gas`；Self/Meta-Rewarding (ICML'24 / EMNLP'25) `2024-self-rewarding-lms`, `2024-meta-rewarding-lms`；Gao (TMLR'26) `2026-self-evolving-agents-survey`；Chen (2026) `2026-rsi-survey`；Self-Improvement Problem (Lean 4) `2026-self-improvement-problem`；Safety Unverifiability `2026-rsi-unverifiability`；非参数演化锚点 `2025-gepa`, `2025-ace`, `2025-reasoningbank`
   - **M2 代码与元自改 (9+4)**：STOP `2024-stop`；ADAS `2024-adas` & AFlow (ICLR'25 Oral) `2024-aflow`；Gödel `2024-godel-agent`；SICA `2025-sica`；DGM (ICLR'26) `2025-dgm`；HGM (ICLR'26 Oral) `2025-hgm`；GEA `2026-gea`；Live-SWE-agent `2025-live-swe-agent`；Meta-Harness `2026-meta-harness`；Harness Updating (EMNLP'26) `2026-harness-updating`；Hyperagents (NeurIPS'26) `2026-hyperagents`；ELITE (Nov'26) `2026-elite`
   - **M3 权重、形式化、在线 TTT 与架构发现 (13+9)**：STaR `2022-star`；WebRL `2025-webrl`；DeepSeek-R1 (*Nature*'25) `2025-deepseek-r1`；AZR `2025-absolute-zero`；SSR (ICML'26) `2026-self-play-swe-rl`；SDPO (ICML'26) `2026-sdpo`；AlphaProof (*Nature*'26) `2025-alphaproof`；STP `2025-stp`；Faithfulness Gap `2026-faithfulness-gap`；TTT-FewShot `2025-ttt-fewshot`；TTRL `2025-ttrl`；SEAL `2025-seal`；TTT-Discover `2026-ttt-discover`；Nested Learning `2025-nested-learning`；ProRL `2025-prorl`；FunSearch (*Nature*'24) `2024-funsearch`；AlphaEvolve `2025-alphaevolve`；ShinkaEvolve `2025-shinkaevolve`；ThetaEvolve `2026-thetaevolve`；ASI-Arch (COLM'26) `2026-asi-arch`；Dream-RSI `2026-dream-rsi`；AI Scientist-v2 (关联 *Nature*'26) `2025-ai-scientist-v2`
