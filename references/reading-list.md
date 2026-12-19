@@ -120,7 +120,7 @@
 | `2024-swe-bench-verified` | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-swe-bench-verified.md) |
 | `2025-swe-bench-live` | [SWE-bench-Live](https://arxiv.org/abs/2505.23419) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-live.md) |
 | `2025-swe-bench-pro` | [SWE-Bench Pro](https://arxiv.org/abs/2509.16941) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-pro.md) |
-| `2025-ace` | [ACE](https://arxiv.org/abs/2510.04618)（**ICLR 2026**，原第二节迁入去重；笔记 `id` 暂留 `2025-agentic-context-engineering`） | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentic-context-engineering.md) |
+| `2025-ace` | [ACE](https://arxiv.org/abs/2510.04618)（**ICLR 2026**，原第二节迁入去重） | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentic-context-engineering.md) |
 | `2025-learn-by-interact` | [Learn-by-Interact](https://arxiv.org/abs/2501.10893) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-learn-by-interact.md) |
 | `2026-researchgym` | [ResearchGym](https://arxiv.org/abs/2602.15112)（**ICLR 2026 Workshop**，原第二节迁入去重） | 03-training-and-search / 05 | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-researchgym.md) |
 | `2026-swe-bench-verified-audit` | [SWE-bench Verified 官方复审](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-swe-bench-verified-audit.md) |

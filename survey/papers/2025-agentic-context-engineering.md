@@ -1,5 +1,5 @@
 ---
-id: "2025-agentic-context-engineering"
+id: "2025-ace"
 title: "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models"
 authors: "Zhang et al."
 venue_year: "ICLR 2026 / arXiv 2025"

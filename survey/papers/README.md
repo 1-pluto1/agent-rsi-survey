@@ -108,7 +108,7 @@ L1 经验记忆、科研 Agent 跨轮复用、软件工程评测口径。共 15 
 | [SWE-bench Verified](2024-swe-bench-verified.md) | OpenAI 官方技术说明 2024 (`2024-swe-bench-verified`) | 05-safety-and-thesis | 从原版筛出 500 条人工检查过的任务，降低题意不清和测试误拒合理修复造成的误差。 |
 | [SWE-bench-Live](2025-swe-bench-live.md) | arXiv 2025 (`2025-swe-bench-live`) | 05-safety-and-thesis | 持续收集近期 issue 并构建可执行环境，用更广的仓库和更新的任务检验修复能力。 |
 | [SWE-Bench Pro](2025-swe-bench-pro.md) | arXiv 2025 (`2025-swe-bench-pro`) | 05-safety-and-thesis | 用更多语言和较复杂的真实改动评估软件工程能力，明确区分公开、商业和未公开留出划分。 |
-| [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级；注：文件 `id` 暂留 `2025-agentic-context-engineering`) | 01-framing | 通过同基座基线与消融，比较增量维护上下文的效果和离线适应成本。 |
+| [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级) | 01-framing | 通过同基座基线与消融，比较增量维护上下文的效果和离线适应成本。 |
 | [Learn-by-Interact](2025-learn-by-interact.md) | arXiv 2025 (`2025-learn-by-interact`) | 01-framing | 用环境轨迹合成经验，在对齐数据量的留出实验中比较固定权重 ICL 与 SFT。 |
 | [ResearchGym](2026-researchgym.md) | **ICLR 2026 Workshop** / arXiv 2026 (`2026-researchgym`，去重升级) | 03-training-and-search | 以真实 AI 论文衍生的研究任务，分别测量整次运行是否超越基线与子任务完成率。 |
 | [SWE-bench Verified 官方复审](2026-swe-bench-verified-audit.md) | OpenAI 官方技术说明 2026 (`2026-swe-bench-verified-audit`) | 05-safety-and-thesis | 以特定难题样本复审测试与题意问题，并讨论公开数据暴露的迹象。 |
