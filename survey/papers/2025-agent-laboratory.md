@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2501.04227"
 module: "03-training-and-search"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2025 Agent Laboratory：《Agent Laboratory: Using LLM Agents as Research Assistants》

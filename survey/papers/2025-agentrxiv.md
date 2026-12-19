@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2503.18102"
 module: "03-training-and-search"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2025 AgentRxiv：《AgentRxiv: Towards Collaborative Autonomous Research》

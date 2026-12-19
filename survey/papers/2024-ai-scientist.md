@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2408.06292"
 module: "03-training-and-search"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2024 The AI Scientist v1：《The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery》

@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2305.16291"
 module: "01-framing"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2023 Voyager：《Voyager: An Open-Ended Embodied Agent with Large Language Models》

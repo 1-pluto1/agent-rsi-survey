@@ -1,7 +1,7 @@
 # 模块 2：代码、工具与工作流层的自我改进（Scaffold Self-Modification）
 
 > **负责人**：`@1-pluto1`  
-> **状态**：`VERIFIED`  
+> **状态**：`VERIFIED & REFINED`（9 篇核心全部属于 Code Agent RSI）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P4**（路线一：L2 代码与元认知演化）+ **Backup B1**（全量横向对比）
 
 ---
@@ -60,7 +60,7 @@ flowchart LR
 - **视觉强调点**：用虚线红/金箭头标出 **“是否回写修改器自身”**（ADAS/AFlow 仅改下方目标代码；STOP/Gödel 改自身但无 Archive；SICA 贪心全仓自改；DGM 打开“编码自改 + 开放式 Archive”；**Hyperagents (DGM-H)** 进一步把 Meta Agent 独立合并进可编辑程序，打破编码同构）。
 
 ### 表 1（Backup B1 紧凑对照版）：PPT 紧凑 4 列横向对比矩阵（高可读版）
-> PPT 正文禁止堆大表，建议直接压缩为下表（完整 7 篇 7 列大表放入 Backup B1）：
+> PPT 正文禁止堆大表，建议直接压缩为下表（完整 9 篇 7 列大表放入 Backup B1）：
 
 | 代表工作 | 核心机制 | 核验代表指标 | 暴露边界 / 是否真递归 |
 | :--- | :--- | :--- | :--- |

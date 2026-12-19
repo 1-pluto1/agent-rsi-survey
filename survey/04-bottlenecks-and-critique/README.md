@@ -1,7 +1,7 @@
 # 模块 4：核心瓶颈、理论极限与反方证据（Why RSI Stalls）
 
 > **负责人**：`@1-pluto1`  
-> **状态**：`VERIFIED`  
+> **状态**：`VERIFIED & REFINED`（9 篇核心全部直接关联 Code Agent RSI）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P7–P8**（根因一：能力/信息论极限；根因二：非权重污染、在线流遗忘与元 Goodhart）+ **Backup B2** + **Q15**
 
 ---

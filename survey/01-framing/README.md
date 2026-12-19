@@ -1,7 +1,7 @@
 # 模块 1：问题定义、RSI 理论溯源与四层分层框架
 
-> **负责人**：`@1-pluto1`  
-> **状态**：`VERIFIED`  
+> **负责人**：`@1-pluto1`（并行补充对照：`@tianrui`）  
+> **状态**：`VERIFIED & REFINED`（聚焦 Code Agent RSI）  
 > **对应 PPT 页面**：Slide 1–3（封面破题 + 问题界定与真伪 RSI 判据 + L1→L4 四层谱系）
 
 ---
@@ -32,32 +32,26 @@
 
 | 层级 | 修改对象（对应 $\Pi$ 符号） | 典型闭环与代表范式 | 改进器 $f$ 是否可自改？ | 能否突破基座模型能力天花板？ | 核心瓶颈与对应调研模块 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| **L1 提示与记忆层** | 上下文 $\{C_i\}$：System Prompt、Reflection、Episodic/Semantic Memory | Intra-test 试错 → 文本反思 → 写入记忆/改提示（如 Reflexion、Learn-by-Interact、GEPA `[2025-gepa]`、ACE `[2025-ace]`、ReasoningBank `[2025-reasoningbank]`） | 否（$f$ 固定） | **否**：参数完全冻结，受限于基座先验与上下文窗口（且易引发记忆 Token 雪球效应） | 上下文膨胀、错误记忆固化与部署期 Reward Hacking（本模块对照） |
-| **L2 代码与工作流层** | 工具 $\{\mathcal{W}_i\}$ 与编排/代码外壳 $\Gamma$：Agent 代码库、工具集、Multi-Agent 拓扑乃至可编辑 Meta Agent 代码 | 改代码/搜索工作流 → 沙箱跑评测 → 归档择优（STOP、ADAS、AFlow、Gödel Agent、SICA、DGM；最新 **Hyperagents / DGM-H** 将 Meta Agent 纳入可编辑代码） | **部分触及 → 局部可改**（DGM-H 首次实现可跨领域迁移的可编辑 Meta Agent，但外层评估器与基座权重仍固定） | **局部突破任务表现，未突破基座认知上限**：可大幅释放工程潜能，但面对强推理模型现框架饱和（SICA），且数百轮内仍平台化（DGM-H App. F） | 冻结权重天花板、评测集过拟合、高搜索成本与外层固定评估器（`02-scaffold-self-mod`） |
-| **L3 数据与权重闭环层** | 模型参数 $\{\psi_i\}$ 及训练/底层算子管线：合成数据、自博弈课程、RL 策略与奖励 | 自出题/自博弈 → 外部验证器筛选 → SFT/RL 更新权重（如 STaR、WebRL `[2025-webrl]`、Absolute Zero、Self-Play SWE-RL；另含 AlphaEvolve 等以冻结模型进化底层训练算子的 L2.5→间接 L3 闭环） | 否 / 弱耦合（训练算法多固定） | **在强可验证域可实质抬升能力**：可改变权重分布（如 WebRL `[2025-webrl]` 在 WebArena-Lite 将 Llama-3.1-8B 从 4.8% 升至 42.4%） | 强依赖外部验证器覆盖面、Pass@k 探索上限与合成数据坍缩（`03-training-and-search`） |
+| **L1 提示与记忆层** | 上下文 $\{C_i\}$：System Prompt、Reflection、经验记忆 | 试错 → 文本反思/记忆检索（不改代码与权重）：[Reflexion](../papers/2023-reflexion.md)（HumanEval/MBPP）、GEPA `[2025-gepa]`、[ACE](../papers/2025-agentic-context-engineering.md) `[2025-ace]`、[ReasoningBank](../papers/2025-reasoningbank.md) `[2025-reasoningbank]` | 否（$f$ 固定） | **否**：参数冻结，受限于基座先验与上下文窗口（且易触发 Token 雪球与检索碰撞） | 上下文膨胀、错误记忆固化与漂移碰撞（本模块对照） |
+| **L2 代码与工作流层** | 工具 $\{\mathcal{W}_i\}$ 与编排/代码外壳 $\Gamma$：Agent 代码库、工具集、Multi-Agent 拓扑乃至可编辑 Meta Agent 代码 | 改代码/搜索工作流 → 沙箱跑评测 → 归档择优（STOP、ADAS、AFlow、Gödel Agent、SICA、DGM、HGM、GEA；**Hyperagents / DGM-H** 将 Meta Agent 纳入可编辑代码） | **部分触及 → 局部可改**（DGM-H 首次实现可跨领域迁移的可编辑 Meta Agent，但外层评估器与基座权重仍固定） | **局部突破任务表现，未突破基座认知上限**：可大幅释放工程潜能，但面对强推理模型现框架饱和（SICA），且数百轮内仍平台化（DGM-H App. F） | 冻结权重天花板、评测集过拟合、高搜索成本与外层固定评估器（`02-scaffold-self-mod`） |
+| **L3 数据与权重闭环层** | 模型参数 $\{\psi_i\}$ 及训练/底层算子管线：自博弈代码任务、RL 策略、形式化证明与算子损失 | 自出题/自注 Bug → 外部硬验证器 → 在线 RL/权重更新（AZR、SSR、AlphaProof、TTT-Discover；另含 AlphaEvolve/ShinkaEvolve 进化算子与训练损失） | 否 / 弱耦合（训练算法多固定） | **在强可验证域可实质抬升能力**：零数据自博弈可在代码/SWE 任务反超人类数据 RL | 强依赖外部验证器覆盖面、Pass@k 探索上限与规范/奖励鸿沟（`03-training-and-search`） |
 | **L4 架构与元改进层（强 RSI）** | 底层学习算法、模型架构与**改进机制 $f$ 本身**（满足 $f \in \Pi$） | 改进“如何改进自己”的算法/证明器/训练架构 → 跨代持续加速（理论原型：Good 1965；Schmidhuber 2007） | **是（完全自指）** | **理论上无固定基座天花板**（仅受物理算力、可计算性与可证性限制） | 开放域公理化与验证器死结、收益递减与失控对齐风险（`04` & `05`） |
 
 > **汇报主线标注**：当前（2024–2026）研究与工程主战场集中在 **L2（代码/工作流自改，已推进到 Hyperagents 的可编辑 Meta Agent）** 与 **L3（可验证数据/权重闭环）**；对照 Chen et al. (`arXiv:2607.07663`) 的二维分类与验证层级，二者整体仍属 **Human-on-the-loop 的“有界自精炼”**（偏向过程级 CapEx 工具箱积累而非无界智能爆炸），从 L2/L3 迈向 L4 之间横亘着**“验证器天花板（含方向设定/框架锁定）”与“算力/坍缩/安全约束”**两道硬断层。
 
 ---
 
-### 3.1 经验记忆和可执行技能的实证补充
+### 3.1 L1 经验记忆基线对照（仅保留与 Code Agent RSI 直接相关条目）
 
-> 下列新增文献已人工对照原文核验。
+> 以下 3 篇为 `@tianrui` 核验补充中与代码任务或后续审计直接相关的 L1 基线（Minecraft / 网页浏览等非代码 Agent 条目已归档至 [`references/reading-list.md` 第四节](../../references/reading-list.md)）：
 
-| 方法 | 改了什么 | 怎么评测和作对照 | 能支持的结论 |
-| --- | --- | --- | --- |
-| [Reflexion](../papers/2023-reflexion.md) | 短期情节记忆中的自然语言反思 | ALFWorld 累计完成率，同样重试但不写反思的 ReAct；HumanEval 和 MBPP 使用 pass@1 | 可改善同题重试，效果取决于反馈质量。 |
-| [ExpeL](../papers/2023-expel.md) | 跨任务通用规则和历史成功示例 | ALFWorld、HotpotQA 和 WebShop，比较 Act、ReAct 及规则／轨迹消融 | 规则与轨迹的作用随任务变化，评测题内重试次数须单列。 |
-| [Voyager](../papers/2023-voyager.md) | 可检索的可执行技能库 | Minecraft 新世界中的未见任务，比较无技能库和库迁移变体 | 同一工具与环境协议下，技能库可迁移到新任务和另一执行器。 |
-| [Agent Workflow Memory](../papers/2024-agent-workflow-memory.md) | 由成功案例归纳的工作流 | WebArena 在线整题成功率；Mind2Web 分开报告步骤和整题成功率 | 在线 AWM 的跨网站步骤成功率提高，整题成功率略降。 |
-| [ReasoningBank](../papers/2025-reasoningbank.md) | 从成功和失败提取的推理记忆 | WebArena 对照无记忆、轨迹记忆与 AWM，另做失败轨迹消融 | 失败经验的价值取决于表示方法，环境步数下降也可伴随总 token 上升。 |
-| [Agentic Context Engineering](../papers/2025-agentic-context-engineering.md) | 局部增补、去重的上下文条目 | AppWorld 分别比较离线 GEPA、在线 Dynamic Cheatsheet 和无增量更新消融 | 固定基座和 ReAct 框架下，局部增量的收益可单独观察。 |
-| [Learn-by-interact](../papers/2025-learn-by-interact.md) | 基于实际交互反向构造的任务和轨迹 | WebArena CMS 留出实验对齐样本量，并分开报告 ICL 与 SFT | ICL 支持固定权重的跨网站适应，SFT 支持使用同类合成数据的另一条路径。 |
+| 方法 | 改了什么 | 与 Code Agent RSI 的直接关联 |
+| --- | --- | --- |
+| [Reflexion](../papers/2023-reflexion.md) (`2023-reflexion`) | 短期情节记忆中的自然语言反思 | 覆盖 HumanEval / MBPP 编程重试，典型“零参数同题反思”基线，区别于改写执行程序。 |
+| [ReasoningBank](../papers/2025-reasoningbank.md) (`2025-reasoningbank`) | 从成功/失败提炼的可检索推理记忆 | 被 [Chen et al. (NeurIPS'26 TTCLW)](../papers/2026-agents-continual-learners.md) 测出未见任务 `100%` 外域注入与 `52%` 冲突检索碰撞。 |
+| [ACE](../papers/2025-agentic-context-engineering.md) (`2025-ace`) | 局部增补、去重的上下文条目 | 被 [SelfImprove-Bench](../papers/2026-selfimprove-bench.md) 纳入 G0→G4 泛化阶梯对照，固定基座下评估上下文演化成本与遗忘。 |
 
-**L1／L2 边界用修改对象判断。** Voyager 将可执行技能加入原有执行器的工具库存，固定的课程和调用流程继续选择技能。[DGM](../papers/2025-dgm.md) 编辑 Agent 程序，改变其后续行为。AWM 的主实验把工作流放入上下文，另外报告改变动作空间的变体。比较这些系统时，要分别标注是更新上下文、扩充工具库存还是改写执行程序，并单独记录改进器的选择或更新规则是否也被修改。
-
-**比较预算时分清学习窗口。** Reflexion 在同一道题上反复重试；ExpeL 与 Learn-by-interact 的 ICL 分支使用预先积累的样本；ACE 和 AWM 的在线设置利用此前测试样本的经验。横向比较至少记录学习发生在哪个划分、每题外部反馈与尝试次数、记忆更新成本、最终是逐步还是整题计分。
+**L1 / L2 边界用修改对象判断**：L1 只改上下文记忆而保持执行程序与优化器 $f$ 固定；[DGM](../papers/2025-dgm.md) 等 L2 方法直接编辑 Agent 源码。横向比较必须记录学习发生的数据划分、外部反馈/尝试预算与记忆更新成本。
 
 ## 4. 可操作判别标准：普通优化 / Test-time Search vs 真正的 RSI
 
@@ -70,8 +64,8 @@
 | **3. 泛化边界（In-Bench vs OOD Transfer）** | 增益局限在被优化的评测集/工具链，甚至出现 Benchmark 过拟合或作弊 | 学到的改进机制可迁移至**未见任务分布（OOD）与非平稳变化环境** | 在 Held-out OOD 基准与环境规则变动后，测量保留率（Retention）与泛化增益 |
 | **4. 成本与安全稳定性（Sustainable Autonomy）** | 依靠暴涨 Token/调用次数换分（如 18× 成本差），或长程演化发生目标漂移 | 在**受控算力预算**与**对齐约束**下保持正向演化，无安全退化 | 引入 Cost-Normalized Gain 与长程安全漂移审计（呼应 Gao et al. Sec. 7–8） |
 
-> **延伸边界辨析：Online Learning（在线学习 / TTT / 持续学习）与 RSI 的关系**  
-> Online Learning 聚焦“在交互流中实时吸收新反馈、打破静态训练–推理割裂”，是通向 RSI 的**必要地基**（覆盖参数级测试时更新如 TTT-FewShot / TTRL / SEAL / TTT-Discover，以及非参数在线外壳/记忆更新）。但 **Online Learning ≠ 真 RSI**：① 绝大多数在线学习外层更新算法 $f$ 固定；② 参数级测试时更新或按题重置（TTT-FewShot / TTT-Discover 刻意放弃跨题泛化）、或持续多轮即现灾难性遗忘（SEAL 8 轮退化）；③ 非参数在线演化在漂移任务流中同样陷入可塑性–稳定性冲突、共享外壳覆写与语义检索碰撞（Chen et al., NeurIPS 2026 TTCLW `[2026-agents-continual-learners]`）。详见模块 3、模块 4 与 [`pre/qa-bank.md`](../../pre/qa-bank.md) Q15。
+> **延伸边界辨析：Online Learning（在线学习 / TTT / 持续学习）与 Code Agent RSI 的关系**  
+> Online Learning 聚焦“打破静态训练–推理割裂、边交互边更新”，是通向 RSI 的**必要地基**；在代码 Agent 中主要落位为 **测试时在线 RL 改算子/代码（TTT-Discover）** 与 **非参数在线外壳/记忆演进（GEPA / ACE / ReasoningBank / Meta-Harness）**。但 **Online Learning ≠ 真 RSI**：① 绝大多数在线学习外层更新规则 $f$ 固定；② TTT-Discover 按单题特化、刻意放弃跨题泛化；③ 非参数在线演化在漂移任务流中同样陷入共享外壳覆写与记忆检索碰撞（Chen et al., NeurIPS 2026 TTCLW `[2026-agents-continual-learners]`）。详见模块 3、模块 4 与 [`pre/qa-bank.md`](../../pre/qa-bank.md) Q15。
 
 ---
 

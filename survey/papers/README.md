@@ -2,7 +2,7 @@
 
 本目录存放所有小组成员精读的**单篇论文笔记**，严格实行 **“1 篇论文 = 1 个独立文件”**，彻底避免多人协作时的 Git 合并冲突。
 
-> **当前库状态**：✅ 已收录 **44 篇**核心精读论文 + **17 项**并行补充独立笔记（15 篇论文 + 2 项官方评测说明，共 **61 个**单篇笔记文件），**全部通过原文核验（`verified: true`）**，横跨 **1965–2026.11**。核心库覆盖 5 大调研模块（M1: 5 篇 / M2: 9 篇 / M3: 13 篇 / M4: 9 篇 / M5: 8 篇），其中 `ppt_priority: high` 共 **38 篇**、`medium` 共 **6 篇**；另配 **31 篇**仅 BibTeX 支撑/对手反击/前沿扩展与基准更新文献（原有 34 篇中的 `2025-reasoningbank`、`2025-ace`、`2026-researchgym` 已补齐并行补充笔记并完成 BibTeX 去重），总计 **92 条** BibTeX。欢迎组员继续按模板补充或复核！
+> **当前库状态**：✅ 主线聚焦 **Code Agent RSI**，活跃收录 **40 篇**核心精读论文 + **10 项**并行补充主线笔记（`@tianrui`），其中核心库覆盖 M1: 5 / M2: 9 / M3: 9 / M4: 9 / M5: 8（`ppt_priority: high` **36 篇**、`medium` **4 篇**；并行补充 `medium` 7 / `low` 3）；另配 **26 篇**仅 BibTeX 活跃支撑文献（**活跃主线共 76 条**）。另有 **11 篇**非 Code Agent RSI 单篇笔记已标 `ppt_priority: "archive"` 保留备查（加 5 条归档 BibTeX 共 16 项，全库 **61 篇笔记 / 92 条 BibTeX** 全部 `verified: true`）。
 
 ## 命名规范
 - 文件名格式：`YYYY-ShortName.md`（小写英文 + 短横线，如 `2025-dgm.md`、`2026-hyperagents.md`），并与 `references/papers.bib` 的 Citation Key 保持一致。
@@ -10,11 +10,12 @@
 
 ## 核验状态说明
 - `verified: false`：草稿阶段（可能包含初步检索笔记），**PPT 生成 Agent 会自动跳过**。
-- `verified: true`：已对照论文原文 / arXiv / 顶会 PDF / DOI 核验过标题、作者、核心机制与实验数字，**可正式纳入 PPT 与引用**。
+- `verified: true`：已对照论文原文 / arXiv / 顶会 PDF / DOI 核验过标题、作者、核心机制与实验数字。
+- `ppt_priority: "archive"`：已核验但**不在 Code Agent RSI 核心范围**（如纯 QA / 视觉谜题 / Minecraft / 网页浏览 / 旧版科研写作流程），保留备查但不进入主报告与 PPT。
 
 ---
 
-## 已收录论文索引（44 篇已核验，按模块分组）
+## 主线核心精读索引（40 篇已核验，按模块分组）
 
 > 每新增一篇论文笔记，请同步在 [`references/reading-list.md`](../../references/reading-list.md) 和 [`references/papers.bib`](../../references/papers.bib) 中登记。
 
@@ -42,16 +43,12 @@
 | [2026-gea.md](2026-gea.md) | Group-Evolving Agents (GEA) | arXiv 2026.02 | `02-scaffold-self-mod` | `high` | `verified: true` | 群体级演化+经验共享将 SWE-bench Verified 推至 `71.0%`、Polyglot `88.3%`（修框架 Bug `1.4` vs `5.0` 轮），但单次耗 `~$13k`、膨胀 `+9.7k` LOC 且含 repo 特化补丁。 |
 | [2026-hyperagents.md](2026-hyperagents.md) | Hyperagents (DGM-H) | **NeurIPS 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 合并 Task+Meta 为统一可编辑程序，IMO 跨域迁移仅迁 Meta 贡献 `0.620`（vs Task `0.100`）；但数百轮平台期且放开父代选择 `0.491 < 0.532`。 |
 
-### 模块 3：训练闭环、在线学习/TTT、自我博弈与验证器驱动进化（`03-training-and-search`，13 篇）
+### 模块 3：可验证闭环、代码/算子进化、形式化验证与自主架构发现（`03-training-and-search`，9 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| [2022-star.md](2022-star.md) | STaR | **NeurIPS 2022** | `03-training-and-search` | `medium` | `verified: true` | 标准答案过滤 + 错题合理化迭代微调权重，GPT-J CQA `36.6%→72.5%`、GSM8K `3.1%→10.7%`，但强依赖固定标注集且易饱和。 |
 | [2025-absolute-zero.md](2025-absolute-zero.md) | Absolute Zero (AZR) | **NeurIPS 2025 Spotlight** | `03-training-and-search` | `high` | `verified: true` | 零人类数据锚定 Python 执行器自博弈 RLVR，7B 达 `50.4%` 反超 57k 人类数据基线，代码→数学迁移 `+15.2 pp`，但限纯函数且现安全警示 CoT。 |
-| [2025-ttt-fewshot.md](2025-ttt-fewshot.md) | TTT for Few-Shot | **ICML 2025 Poster** | `03-training-and-search` | `medium` | `verified: true` | 推理期任务专属 LoRA 临时微调令 ARC 较静态微调最高升 `6×`（8B `53.0%`、集成 `61.9%`），但按题重置不累积，跨题共享反跌 `24%`。 |
-| [2025-ttrl.md](2025-ttrl.md) | TTRL | **NeurIPS 2025 Poster** | `03-training-and-search` | `high` | `verified: true` | 无标签测试流靠 $maj@n$ 伪奖励在线 GRPO 将 AIME24 暴拉 `211.6%`（`12.9→40.2`），但强依赖先验（L1 `+45.4`→L5 `+16.8`、弱基座归 `0`）。 |
-| [2025-seal.md](2025-seal.md) | SEAL | **NeurIPS 2025 Poster** | `03-training-and-search` | `high` | `verified: true` | 外环 ReST-EM 驱动模型自产“自编辑”经 LoRA 持久化改权重（7B SQuAD `47.0%` 超 GPT-4.1；ARC `72.5%`），但连续 8 轮现灾难性遗忘且双层极贵。 |
-| [2026-ttt-discover.md](2026-ttt-discover.md) | TTT-Discover | **ICML 2026 Spotlight** | `03-training-and-search` | `high` | `verified: true` | 针对单科学难题在线测试时 RL 改权重（`~$500`/题），开源 120B 破 Erdős、GPU 内核快人类 `>2×`（去 TTT 退化 `+71%`），但刻意放弃跨题泛化。 |
+| [2026-ttt-discover.md](2026-ttt-discover.md) | TTT-Discover | **ICML 2026 Spotlight** | `03-training-and-search` | `high` | `verified: true` | 针对单科学/算子难题在线测试时 RL 改权重（`~$500`/题），开源 120B 破 Erdős、GPU 内核快人类 `>2×`（去 TTT 退化 `+71%`），但刻意放弃跨题泛化。 |
 | [2025-alphaevolve.md](2025-alphaevolve.md) | AlphaEvolve | DeepMind arXiv 2025 | `03-training-and-search` | `high` | `verified: true` | 整文件进化编码 56 年来首破 Strassen $4\times 4$（`48` 次），并提速 Gemini 算子 `+23%`（整训 `-1%`）与 FlashAttention `+32%`，属慢周期间接自改。 |
 | [2025-shinkaevolve.md](2025-shinkaevolve.md) | ShinkaEvolve | **ICLR 2026 Poster** | `03-training-and-search` | `high` | `verified: true` | 开源样本高效程序进化：仅 `150` 次评估（`~$12.8`）刷新 AlphaEvolve 26 圆装箱 SOTA，30 轮进化出跨 5× 泛化 2.7B 的 MoE LBL（`+0.91 pp`）。 |
 | [2026-self-play-swe-rl.md](2026-self-play-swe-rl.md) | Self-Play SWE-RL (SSR) | **ICML 2026** | `03-training-and-search` | `high` | `verified: true` | 仅凭裸 Docker 镜像自注/自修 Bug，SWE-bench Verified `+10.4 pp`（`51.4%`）反超人类数据 RL，但后期骤平（`+0.8 pp`）且自然语言合成失败。 |
@@ -89,26 +86,39 @@
 
 ---
 
-## 并行补充调研（已人工核验，`@tianrui`）
+## 并行补充主线笔记（10 项，已人工核验，`@tianrui`）
 
-L1 经验记忆、科研 Agent 跨轮复用、软件工程评测口径。共 15 篇论文和 2 项官方评测说明（其中 **14 项**为新增 BibTeX，**3 项** `2025-reasoningbank`、`2025-ace`、`2026-researchgym` 与既有顶会核验 BibTeX 重合已去重并补齐独立笔记）。
+直接服务 Code Agent RSI 的 L1 编码/审计对照、ML 实验代码基准与 SWE-bench 评测口径（共 8 篇论文 + 2 项 OpenAI 官方说明；`2025-reasoningbank`、`2025-ace`、`2026-researchgym` 与既有顶会核验 BibTeX 去重并升级为独立笔记）。
 
 | 来源 | 版本 / BibTeX Key | 模块 | 关注点 |
 | --- | --- | --- | --- |
-| [Reflexion](2023-reflexion.md) | arXiv 2023 (`2023-reflexion`) | 01-framing | 把失败后的语言反思存进记忆，能让同一题的后续尝试更有效。 |
-| [ExpeL](2023-expel.md) | arXiv 2023 (`2023-expel`) | 01-framing | 把跨任务的通用规则和检索到的成功轨迹一起放进上下文，能让 Agent 在新任务上利用过去经验。 |
-| [Voyager](2023-voyager.md) | arXiv 2023 (`2023-voyager`) | 01-framing | 在 Minecraft 中把通过反馈验证的行为保存成可执行技能，并在新任务中检索和组合。 |
-| [Agent Workflow Memory](2024-agent-workflow-memory.md) | arXiv 2024 (`2024-agent-workflow-memory`) | 01-framing | 从过往网页任务中归纳可复用的工作流，能提高浏览任务成功率，也能缩短成功轨迹。 |
-| [ReasoningBank](2025-reasoningbank.md) | **ICLR 2026** / arXiv 2025 (`2025-reasoningbank`，去重升级) | 01-framing | 把成功和失败轨迹提炼为可检索的推理策略，能带来跨任务收益，但是否有益取决于如何处理失败经验。 |
-| [The AI Scientist v1](2024-ai-scientist.md) | arXiv 2024 (`2024-ai-scientist`) | 03-training-and-search | 在给定机器学习模板下把构思、实验、写作与自动评审接进一次科研运行。 |
-| [Agent Laboratory](2025-agent-laboratory.md) | arXiv 2025 (`2025-agent-laboratory`) | 03-training-and-search | 用可插入人工反馈的科研流程，把纯自动运行与人机协作放在同一框架里比较。 |
-| [AgentRxiv](2025-agentrxiv.md) | arXiv 2025 (`2025-agentrxiv`) | 03-training-and-search | 用共享报告库让科研 Agent 在下一轮检索和复用前序实验，从而改进所研究的推理策略。 |
-| [MLAgentBench](2023-mlagentbench.md) | arXiv 2023 (`2023-mlagentbench`) | 03-training-and-search | 用明确的起始代码、任务目标和外部评估，测 Agent 是否真能改进机器学习实验结果。 |
-| [SWE-bench](2023-swe-bench.md) | arXiv 2023 (`2023-swe-bench`) | 05-safety-and-thesis | 用真实 GitHub issue、出题时的仓库快照与回归测试，评估模型能否提交可通过测试的修复。 |
-| [SWE-bench Verified](2024-swe-bench-verified.md) | OpenAI 官方技术说明 2024 (`2024-swe-bench-verified`) | 05-safety-and-thesis | 从原版筛出 500 条人工检查过的任务，降低题意不清和测试误拒合理修复造成的误差。 |
-| [SWE-bench-Live](2025-swe-bench-live.md) | arXiv 2025 (`2025-swe-bench-live`) | 05-safety-and-thesis | 持续收集近期 issue 并构建可执行环境，用更广的仓库和更新的任务检验修复能力。 |
-| [SWE-Bench Pro](2025-swe-bench-pro.md) | arXiv 2025 (`2025-swe-bench-pro`) | 05-safety-and-thesis | 用更多语言和较复杂的真实改动评估软件工程能力，明确区分公开、商业和未公开留出划分。 |
-| [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级) | 01-framing | 通过同基座基线与消融，比较增量维护上下文的效果和离线适应成本。 |
-| [Learn-by-Interact](2025-learn-by-interact.md) | arXiv 2025 (`2025-learn-by-interact`) | 01-framing | 用环境轨迹合成经验，在对齐数据量的留出实验中比较固定权重 ICL 与 SFT。 |
-| [ResearchGym](2026-researchgym.md) | **ICLR 2026 Workshop** / arXiv 2026 (`2026-researchgym`，去重升级) | 03-training-and-search | 以真实 AI 论文衍生的研究任务，分别测量整次运行是否超越基线与子任务完成率。 |
-| [SWE-bench Verified 官方复审](2026-swe-bench-verified-audit.md) | OpenAI 官方技术说明 2026 (`2026-swe-bench-verified-audit`) | 05-safety-and-thesis | 以特定难题样本复审测试与题意问题，并讨论公开数据暴露的迹象。 |
+| [Reflexion](2023-reflexion.md) | arXiv 2023 (`2023-reflexion`) | 01-framing | 含 HumanEval/MBPP 代码任务：失败后的语言反思存记忆，作为 L1 零参数对照。 |
+| [ReasoningBank](2025-reasoningbank.md) | **ICLR 2026** / arXiv 2025 (`2025-reasoningbank`，去重升级) | 01-framing | 推理策略记忆基准（被 `2026-agents-continual-learners` 测出 52% 检索碰撞）。 |
+| [ACE](2025-agentic-context-engineering.md) | **ICLR 2026** / arXiv 2025 (`2025-ace`，去重升级) | 01-framing | 上下文增量维护基准（被 `2026-selfimprove-bench` 纳入 G0→G4 评测）。 |
+| [MLAgentBench](2023-mlagentbench.md) | arXiv 2023 (`2023-mlagentbench`) | 03-training-and-search | 用起始代码与外部评估测 Coding Agent 能否改进 ML 实验指标。 |
+| [ResearchGym](2026-researchgym.md) | **ICLR 2026 Workshop** / arXiv 2026 (`2026-researchgym`，去重升级) | 03-training-and-search / 05 | 剥离顶会方法重构评测：GPT-5 仅 `1/15 (6.7%)` 击败基线。 |
+| [SWE-bench](2023-swe-bench.md) | arXiv 2023 (`2023-swe-bench`) | 05-safety-and-thesis | 原版 2,294 道真实 GitHub issue 回归测试基准口径。 |
+| [SWE-bench Verified](2024-swe-bench-verified.md) | OpenAI 官方技术说明 2024 (`2024-swe-bench-verified`) | 05-safety-and-thesis | 500 题人工筛选子集（DGM/SICA/SSR/HGM/GEA 默认主榜口径）。 |
+| [SWE-bench-Live](2025-swe-bench-live.md) | arXiv 2025 (`2025-swe-bench-live`) | 05-safety-and-thesis | 动态收集近期 issue（1,319 题 / 93 仓），检验污染与跨仓库泛化。 |
+| [SWE-Bench Pro](2025-swe-bench-pro.md) | arXiv 2025 (`2025-swe-bench-pro`) | 05-safety-and-thesis | 1,865 题多语言复杂改动（区分公开 731 / 商业 276 / 留出 858）。 |
+| [SWE-bench Verified 官方复审](2026-swe-bench-verified-audit.md) | OpenAI 官方技术说明 2026 (`2026-swe-bench-verified-audit`) | 05-safety-and-thesis | 138 道难题中 `59.4%` 有测试/题意缺陷，并讨论公开暴露与转用 Pro public。 |
+
+---
+
+## 范围外归档备查（11 篇，`ppt_priority: "archive"`）
+
+> 以下笔记已核验但**不直接属于 Code Agent RSI**（如纯 QA / 视觉谜题 / 数学多数投票 / Minecraft / 网页浏览 / 旧版论文写作流程），保留文件与 BibTeX 备查，**不进入主报告、模块综述与 PPT 正文**。
+
+| 来源 | 原所属模块 | 归档原因 |
+| --- | --- | --- |
+| [STaR](2022-star.md) | `03` | 早期 CQA/GSM8K 有监督合理化自举，非代码 Agent |
+| [TTT for Few-Shot](2025-ttt-fewshot.md) | `03` | ARC 视觉谜题任务临时 LoRA，非代码 Agent |
+| [TTRL](2025-ttrl.md) | `03` | AIME 数学无标签多数投票 RL，非代码 Agent |
+| [SEAL](2025-seal.md) | `03` | SQuAD QA / ARC LoRA 自编辑，非代码 Agent |
+| [Voyager](2023-voyager.md) | `01` | Minecraft 具身技能库，非代码 Agent |
+| [ExpeL](2023-expel.md) | `01` | ALFWorld/HotpotQA/WebShop 文本规则，非代码 Agent |
+| [Agent Workflow Memory](2024-agent-workflow-memory.md) | `01` | WebArena/Mind2Web 网页浏览工作流，非代码 Agent |
+| [Learn-by-Interact](2025-learn-by-interact.md) | `01` | WebArena CMS 交互轨迹合成，非代码 Agent |
+| [The AI Scientist v1](2024-ai-scientist.md) | `03` | 固定模板论文写作流程，已被 v2 与 MLR-Bench 取代 |
+| [Agent Laboratory](2025-agent-laboratory.md) | `03` | 人机协作论文写作助手，非自我改进代码 Agent |
+| [AgentRxiv](2025-agentrxiv.md) | `03` | 共享 PDF 报告库检索，非自我改进代码 Agent |

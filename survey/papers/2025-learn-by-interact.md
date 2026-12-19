@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2501.10893"
 module: "01-framing"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2025 Learn-by-interact：《Learn-by-interact: A Data-Centric Framework for Self-Adaptive Agents in Realistic Environments》

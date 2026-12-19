@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2411.07279"
 module: "03-training-and-search"
 contributor: "@1-pluto1"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2025-TTT-FewShot：《The Surprising Effectiveness of Test-Time Training for Few-Shot Learning》

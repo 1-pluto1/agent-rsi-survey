@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2308.10144"
 module: "01-framing"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2023 ExpeL：《ExpeL: LLM Agents Are Experiential Learners》

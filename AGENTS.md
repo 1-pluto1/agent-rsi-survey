@@ -20,7 +20,7 @@
 1. `ppt/storyboard.md` — 确认最新页数规划、五段递进逻辑主线、每页断言式标题与精确 8 分钟时长预算。
 2. `survey/REPORT.md` — 通读端到端总调研报告，把握第一性原理、成本账本与全局论证节奏。
 3. `survey/01-framing/README.md` 至 `survey/05-safety-and-thesis/README.md` — 提取 5 大模块的完整横向对比表、图表规格与细节补充。
-4. `survey/papers/*.md` — 仅采纳 YAML frontmatter 中 `verified: true` 的论文笔记中的具体机制与量化数据（优先 `ppt_priority: high`）。
+4. `survey/papers/*.md` — 仅采纳 YAML frontmatter 中 `verified: true` 且 `ppt_priority != "archive"` 的论文笔记中的具体机制与量化数据（优先 `ppt_priority: high`；标为 `archive` 的条目属非 Code Agent RSI 范围备查归档，不得进入 PPT 正文）。
 5. `references/papers.bib` 与 `references/reading-list.md` — 核对页脚/尾页引用的作者与年份格式。
 6. `assets/figures/` — 优先复用团队筛选好的高清原图或自绘结构图。
 7. `pre/qa-bank.md` — 检查是否有需要做成 Backup Slides（备用问答页）的高频质疑证据。

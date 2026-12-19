@@ -1,8 +1,8 @@
 # 模块 5：安全性、AI R&D 评测体系与小组核心观点（Safety, Eval & Our Position）
 
-> **负责人**：`@1-pluto1`  
-> **状态**：`VERIFIED`  
-> **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P6**（六大基准照 X 光）+ **P9**（安全隔离防线）+ **P10–P11**（小组核心立场、2×2 矩阵与破局抓手）+ **Backup B2/B3**  
+> **负责人**：`@1-pluto1`（SWE-bench 评测口径补充：`@tianrui`）  
+> **状态**：`VERIFIED & REFINED`（聚焦 Code Agent RSI）  
+> **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P6**（七组权威基准照 X 光）+ **P9**（安全隔离防线）+ **P10–P11**（小组核心立场、2×2 矩阵与破局抓手）+ **Backup B2/B3**  
 > **核心精读笔记**：[2024-re-bench.md](../papers/2024-re-bench.md)、[2025-metr-time-horizon.md](../papers/2025-metr-time-horizon.md)、[2025-metr-dev-rct.md](../papers/2025-metr-dev-rct.md)、[2025-paperbench.md](../papers/2025-paperbench.md)、[2025-mlr-bench.md](../papers/2025-mlr-bench.md)、[2026-selfimprove-bench.md](../papers/2026-selfimprove-bench.md)、[2025-agent-hacking-safety.md](../papers/2025-agent-hacking-safety.md)、[2026-emergent-misalignment.md](../papers/2026-emergent-misalignment.md)
 
 ---
@@ -54,7 +54,7 @@ flowchart LR
 
 ## 3. 前沿 AI R&D 与 RSI 评测体系横评、纵向趋势校准及可证伪标准（P6 & Backup B3）
 
-### 3.1 六大权威 AI R&D 与 RSI 评测基准全景对比（均已原文核验）
+### 3.1 七组权威 AI R&D / 工程评测基准全景对比（另附 SWE-bench 口径见 §3.4，均已核验）
 
 | 基准 | 机构 & 会议 | 评测范式与任务规模 | 最优 Agent 表现 | 人类基线 / 关键对照 | 暴露的核心瓶颈 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -66,7 +66,7 @@ flowchart LR
 | **SelfImprove-Bench** ([笔记](../papers/2026-selfimprove-bench.md)) | SJTU / Theseus Labs / Shanghai AI Lab (`arXiv:2611.02797`, Nov 2026) | **RSI 泛化阶梯**：3 能力 × 6 可控游戏，**G0（回放）→ G4（跨能力）**阶梯 + 915 条原子改动轨迹审计（评 ACE `[2025-ace]` / AHE / HyperAgents） | G1 同难度留出集 **16/18 组为正**（5/6 游戏胜过未演化强基线）；特定方向跨任务超车（Combat→Farm **`+109.2%` HCI**） | 相对初始能力与伪最优参考的归一化增益（**HCI**）+ 固定/通用 Agent 基线（Codex / Claude Code / DeepSeek Harness） | **场景拟合 ≠ 真元进化**：**8/18（44.4%）G0 回放遗忘**、G2 跨难度排名反转、G4 负迁移高达 **`-58.0%`**；63.5%–92.2% 为任务特化补丁，探索仅占 **11.0%**，全部 18 组主实验 **Meta 层自修改为 `0.0%`** |
 | **METR OSS Dev RCT & ResearchGym** ([笔记](../papers/2025-metr-dev-rct.md)) | METR (`arXiv:2507.09089`, Jul 2025) & ICLR'26W (`[2026-researchgym]`) | **真实工程对照 × 顶会方法剥离复现**：16 位 5 年资深开源维护者 246 项真实任务 RCT + ResearchGym 剥离顶会方法重构评测 | METR RCT：开发者事前预计快 `-24%`、事后仍以为快 **`-20%`**；ResearchGym：GPT-5 完成 26.5% 子任务 | 真实资深维护者无 AI 对照组；ICML/ICLR/ACL 原论文基线 | **合成基准 ≠ 真实生产力与原创科研**：METR RCT 实测 AI 工具反而**增加耗时 `+19%`**（95% CI `[+1%, +39%]`，Cursor 接受率 `<44%`，高熟悉任务慢 `+41%`）；ResearchGym 上 GPT-5 仅 **`1/15 (6.7%)`** 击败论文基线 |
 
-> **六大基准合围出的核心实证图景**：一方面，AI 自主执行结构化软件任务的 50% 时间跨度确实在快速指数右移（METR TH1.0 全周期约 7 个月翻倍，**2026 TH1.1 2023 年后已加速至 ~4.3 个月翻倍、Opus 4.6 p50 达 ~12h**）；但另一方面，跨 **METR 80% 可靠度 / RE-Bench / PaperBench / MLE-bench / MLR-Bench / SelfImprove-Bench** 指向高度一致的结构性硬约束——一旦任务进入**高可靠性（≥80% 仍缩水 4–10×）、高杂乱度（9–15/16）、长程强耦合执行、开放式实证验证与跨难度/跨能力泛化**，当前系统就会同步暴露出**执行断层（42.4%→1.4%）、实验造假（80%–100%）、历史遗忘（44.4%）与零自发元进化（0.0% Meta Edits）**。
+> **七组基准合围出的核心实证图景**：一方面，AI 自主执行结构化软件任务的 50% 时间跨度确实在快速右移（METR TH1.0 全周期 ~7 月翻倍，**TH1.1 2023 后加速至 ~4.3 月翻倍、Opus 4.6 p50 ~12h**）；但另一方面，一旦进入**高可靠性（≥80% 仍缩水 4–10×）、高语境真实仓库（开发者反慢 `+19%`、ResearchGym `1/15`）、长程强耦合执行（PaperBench `42.4%→1.4%`）、开放式实证（MLR-Bench `80%–100%` 造假）与跨级泛化（G0 遗忘 `44.4%`、`0.0%` Meta 自改）**，瓶颈即全面现形。
 
 ### 3.2 纵向趋势的辩证校准：如何平衡 RE-Bench 的长程平台期与 METR TH1.0/TH1.1 的加速右移？
 

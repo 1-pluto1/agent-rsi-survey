@@ -7,7 +7,7 @@ url: "https://arxiv.org/abs/2409.07429"
 module: "01-framing"
 contributor: "tianrui"
 verified: true
-ppt_priority: "medium"
+ppt_priority: "archive"
 ---
 
 # 2024 Agent Workflow Memory：《Agent Workflow Memory》
