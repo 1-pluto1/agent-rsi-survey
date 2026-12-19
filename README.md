@@ -6,7 +6,7 @@
 
 > 这个仓库是我们小组的共用文档库：大家先把调研内容按模板核验填进来，后面直接让 Agent 读取仓库里的内容直出 PPT，最后一起顺一遍演讲稿和 Q&A。
 
-> 🚀 **当前进度速报**：**5 大模块两轮深度调研 + 跨模型对抗审校补强与统稿总报告已全部完成（30 篇核心精读 + 14 篇支撑/对手反击/前沿扩展文献，共 44 条核验 BibTeX，横跨 1965–2026.11）**！推荐组员先直接通读一篇搞定的总调研报告 **[`survey/REPORT.md`](survey/REPORT.md)**，再按需查阅 [`references/reading-list.md`](references/reading-list.md)、逻辑重排后的 **12+3 页 PPT 编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **14 题 7 分钟 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)）。  
+> 🚀 **当前进度速报**：**5 大模块两轮深度调研 + 跨模型对抗审校补强与统稿总报告已全部完成（30 篇核心精读 + 14 篇支撑/对手反击/前沿扩展文献，原有 44 条核验 BibTeX，横跨 1965–2026.11，另有 17 项并行补充来源完成人工核验）**！推荐组员先直接通读一篇搞定的总调研报告 **[`survey/REPORT.md`](survey/REPORT.md)**，再按需查阅 [`references/reading-list.md`](references/reading-list.md)、逻辑重排后的 **12+3 页 PPT 编译级分镜**（[`ppt/storyboard.md`](ppt/storyboard.md)）和 **14 题 7 分钟 Q&A 弹药库**（[`pre/qa-bank.md`](pre/qa-bank.md)）。\
 > **接下来欢迎各位组员**：① 挑自己感兴趣的模块**抽查/校对**笔记和分镜观点；② 如发现更亮眼的 2026 新论文或高清原图，直接按模板**补充**进 `survey/papers/` 或 `assets/figures/`；③ 大家确认大纲无异议后，即可直接让 Agent 按 [`AGENTS.md`](AGENTS.md) 直出初版 8 分钟 PPT 与口播稿！
 
 ---

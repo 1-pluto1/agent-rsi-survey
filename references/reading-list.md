@@ -70,7 +70,33 @@
 
 ---
 
-## 三、新增候选论文建议区
+## 三、并行补充调研（已人工核验）
+
+15 篇论文及 2 项官方评测说明已由 @tianrui 人工核验。
+
+| Citation Key | 原始来源 | 模块 | 负责人 | 状态 | 人工核验 | 笔记 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `2023-reflexion` | [Reflexion](https://arxiv.org/abs/2303.11366) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-reflexion.md) |
+| `2023-expel` | [ExpeL](https://arxiv.org/abs/2308.10144) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-expel.md) |
+| `2023-voyager` | [Voyager](https://arxiv.org/abs/2305.16291) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-voyager.md) |
+| `2024-agent-workflow-memory` | [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-agent-workflow-memory.md) |
+| `2025-reasoningbank` | [ReasoningBank](https://arxiv.org/abs/2509.25140) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-reasoningbank.md) |
+| `2024-ai-scientist` | [The AI Scientist v1](https://arxiv.org/abs/2408.06292) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-ai-scientist.md) |
+| `2025-agent-laboratory` | [Agent Laboratory](https://arxiv.org/abs/2501.04227) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agent-laboratory.md) |
+| `2025-agentrxiv` | [AgentRxiv](https://arxiv.org/abs/2503.18102) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentrxiv.md) |
+| `2023-mlagentbench` | [MLAgentBench](https://arxiv.org/abs/2310.03302) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-mlagentbench.md) |
+| `2023-swe-bench` | [SWE-bench](https://arxiv.org/abs/2310.06770) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2023-swe-bench.md) |
+| `2024-swe-bench-verified` | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2024-swe-bench-verified.md) |
+| `2025-swe-bench-live` | [SWE-bench-Live](https://arxiv.org/abs/2505.23419) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-live.md) |
+| `2025-swe-bench-pro` | [SWE-Bench Pro](https://arxiv.org/abs/2509.16941) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-swe-bench-pro.md) |
+| `2025-agentic-context-engineering` | [ACE](https://arxiv.org/abs/2510.04618) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-agentic-context-engineering.md) |
+| `2025-learn-by-interact` | [Learn-by-Interact](https://arxiv.org/abs/2501.10893) | 01-framing | @tianrui | DONE | [x] | [笔记](../survey/papers/2025-learn-by-interact.md) |
+| `2026-researchgym` | [ResearchGym](https://arxiv.org/abs/2602.15112) | 03-training-and-search | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-researchgym.md) |
+| `2026-swe-bench-verified-audit` | [SWE-bench Verified 官方复审](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 05-safety-and-thesis | @tianrui | DONE | [x] | [笔记](../survey/papers/2026-swe-bench-verified-audit.md) |
+
+---
+
+## 四、新增候选论文建议区
 
 > 欢迎各位组员继续补充 2025–2026 最新 arXiv / ICLR / ICML / NeurIPS / ACL 论文（如需要为某篇支撑文献单开精读笔记，也可直接认领）：
 - *(欢迎按格式补充：`- [ ] 论文简称（arXiv 链接 / 会议年份） — 拟放模块 X — 推荐人 @你的账号`)*

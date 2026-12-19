@@ -1,10 +1,12 @@
 # 专题调研总报告：让 Agent 自己写代码、自己改进自己，能否形成递归自我改进？
 
 > **课程**：中山大学《通用人工智能》（2026 秋）小组调研总报告  
-> **文献范围**：**30 篇核心精读论文 + 14 篇支撑/对手反击/前沿扩展文献**（共 **44 条**一手核验 BibTeX，横跨 `1965 – 2026.11`，详见 [`../references/reading-list.md`](../references/reading-list.md) 与 [`../references/papers.bib`](../references/papers.bib)）  
+> **文献范围**：**30 篇核心精读论文 + 14 篇支撑/对手反击/前沿扩展文献 + 17 项并行补充来源**（共 **61 条**已核验 BibTeX，横跨 `1965 – 2026.11`，详见 [`../references/reading-list.md`](../references/reading-list.md) 与 [`../references/papers.bib`](../references/papers.bib)）\
 > **文档定位**：本报告把 5 个并行调研模块重新按**“立尺子 → 看突破 → 现实大考 → 挖根因与立红线 → 立场与破局路线”**的严密递进逻辑贯通为一篇端到端综述，既方便小组成员通读对齐，也直接对应重排后的 12 页 / 8 分钟 PPT 分镜（[`../ppt/storyboard.md`](../ppt/storyboard.md)）。
 
 ---
+
+> 已人工核验的 17 项并行调研补充已接入现有模块：[L1 经验与技能复用](01-framing/README.md#31-经验记忆和可执行技能的实证补充)、[科研 Agent 的跨轮复用](03-training-and-search/README.md#41-科研-agent-的阶段覆盖与跨轮复用)、[软件工程评测口径](05-safety-and-thesis/README.md#34-软件工程评测口径补充)。新增条目见[阅读台账](../references/reading-list.md#三并行补充调研已人工核验)。
 
 ## 执行摘要（Executive Summary）
 
