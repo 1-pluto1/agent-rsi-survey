@@ -1,9 +1,9 @@
 # 模块 5：安全性、AI R&D 评测体系与小组核心观点（Safety, Eval & Our Position）
 
 > **负责人**：`@1-pluto1`（SWE-bench 评测口径补充：`@tianrui`）  
-> **状态**：`VERIFIED & REFINED`（聚焦 Code Agent RSI）  
+> **状态**：`VERIFIED & REFINED`（Wave-5 已补入 OpenAI/Anthropic 内部遥测与 METR 独立校准，共 **10 核心 + 5 补充**）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P6**（七组权威基准照 X 光）+ **P9**（安全隔离防线）+ **P10–P11**（小组核心立场、2×2 矩阵与破局抓手）+ **Backup B2/B3**  
-> **核心精读笔记**：[2024-re-bench.md](../papers/2024-re-bench.md)、[2025-metr-time-horizon.md](../papers/2025-metr-time-horizon.md)、[2025-metr-dev-rct.md](../papers/2025-metr-dev-rct.md)、[2025-paperbench.md](../papers/2025-paperbench.md)、[2025-mlr-bench.md](../papers/2025-mlr-bench.md)、[2026-selfimprove-bench.md](../papers/2026-selfimprove-bench.md)、[2025-agent-hacking-safety.md](../papers/2025-agent-hacking-safety.md)、[2026-emergent-misalignment.md](../papers/2026-emergent-misalignment.md)
+> **核心精读笔记**：[2024-re-bench.md](../papers/2024-re-bench.md)、[2025-metr-time-horizon.md](../papers/2025-metr-time-horizon.md)、[2025-metr-dev-rct.md](../papers/2025-metr-dev-rct.md)、[2025-paperbench.md](../papers/2025-paperbench.md)、[2025-mlr-bench.md](../papers/2025-mlr-bench.md)、[2026-selfimprove-bench.md](../papers/2026-selfimprove-bench.md)、[2025-agent-hacking-safety.md](../papers/2025-agent-hacking-safety.md)、[2026-emergent-misalignment.md](../papers/2026-emergent-misalignment.md)、[2026-openai-jagged-frontier.md](../papers/2026-openai-jagged-frontier.md)、[2026-anthropic-when-ai-builds-itself.md](../papers/2026-anthropic-when-ai-builds-itself.md)
 
 ---
 
@@ -112,6 +112,16 @@ flowchart LR
 | [SSR](../papers/2026-self-play-swe-rl.md) §3.1–3.2、Fig. 8 | Verified 500 题、Pro public 731 题，每题一次，不做并行采样或排序 | 人工数据 RL 和自博弈 RL 使用同一组环境镜像训练。CWM-sft 是 RL 前的初始 checkpoint，论文相对初始分数分别报告 +10.4、+7.8 个百分点。 |
 
 **记录分数时至少带上**基准版本及划分、样本数、基座、执行框架、尝试预算与评分条件。以上结果直接测的是软件修复成绩。代际自改需要固定协议追踪多个 Agent 版本，并区分搜索用题与独立泛化题。对于静态公开题集，还应区分早期论文的同配置对照与后续模型的跨版本能力比较。
+
+### 3.5 前沿实验室 2026 下半年一手遥测与外部校准
+
+| 来源（时间） | 核验核心数据 | 口径与限制（不可过度外推） |
+| --- | --- | --- |
+| [OpenAI Jagged Frontier](../papers/2026-openai-jagged-frontier.md)（2026.11.18） | 2–4h `23%→46%`、4–8h `13%→35%`；中位日耗 **`$2,400`**（P90 `$23k`）；监控训练 `79%` vs **推理服务代码 `25%`**、**评测/RL 环境 `29%`** | 内部估计非独立盲测；后训练与安全关键研究想法仍**全部源自人类** |
+| [Anthropic *When AI builds itself*](../papers/2026-anthropic-when-ai-builds-itself.md)（upd. 2026.09.18） | 生产主干合并行 **`>80%`** 由 Claude 撰写；人均季度代码量 **`8×`** | 原文警示行数 *"almost certainly an overstatement"*，明言 *"We are not there yet"* |
+| METR 独立审阅 `[2026-metr-anthropic-rd-review]`（2026.11.05） | 同意低灾难性风险，但认为可能已触及早期预警阈值 | 高权限审阅受非公开删节权制约，应与开源 RCT 并置 |
+| METR 预训练 loss 解读 `[2026-metr-pretraining-accel]`（2026.11.24, upd. 12.04） | OpenAI 自有代码库 held-out log-perplexity 2026 年初后下降速度较 2022–2025 快约 `4–10×` | 单语料、发布时间滞后、算力/人力混杂；**METR 内部明确无共识** |
+| 价值观指令影响 `[2026-values-coding-agents]`（2026.11.17） | 人类价值观陈述显著塑造自改编码 Agent 架构与留出分；放权自改价值观则效应消失 | 提示人类价值锚定在自改循环中难以完全外包 |
 
 ---
 

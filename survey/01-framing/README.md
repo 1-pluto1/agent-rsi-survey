@@ -1,7 +1,7 @@
 # 模块 1：问题定义、RSI 理论溯源与四层分层框架
 
 > **负责人**：`@1-pluto1`（并行补充对照：`@tianrui`）  
-> **状态**：`VERIFIED & REFINED`（聚焦 Code Agent RSI）  
+> **状态**：`VERIFIED & REFINED`（Wave-5 已补入 `Recurva` 与 `Self-Evolving Coding Agents` 综述，共 **6 核心 + 3 补充**）  
 > **对应 PPT 页面**：Slide 1–3（封面破题 + 问题界定与真伪 RSI 判据 + L1→L4 四层谱系）
 
 ---
@@ -108,7 +108,8 @@
 | `2007-schmidhuber-godel-machine` | *Gödel Machines: Fully Self-Referential Optimal Universal Self-Improvers* | Springer AGI 2007 / arXiv:cs/0309048 | [2007-schmidhuber-godel-machine.md](../papers/2007-schmidhuber-godel-machine.md) | `VERIFIED` |
 | `2026-self-evolving-agents-survey` | *A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence* | TMLR (01/2026) / arXiv:2507.21046 | [2026-self-evolving-agents-survey.md](../papers/2026-self-evolving-agents-survey.md) | `VERIFIED` |
 | `2026-rsi-survey` | *Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops* | arXiv:2607.07663 (Jul/Sep 2026) | [2026-rsi-survey.md](../papers/2026-rsi-survey.md) | `VERIFIED` |
-| `2026-self-improvement-problem` | *The Self-Improvement Problem*（另附支撑 `2026-rsi-unverifiability`） | arXiv:2610.21646 (Oct 2026, Thm. 1–3 Lean 4) | [2026-self-improvement-problem.md](../papers/2026-self-improvement-problem.md) | `VERIFIED` |
+| `2026-self-improvement-problem` | *The Self-Improvement Problem*（另附支撑 `2026-rsi-unverifiability`、`2026-self-evolving-coding-agents`） | arXiv:2610.21646 (Oct 2026, Thm. 1–3 Lean 4) | [2026-self-improvement-problem.md](../papers/2026-self-improvement-problem.md) | `VERIFIED` |
+| `2026-recurva` | *Recurva: Explicit Recursive Self-Improvement via Nested Loops* | arXiv:2612.29132 (Dec 17, 2026) | [2026-recurva.md](../papers/2026-recurva.md) | `VERIFIED` |
 
 ---
 

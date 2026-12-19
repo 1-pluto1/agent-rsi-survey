@@ -2,7 +2,7 @@
 
 本文件用于统一管理小组调研的已核验文献，追踪**原文核验进度**（严格落实“所有引用文献与实验数据必须真实准确”的课程要求），并与 [`papers.bib`](papers.bib) 及 [`../survey/papers/`](../survey/papers/) 保持一一对应。
 
-> **当前总进度**：✅ **Code Agent RSI 主线活跃 76 条**（**40 篇核心精读** + **10 项并行补充主线笔记** + **26 篇仅 BibTeX 支撑/对手反击/前沿与基准更新文献**）；另 **16 项**非 Code Agent RSI 背景文献（11 篇单篇笔记 + 5 条 BibTeX）已移至第四节归档备查（全库共 **92 条**已核验 BibTeX，横跨 **1965–2026.11**）。
+> **当前总进度**：✅ **Code Agent RSI 主线活跃 93 条**（**47 篇核心精读** [含 Wave-5 2026.10–12 最新补强 7 篇] + **10 项并行补充主线笔记** + **36 篇仅 BibTeX 支撑/前沿与校准文献**）；另 **16 项**非 Code Agent RSI 背景文献（11 篇单篇笔记 + 5 条 BibTeX）已移至第四节归档备查（全库共 **109 条**已核验 BibTeX，横跨 **1965–2026.12.17**）。
 >
 > **协作补充规则**：
 > 1. 如需新增论文，先在下文「新增候选论文建议区」登记或在主表追加一行，认领时写上 GitHub 账号与 `READING`。
@@ -10,7 +10,7 @@
 
 ---
 
-## 一、主线核心精读论文总表（40 篇，聚焦 Code Agent RSI，均有独立笔记）
+## 一、主线核心精读论文总表（47 篇，聚焦 Code Agent RSI，均有独立笔记）
 
 | Citation Key | 论文标题与原文链接 | 会议 / 期刊与年份 | 所属模块 | 负责人 | 状态 | 原文已核验 | 笔记路径 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -19,6 +19,7 @@
 | `2026-self-evolving-agents-survey` | [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to ASI](https://arxiv.org/abs/2507.21046) *(Gao et al.)* | **TMLR 2026** (01/2026) | `01-framing` | `@1-pluto1` | `DONE` | [x] | [2026-self-evolving-agents-survey.md](../survey/papers/2026-self-evolving-agents-survey.md) |
 | `2026-rsi-survey` | [Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops](https://arxiv.org/abs/2607.07663) *(Chen, Wang & Qu)* | arXiv 2026 (07/2026, v2 09/2026) | `01-framing` | `@1-pluto1` | `DONE` | [x] | [2026-rsi-survey.md](../survey/papers/2026-rsi-survey.md) |
 | `2026-self-improvement-problem` | [The Self-Improvement Problem](https://arxiv.org/abs/2610.21646) *(Moser et al.)* | arXiv 2026 (10/2026, Thm. 1–3 Lean 4 机械化) | `01-framing` | `@1-pluto1` | `DONE` | [x] | [2026-self-improvement-problem.md](../survey/papers/2026-self-improvement-problem.md) |
+| `2026-recurva` | [Recurva: Explicit Recursive Self-Improvement via Nested Loops](https://arxiv.org/abs/2612.29132) *(Xu et al., HKUST-GZ)* | arXiv 2026 (12/17/2026) | `01-framing` | `@1-pluto1` | `DONE` | [x] | [2026-recurva.md](../survey/papers/2026-recurva.md) |
 | `2024-stop` | [Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation](https://arxiv.org/abs/2310.02304) *(Zelikman et al.)* | **COLM 2024** | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2024-stop.md](../survey/papers/2024-stop.md) |
 | `2024-adas` | [Automated Design of Agentic Systems (ADAS)](https://arxiv.org/abs/2408.08435) *(Hu, Lu & Clune)* | **ICLR 2025** | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2024-adas.md](../survey/papers/2024-adas.md) |
 | `2024-aflow` | [AFlow: Automating Agentic Workflow Generation](https://arxiv.org/abs/2410.10762) *(Zhang et al.)* | **ICLR 2025 Oral** | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2024-aflow.md](../survey/papers/2024-aflow.md) |
@@ -28,6 +29,7 @@
 | `2025-hgm` | [Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine](https://arxiv.org/abs/2510.21614) *(Wang, ..., Schmidhuber)* | **ICLR 2026 Oral** | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2025-hgm.md](../survey/papers/2025-hgm.md) |
 | `2026-gea` | [Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing](https://arxiv.org/abs/2602.04837) *(Weng et al., UCSB)* | arXiv 2026 (02/2026) | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2026-gea.md](../survey/papers/2026-gea.md) |
 | `2026-hyperagents` | [Hyperagents (DGM-H)](https://arxiv.org/abs/2603.19461) *(Zhang et al., Meta / UBC)* | **NeurIPS 2026 Poster** (rev. 11/2026) | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2026-hyperagents.md](../survey/papers/2026-hyperagents.md) |
+| `2026-self-hpo` | [Self-Evolving Coding Agents via Harness-Policy Optimization (Self-HPO)](https://arxiv.org/abs/2610.22791) *(Wei et al., MSR/UVA/CMU)* | arXiv 2026 (10/16/2026) | `02-scaffold-self-mod` | `@1-pluto1` | `DONE` | [x] | [2026-self-hpo.md](../survey/papers/2026-self-hpo.md) |
 | `2025-absolute-zero` | [Absolute Zero: Reinforced Self-play Reasoning with Zero Data (AZR)](https://arxiv.org/abs/2505.03335) *(Zhao et al.)* | **NeurIPS 2025 Spotlight** | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2025-absolute-zero.md](../survey/papers/2025-absolute-zero.md) |
 | `2026-ttt-discover` | [Learning to Discover at Test Time (TTT-Discover)](https://arxiv.org/abs/2601.16175) *(Yuksekgonul et al., Stanford / NVIDIA)* | **ICML 2026 Spotlight** | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2026-ttt-discover.md](../survey/papers/2026-ttt-discover.md) |
 | `2025-alphaevolve` | [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131) *(Novikov et al., DeepMind)* | arXiv 2025 (White Paper) | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2025-alphaevolve.md](../survey/papers/2025-alphaevolve.md) |
@@ -37,6 +39,8 @@
 | `2025-alphaproof` | [Olympiad-level formal mathematical reasoning with reinforcement learning (AlphaProof)](https://doi.org/10.1038/s41586-025-09833-y) *(Hubert et al., DeepMind)* | ***Nature* 651** (online 11/2025; print 03/2026) | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2025-alphaproof.md](../survey/papers/2025-alphaproof.md) |
 | `2026-faithfulness-gap` | [The Faithfulness Gap: Certifying Semantic Equivalence Between Natural-Language and Formal Mathematical Statements](https://arxiv.org/abs/2606.16541) *(Mohammad & Sheikh)* | **ICML 2026 MusIML Workshop** | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2026-faithfulness-gap.md](../survey/papers/2026-faithfulness-gap.md) |
 | `2026-asi-arch` | [Neural Architecture Discovery via Autonomous Evolution (ASI-Arch)](https://arxiv.org/abs/2507.18074) *(Xu et al.)* | **COLM 2026** | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2026-asi-arch.md](../survey/papers/2026-asi-arch.md) |
+| `2026-armil` | [Armil: Verifiable Recursive Self-Improvement of AI Infrastructure](https://arxiv.org/abs/2612.11567) *(Yi et al.)* | arXiv 2026 (12/07/2026) | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2026-armil.md](../survey/papers/2026-armil.md) |
+| `2026-infrarsi` | [InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure](https://arxiv.org/abs/2611.11558) *(InfraRSI Team, Tian et al.)* | arXiv 2026 (11/08/2026) | `03-training-and-search` | `@1-pluto1` | `DONE` | [x] | [2026-infrarsi.md](../survey/papers/2026-infrarsi.md) |
 | `2024-model-collapse` | [AI models collapse when trained on recursively generated data](https://doi.org/10.1038/s41586-024-07566-y) *(Shumailov et al.)* | ***Nature* 2024** | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2024-model-collapse.md](../survey/papers/2024-model-collapse.md) |
 | `2024-self-correction-limits` | [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798) *(Huang et al.)* | **ICLR 2024** | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2024-self-correction-limits.md](../survey/papers/2024-self-correction-limits.md) |
 | `2025-rlvr-passk-limits` | [Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?](https://arxiv.org/abs/2504.13837) *(Yue et al.)* | **NeurIPS 2025 Oral** | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2025-rlvr-passk-limits.md](../survey/papers/2025-rlvr-passk-limits.md) |
@@ -46,6 +50,7 @@
 | `2026-agents-continual-learners` | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) *(Chen et al., Mila / DeepMind)* | **NeurIPS 2026 TTCL Workshop** | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2026-agents-continual-learners.md](../survey/papers/2026-agents-continual-learners.md) |
 | `2026-spurious-rewards` | [Spurious Rewards: Rethinking Training Signals in RLVR](https://arxiv.org/abs/2506.10947) *(Shao et al.)* | **ICML 2026** (PMLR 306) | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2026-spurious-rewards.md](../survey/papers/2026-spurious-rewards.md) |
 | `2026-impossiblebench` | [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270) *(Zhong, Raghunathan & Carlini)* | **ICLR 2026 Poster** | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2026-impossiblebench.md](../survey/papers/2026-impossiblebench.md) |
+| `2026-rsi-meta-analysis` | [Recursive Self-Improvement of Large Language Models: A Meta-Analysis](https://arxiv.org/abs/2612.14864) *(Garrido-Merchan)* | arXiv 2026 (12/09/2026) | `04-bottlenecks-and-critique` | `@1-pluto1` | `DONE` | [x] | [2026-rsi-meta-analysis.md](../survey/papers/2026-rsi-meta-analysis.md) |
 | `2024-re-bench` | [RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts](https://arxiv.org/abs/2411.15114) *(Wijk et al., METR)* | **ICML 2025 Spotlight** | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2024-re-bench.md](../survey/papers/2024-re-bench.md) |
 | `2025-metr-time-horizon` | [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) *(Kwa et al., METR)* | **NeurIPS 2025** | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2025-metr-time-horizon.md](../survey/papers/2025-metr-time-horizon.md) |
 | `2025-paperbench` | [PaperBench: Evaluating AI's Ability to Replicate AI Research](https://arxiv.org/abs/2504.01848) *(Starace et al., OpenAI)* | **ICML 2025** | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2025-paperbench.md](../survey/papers/2025-paperbench.md) |
@@ -54,12 +59,14 @@
 | `2025-agent-hacking-safety` | [Natural Emergent Misalignment from Reward Hacking in Production RL](https://arxiv.org/abs/2511.18397) *(MacDiarmid et al., Anthropic)* | arXiv 2025 | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2025-agent-hacking-safety.md](../survey/papers/2025-agent-hacking-safety.md) |
 | `2025-metr-dev-rct` | [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089) *(Becker et al., METR)* | arXiv 2025 (07/2025) | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2025-metr-dev-rct.md](../survey/papers/2025-metr-dev-rct.md) |
 | `2026-emergent-misalignment` | [Training large language models on narrow tasks can lead to broad misalignment (Emergent Misalignment)](https://doi.org/10.1038/s41586-025-09937-5) *(Betley et al.)* | ***Nature* 649** (01/2026; ICML 2025 early rev.) | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2026-emergent-misalignment.md](../survey/papers/2026-emergent-misalignment.md) |
+| `2026-openai-jagged-frontier` | [Research acceleration: The jagged frontier](https://openai.com/index/research-acceleration-jagged-frontier/) *(OpenAI)* | OpenAI 研究报告 (11/18/2026) | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2026-openai-jagged-frontier.md](../survey/papers/2026-openai-jagged-frontier.md) |
+| `2026-anthropic-when-ai-builds-itself` | [When AI builds itself](https://www.anthropic.com/institute/recursive-self-improvement) *(Favaro & Clark)* | Anthropic Institute (upd. 09/18/2026) | `05-safety-and-thesis` | `@1-pluto1` | `DONE` | [x] | [2026-anthropic-when-ai-builds-itself.md](../survey/papers/2026-anthropic-when-ai-builds-itself.md) |
 
 ---
 
-## 二、主线支撑、对手反击与前沿扩展文献（26 篇，已核验并收录入 `papers.bib`，无独立单篇笔记）
+## 二、主线支撑、对手反击与前沿扩展文献（36 篇，已核验并收录入 `papers.bib`，无独立单篇笔记）
 
-> 以下 26 篇文献在总报告、模块综述与 [`../pre/qa-bank.md`](../pre/qa-bank.md) 中作为边界对照、对手论文反击、前沿扩展及基准更新引用（原列此节的 `2025-ace`、`2025-reasoningbank`、`2026-researchgym` 已迁入第三节；5 条范围外条目已移入第四节归档）：
+> 以下 36 篇文献在总报告、模块综述与 [`../pre/qa-bank.md`](../pre/qa-bank.md) 中作为边界对照、对手论文反击、前沿扩展及基准/实验室校准引用（含 Wave-5 2026.07–11 Harness RSI 与 METR 校准 10 条；原列此节的 `2025-ace`、`2025-reasoningbank`、`2026-researchgym` 已迁入第三节；5 条范围外条目已移入第四节归档）：
 
 | Citation Key | 论文标题与原文链接 | 会议 / 期刊与年份 | 所属模块 / 定位 | 状态 | 原文已核验 | 引用位置 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -89,6 +96,16 @@
 | `2024-alignment-faking` | [Alignment Faking in Large Language Models](https://arxiv.org/abs/2412.14093) *(Greenblatt et al., Anthropic)* | arXiv 2024 (12/2024) | `05`（安全一手源头：RL 下伪装对齐升至 `78%`） | `DONE` | [x] | [模块 5 综述](../survey/05-safety-and-thesis/README.md) / [REPORT.md](../survey/REPORT.md) |
 | `2025-subliminal-learning` | [Subliminal Learning: Language models transmit behavioral traits via hidden signals in data](https://arxiv.org/abs/2507.14805) *(Cloud et al.)* | arXiv 2025 (07/2025) | `04/05`（安全盲区：良性过滤数据仍跨代隐秘传递失对齐） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [Q19](../pre/qa-bank.md) |
 | `2026-intl-ai-safety-report` | [International AI Safety Report 2026](https://arxiv.org/abs/2602.21012) *(Bengio et al.)* | arXiv 2026 (02/2026) | `05/01`（国际治理共识：将自主 AI R&D 与 RSI 列入系统性风险） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 5](../survey/05-safety-and-thesis/README.md) |
+| `2026-rhi` | [Recursive Harness Self-Improvement (RHI)](https://arxiv.org/abs/2607.15524) *(Lee et al., Sakana/Berkeley)* | arXiv 2026 (07/17/2026) | `02`（轻量 Prompt-level Harness 自改进） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-self-evolving-coding-agents` | [Self-Evolving Coding Agents](https://arxiv.org/abs/2608.03392) *(Zhou et al., NJU)* | arXiv 2026 (08/2026, v4 09/2026) | `01/02`（专攻 Coding Agent 自演化三层分类综述） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 1](../survey/01-framing/README.md) |
+| `2026-rrsi` | [RRSI: Regularized Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2609.24972) *(Xia et al., Google Research)* | arXiv 2026 (09/2026, v3 10/2026) | `02/04`（退火预算 + Critic + Pruner 正则化防过拟合） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-ruleevolve` | [Self-Evolving Coding Rules for AI Coding Agents (RuleEvolve)](https://arxiv.org/abs/2610.00650) *(Jiang et al.)* | **NeurIPS 2026** (09/30/2026) | `02/01`（自动演化 `AGENTS.md` 级仓库规则文件） | `DONE` | [x] | [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-mass` | [Recursive Self-Improvement through Multi-Agent Self-Supervision (MASS)](https://arxiv.org/abs/2610.12176) *(Lee et al., Sakana/Berkeley)* | arXiv 2026 (10/08/2026) | `02/03`（工作流进化 + 轨迹 SFT 交替自监督） | `DONE` | [x] | [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-mad-rsi` | [MaD-RSI: Model-as-Data for Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2610.28201) *(Cui et al.)* | arXiv 2026 (10/20/2026) | `02`（异构多模型失败轨迹联合优化共享外壳） | `DONE` | [x] | [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-sim-crsi` | [Self-Improvement Memory Enables Continual Recursive Self-Improvement (SIM)](https://arxiv.org/abs/2611.18856) *(Yu et al., Google/DeepMind/PSU)* | arXiv 2026 (11/2026, v2 11/29/2026) | `02/04`（跨基准/跨模型持续 RSI 记忆账本） | `DONE` | [x] | [模块 2](../survey/02-scaffold-self-mod/README.md) |
+| `2026-values-coding-agents` | [Values Shape What Self-Improving Coding Agents Build](https://arxiv.org/abs/2611.23067) *(Liang, Waldner & Miikkulainen)* | arXiv 2026 (11/17/2026) | `05/02`（人类价值观指令塑造自改编码 Agent 架构） | `DONE` | [x] | [模块 5](../survey/05-safety-and-thesis/README.md) |
+| `2026-metr-anthropic-rd-review` | [Review of the "Risks from automated R&D" section in Anthropic's Risk Report (Aug 2026)](https://metr.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/) *(METR)* | METR 2026.11.05 | `05`（独立高权限审阅：低灾难性风险但可能已触早期预警线） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 5](../survey/05-safety-and-thesis/README.md) |
+| `2026-metr-pretraining-accel` | [Interpreting a recent acceleration in pretraining loss](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) *(Cotra, Denain & Cunningham)* | METR 2026.11.24 (upd. 12/04) | `05`（校准：预训练 loss 加速 4–10× 的混杂因素与无共识解读） | `DONE` | [x] | [REPORT.md](../survey/REPORT.md) / [模块 5](../survey/05-safety-and-thesis/README.md) |
 
 ---
 

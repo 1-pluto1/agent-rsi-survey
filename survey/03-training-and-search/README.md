@@ -1,7 +1,7 @@
 # 模块 3：训练闭环、在线学习/TTT、自我博弈与验证器驱动进化（Training, Online TTT & Verifier Loops）
 
 > **负责人**：`@1-pluto1`（并行补充对照：`@tianrui`）  
-> **状态**：`VERIFIED & REFINED`（聚焦 Code Agent RSI；`STaR` / `TTT-FewShot` / `TTRL` / `SEAL` / `Nested Learning` 等非代码条目已归档备查）  
+> **状态**：`VERIFIED & REFINED`（Wave-5 已补入 `Armil` 与 `InfraRSI`，共 **11 核心 + 2 补充**；非代码条目已归档备查）  
 > **对应 PPT 页面**：以最新版 [`ppt/storyboard.md`](../../ppt/storyboard.md) 为准——正文 **P5**（路线二：L3 可验证闭环与代码/算子/架构进化）+ **Backup B1**（全量横向对比）+ **Q15 / Q16**
 
 ---
@@ -13,7 +13,7 @@
 
 ---
 
-## 2. 已核验主线文献谱系（9 篇核心精读均已落地 `survey/papers/`，另配 2 篇补充与 5 篇支撑，BibTeX 统一见 `references/papers.bib`）
+## 2. 已核验主线文献谱系（11 篇核心精读均已落地 `survey/papers/`，另配 2 篇补充与 5 篇支撑，BibTeX 统一见 `references/papers.bib`）
 沿着**纯 RLVR 源头（DeepSeek-R1 `[2025-deepseek-r1]`）→ 零数据代码/仓库自博弈 RLVR（AZR / SSR / 稠密反馈 SDPO `[2026-sdpo]`）→ 形式化验证极限与规范鸿沟（AlphaProof / STP `[2025-stp]` / The Faithfulness Gap）→ 程序/算子进化、单题测试时在线 RL 与自主架构发现（FunSearch `[2024-funsearch]` → AlphaEvolve → ShinkaEvolve → ThetaEvolve `[2026-thetaevolve]` → TTT-Discover → ASI-Arch）→ 弱验证自主 ML 科研边界对照（AI Scientist-v2）**，刻画从 L2 到 L3/L4 的爬坡谱系与撞墙边界（非代码通用 LLM 条目 `STaR`、`TTT-FewShot`、`TTRL`、`SEAL`、`Nested Learning` 已移至 [`references/reading-list.md` 第四节](../../references/reading-list.md) 归档）：
 1. **Absolute Zero / AZR**（Zhao et al., NeurIPS 2025 Spotlight, `arXiv:2505.03335`）—— 零人类数据自我博弈 RLVR 里程碑：单模型锚定 Python 执行器，自出题自求解实现跨领域推理跃升。
 2. **Self-Play SWE-RL / SSR**（Wei et al., ICML 2026, `arXiv:2512.18552`）—— 真实软件仓库级自博弈 RL：仅凭裸 Docker 镜像自主注 Bug 与修 Bug，全过程超越人类数据 RL。
@@ -24,6 +24,8 @@
 7. **AlphaProof**（Hubert et al., Google DeepMind, ***Nature* 651(8106):607–613**, 2025/2026）—— **形式化证明代码（Lean）验证极限**：Lean 内核 + AlphaZero 主 RL（~80k TPU-d）+ TTRL 攻克 IMO 2024 3/5 非几何题（联手 AG2 银牌 `28/42`），但自动形式化 pass@1 仅 `60.0%`（组合 `33.3%`）。
 8. **The Faithfulness Gap**（Mohammad & Sheikh, **ICML 2026 MusIML Workshop**, `arXiv:2606.16541`）—— **形式化验证反手刀（规范/语义鸿沟）**：DriftBench 2,183 对 NL–Lean 4 证实纯类型检查仅捕获 **`11.4%`** 语义漂移、可证性仅 **`41.2%`**（`BPF+CPG` 升至 **`89.6%`**）。
 9. **ASI-Arch**（Xu et al., **COLM 2026**, `arXiv:2507.18074`）—— **L3→L4 自主神经架构代码发现**：跑完 **`1,773` 次**实验（~20k GPU-h）发现 **`105` 个**线性注意力架构，但显存暴增至 `16.28–22.75 GB` 且仅 **`6.6%`** 属原创发现。
+10. **Armil**（Yi et al., `arXiv:2612.11567`, **2026.12.07**）—— **可验证自托管推理/训练栈 RSI**：独立算子契约验证层 `Aritheia` 隔离控制面，使自托管 DeepSeek 在 11 代晋升下吞吐 **`10.17×`**、TPU **`1.61–1.64×`**；对照聚合筛选会锁死错误内核并致验证损失升高 **`9.1%–9.5%`**。
+11. **InfraRSI**（InfraRSI Team, Tian et al., `arXiv:2611.11558`, **2026.11.08**）—— **分布式训练栈契约 RSI**：5 阶段 16 项不变量 + 含 OOM 删失显存建模，4 项 Dense/MoE 负载几何平均 **`1.83×`**（最高 `2.75×`），MFU `17.4%→30.0%`。
 
 ---
 
@@ -40,6 +42,8 @@
 | **AlphaProof**<br>Hubert et al., *Nature* 651 (2025/2026) | **L3 形式化验证极限（Lean + AlphaZero RL + TTRL）** | ~300k Mathlib SFT + ~1M NL→~80M 自动形式化 Lean 题；IMO 2024 需人工形式化 | **数学不可篡改 Lean 证明内核**（0% 证明步骤作弊） | **是**<br>（主 RL ~80k TPU-d + 单题 2–3 天 TTRL） | • **IMO 2024**：攻克 3/5 非几何难题（P1/P2/P6，P6 全球仅 5/609 人类解出），联手 AG2 达 **28/42 银牌级**（Fig. 5）<br>• **基准**：`miniF2F-test` 达 **99.6%**、`formal-imo` **58.3%**、`PutnamBench` **56.1%**（Table 1 / EDT2） | • **自动形式化硬缺口**：EDT1 pass@1 IMO 仅 **60.0%**（组合仅 **33.3%**）、Putnam **64.0%**，IMO 正式评测靠人工翻译<br>• **算力与域受限**：单题 TTRL 耗 2–3 天，限于纯形式数学 | [2025-alphaproof.md](../papers/2025-alphaproof.md) |
 | **The Faithfulness Gap**<br>Mohammad & Sheikh, ICML'26W | **L3 形式化验证反手刀（语义忠实度审计）** | DriftBench（2,183 对 NL–Lean 4 声明 + 384 野外对） | 双向可证指纹 **BPF + 反事实探针 CPG**（对照类型检查/可证性/LLM-Judge） | **否（审计/解码引导）** | • **DriftBench Det@3%FPR**（Table 2）：纯类型检查仅 **11.4%**、可证性仅 **41.2%**、LLM-Judge **63.3%** → **BPF+CPG 达 89.6%**（F1 `0.91`，AUC `0.962`；+APBA 成本降 `3.25×` 仍 `89.4%`）<br>• **FGD 解码**：漂移率 `19.4%→10.3%`（**-47%** rel., Fig. 11） | • 证明即使 Lean 消灭证明作弊，**自然语言→形式化规范漂移**仍无法靠类型检查拦截；且 63% 误报源于不完备证明器 | [2026-faithfulness-gap.md](../papers/2026-faithfulness-gap.md) |
 | **ASI-Arch**<br>Xu et al., COLM 2026 | **L3→L4 自主神经架构发现闭环** | ~100 篇文献认知库 + 线性注意力代码骨架 | 20M/340M 真实预训练损失 + 下游基准 + `1/3` `LLM_judge` 复合分（Eq. 1） | **间接是**<br>（冻结 `o3`/`GPT-4.1` 演化并训练新架构权重） | • **规模**：自主跑完 **1,773 次**实验（~20k GPU-h），发现 **105 个** SOTA 线性注意力架构（v1 列 106）<br>• **1.3B 14 榜均分**（Table 1）：`FusionGatedFIRNet` **52.01**（较 DeltaNet `51.04` 涨 `+0.97`，近 Mamba2 涨幅 **2.85×**）；超 OpenEvolve **4.5×**（Table 5） | • **隐性效率代价**（Table 4）：新架构峰值显存飙升至 **16.28–22.75 GB**（vs DeltaNet `11.44 GB`）、吞吐跌近半<br>• **原创占比极低**（Table 2）：仅 **6.6%** 属原创，**93.4%** 来自经验与文献认知库；驱动 LLM 与线性注意力模板仍固定 | [2026-asi-arch.md](../papers/2026-asi-arch.md) |
+| **Armil**<br>Yi et al., arXiv Dec 2026 | **L2.5/L3 可验证自托管基础设施 RSI** | 自身 8-GPU 服务栈 / TPU 训练栈 | **`Aritheia` 独立算子契约** + 自动控制器（验证/晋升/回滚隔离） | 否（间接加速自身服务/训练） | • **VRSI-Inference**（11 代）：`75.40→766.51` 正确答案/分（**`10.17×`**，1M 上下文）<br>• **VRSI-Training**：TPU 2/4 负载 **`1.61–1.64×`** | 属明确契约内的工程吞吐加速；**缺乏独立验证时聚合筛选第 1 代即锁死错误内核并致损失 `+9.1%–9.5%`** | [2026-armil.md](../papers/2026-armil.md) |
+| **InfraRSI**<br>Tian et al., arXiv Nov 2026 | **L2.5/L3 分布式训练系统 RSI** | Dense/MoE 训练仓 + 跨 GPU 经验库 | 16 项固定契约不变量 + 背靠背独立复测 | 否（间接加速训练） | • 4 项负载几何平均 **`1.83×`**（最高 **`2.75×`**），MFU **`17.4%→30.0%`**（超 RE-Bench `1.37×`） | 强依赖固定契约与集群硬件上限；开放无契约易触发计时偏移与 hacking | [2026-infrarsi.md](../papers/2026-infrarsi.md) |
 
 ---
 

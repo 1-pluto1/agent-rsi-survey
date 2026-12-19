@@ -2,9 +2,9 @@
 %
 % 规则：
 % 1. 仅收录已通过原文（arXiv API/HTML/LaTeX、Crossref/DOI、ICLR/ICML/NeurIPS/ACL/TMLR 官方记录）核验的真实 BibTeX 条目。
-% 2. 主线核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（40 篇；另 10 项并行补充主线笔记 + 26 篇仅 BibTeX 支撑 = 76 条活跃主线引用）。
-% 3. 另有 16 项非 Code Agent RSI 范围外文献保留归档备查（11 篇 ppt_priority: "archive" 笔记 + 5 条仅 BibTeX），不进入主报告与 PPT。总计 92 条，零重复键，横跨 1965–2026.11。
-% 4. 本文件由 Wave 1–Wave 4 核心精读、Codex 审计补强、Swarm 多路一手核验与并行补充调研合并精炼而成。
+% 2. 主线核心精读论文 Citation key 与 survey/papers/<id>.md 的 YAML id 严格一致（47 篇，含 Wave-5 2026.07–12 最新补强；另 10 项并行补充主线笔记 + 36 篇仅 BibTeX 支撑 = 93 条活跃主线引用）。
+% 3. 另有 16 项非 Code Agent RSI 范围外文献保留归档备查（11 篇 ppt_priority: "archive" 笔记 + 5 条仅 BibTeX），不进入主报告与 PPT。总计 109 条，零重复键，横跨 1965–2026.12。
+% 4. 本文件由 Wave 1–Wave 5 核心精读、Codex 审计补强、Swarm 多路一手核验、并行补充调研与 2026.12 最新前沿补齐汇总而成。
 
 % ==============================================================================
 % Module 1: 问题定义、RSI 理论溯源与四层分层框架 (01-framing)
@@ -1104,4 +1104,194 @@
   author        = {{OpenAI}},
   year          = {2026},
   url           = {https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/}
+}
+
+% ==============================================================================
+% Wave-5: Late-2026 (Jul–Dec 2026) Primary-Verified Code Agent RSI Additions
+% ==============================================================================
+
+% --- Tier 1: Core notes (7 items) ---
+
+@misc{2026-recurva,
+  title         = {Recurva: Explicit Recursive Self-Improvement via Nested Loops},
+  author        = {Xu, Yilong and Wang, Zilin and Ran, Hangyu and Fan, Shuangjie and Yu, Zhuang and Xu, Minrui and Yuan, Jiaqi and Tan, Haochen and Li, Zhong-Zhi and Shu, Chang and Zhou, Zihao and Liang, Xiao and Ni, Shiyu and Zhu, Jingzhe and Zhang, Shijie and Sun, Qingqing and Liu, Yinhong and Guo, Zhijiang},
+  year          = {2026},
+  eprint        = {2612.29132},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.29132},
+  note          = {arXiv:2612.29132v1 (Dec 17, 2026)}
+}
+
+@misc{2026-armil,
+  title         = {Armil: Verifiable Recursive Self-Improvement of AI Infrastructure},
+  author        = {Yi, Xingyu and Zhao, Chen and Zhou, Yunshen and Guo, Xin},
+  year          = {2026},
+  eprint        = {2612.11567},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.11567},
+  note          = {arXiv:2612.11567v1 (Dec 7, 2026)}
+}
+
+@misc{2026-rsi-meta-analysis,
+  title         = {Recursive Self-Improvement of Large Language Models: A Meta-Analysis},
+  author        = {Garrido-Merchan, Eduardo C.},
+  year          = {2026},
+  eprint        = {2612.14864},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.14864},
+  note          = {arXiv:2612.14864v1 (Dec 9, 2026)}
+}
+
+@misc{2026-self-hpo,
+  title         = {Self-Evolving Coding Agents via Harness-Policy Optimization},
+  author        = {Wei, Zhepei and Yao, Wenlin and Peng, Baolin and Wang, Danqing and Wu, Qianhui and Cheng, Hao and Meng, Yu and Gao, Jianfeng},
+  year          = {2026},
+  eprint        = {2610.22791},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2610.22791},
+  note          = {arXiv:2610.22791v1 (Oct 16, 2026)}
+}
+
+@misc{2026-infrarsi,
+  title         = {InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure},
+  author        = {{InfraRSI Team} and Tian, Yuchuan and Mei, Haocheng and Yuan, Ye and Xu, Chao and Li, Boxun and Dai, Guohao and Han, Kai and Chen, Allen and Wang, Yunhe and Wang, Yu},
+  year          = {2026},
+  eprint        = {2611.11558},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.11558},
+  note          = {arXiv:2611.11558v1 (Nov 8, 2026)}
+}
+
+@techreport{2026-openai-jagged-frontier,
+  title         = {Research acceleration: The jagged frontier},
+  author        = {{OpenAI}},
+  institution   = {OpenAI},
+  type          = {Research report},
+  year          = {2026},
+  url           = {https://openai.com/index/research-acceleration-jagged-frontier/},
+  note          = {Published Nov 18, 2026}
+}
+
+@misc{2026-anthropic-when-ai-builds-itself,
+  title         = {When AI builds itself},
+  author        = {Favaro, Marina and Clark, Jack},
+  howpublished  = {The Anthropic Institute},
+  year          = {2026},
+  url           = {https://www.anthropic.com/institute/recursive-self-improvement},
+  note          = {Updated Sep 18, 2026}
+}
+
+% --- Tier 2: Harness RSI & Late-2026 Calibration (10 BibTeX-only) ---
+
+@misc{2026-rhi,
+  title         = {Recursive Harness Self-Improvement},
+  author        = {Lee, Hyunin and Xu, Jinglue and Seely, Jeffrey and Lee, Donghyun and Zaharia, Matei and Tang, Yujin},
+  year          = {2026},
+  eprint        = {2607.15524},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2607.15524},
+  note          = {arXiv:2607.15524v1 (Jul 17, 2026)}
+}
+
+@misc{2026-self-evolving-coding-agents,
+  title         = {Self-Evolving Coding Agents},
+  author        = {Zhou, Hao and Hu, Haichuan and Luo, Tianyu and Shang, Ye and Fang, Chunrong and Chen, Zhenyu and Xiao, Liang and Zhang, Quanjun},
+  year          = {2026},
+  eprint        = {2608.03392},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2608.03392},
+  note          = {arXiv:2608.03392v4 (Aug 4, 2026; rev. Sep 24, 2026)}
+}
+
+@misc{2026-rrsi,
+  title         = {RRSI: Regularized Recursive Self-Improvement of Agent Harnesses},
+  author        = {Xia, Peng and Han, Rujun and Wang, Zifeng and Chen, Yanfei and Zhuang, Yufan and Lee, Yoonho and Huang, Chengsong and Yu, Han and CuiZhu, Zhongying and Ming, Yifei and Yao, Huaxiu and Gokturk, Burak and Pfister, Tomas and Lee, Chen-Yu},
+  year          = {2026},
+  eprint        = {2609.24972},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2609.24972},
+  note          = {arXiv:2609.24972v3 (Sep 21, 2026; rev. Oct 4, 2026)}
+}
+
+@inproceedings{2026-ruleevolve,
+  title         = {Self-Evolving Coding Rules for AI Coding Agents},
+  author        = {Jiang, Zhengyuan and Wang, Reachal and Hu, Yuepeng and Wang, Yupu and Jia, Yuqi and Gong, Neil Zhenqiang},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2026},
+  eprint        = {2610.00650},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2610.00650},
+  note          = {Accepted by NeurIPS 2026; arXiv:2610.00650v1 (Sep 30, 2026)}
+}
+
+@misc{2026-mass,
+  title         = {Recursive Self-Improvement through Multi-Agent Self-Supervision},
+  author        = {Lee, Hyunin and Xu, Jinglue and Seely, Jeffrey and Lee, Donghyun and Sojoudi, Somayeh and Zaharia, Matei and Tang, Yujin},
+  year          = {2026},
+  eprint        = {2610.12176},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2610.12176},
+  note          = {arXiv:2610.12176v1 (Oct 8, 2026)}
+}
+
+@misc{2026-mad-rsi,
+  title         = {MaD-RSI: Model-as-Data for Recursive Self-Improvement of Agent Harnesses},
+  author        = {Cui, Yu and He, Hong and Yue, Ruiqing and Pan, Sicheng and Sun, Zhuoyu and Liu, Yifei and Li, Ting and Zhu, Wenzhuo and Huang, Baohan and Zhang, Haibin and Zuo, Cong},
+  year          = {2026},
+  eprint        = {2610.28201},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2610.28201},
+  note          = {arXiv:2610.28201v1 (Oct 20, 2026)}
+}
+
+@misc{2026-sim-crsi,
+  title         = {Self-Improvement Memory Enables Continual Recursive Self-Improvement},
+  author        = {Yu, Xin and Xia, Fei and Pan, Jiaqi and Tang, Youbao and Liu, Chengzhi and Yu, Adams and Jiang, Sicong and Chen, Yanfei and Xue, Lingzhou and Yu, Ting},
+  year          = {2026},
+  eprint        = {2611.18856},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.18856},
+  note          = {arXiv:2611.18856v2 (Nov 13, 2026; rev. Nov 29, 2026)}
+}
+
+@misc{2026-values-coding-agents,
+  title         = {Values Shape What Self-Improving Coding Agents Build},
+  author        = {Liang, Jason and Waldner, Dylan and Miikkulainen, Risto},
+  year          = {2026},
+  eprint        = {2611.23067},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.23067},
+  note          = {arXiv:2611.23067v1 (Nov 17, 2026)}
+}
+
+@misc{2026-metr-anthropic-rd-review,
+  title         = {Review of the ``Risks from automated R\&D'' section in Anthropic's Risk Report (August 2026)},
+  author        = {{METR}},
+  year          = {2026},
+  month         = {nov},
+  howpublished  = {\url{https://metr.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/}},
+  url           = {https://metr.org/blog/2026-11-05-rd-section-anthropic-risk-report-august-2026-review/}
+}
+
+@misc{2026-metr-pretraining-accel,
+  title         = {Interpreting a recent acceleration in pretraining loss},
+  author        = {Cotra, Ajeya and Denain, Jean-Stanislas and Cunningham, Tom},
+  year          = {2026},
+  month         = {nov},
+  howpublished  = {\url{https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/}},
+  url           = {https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/},
+  note          = {Updated Dec 4, 2026}
 }

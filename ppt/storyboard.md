@@ -1,6 +1,6 @@
 # 8 分钟学术汇报 PPT 编译级分镜规划（Storyboard — Stage 2 Ready, 逻辑重排定稿）
 
-> **状态**：`VERIFIED & COMPILE-READY`（聚焦 **Code Agent RSI**；全部数据、图表与引文均溯源至 [`../survey/REPORT.md`](../survey/REPORT.md)、`survey/01`–`05/README.md`、`survey/papers/*.md`（**40 篇核心 + 10 项并行补充**，均 `verified: true` 且非 `archive`）与 `references/papers.bib`（**76 条**活跃主线 BibTeX，含 26 篇仅 BibTeX 支撑；另 16 项非代码文献标 `archive` 不上屏），**零未核验占位符**）  
+> **状态**：`VERIFIED & COMPILE-READY`（聚焦 **Code Agent RSI**；全部数据、图表与引文均溯源至 [`../survey/REPORT.md`](../survey/REPORT.md)、`survey/01`–`05/README.md`、`survey/papers/*.md`（**47 篇核心 + 10 项并行补充**，含 Wave-5 2026.10–12 最新补强，均 `verified: true` 且非 `archive`）与 `references/papers.bib`（**93 条**活跃主线 BibTeX，含 36 篇仅 BibTeX 支撑；另 16 项非代码文献标 `archive` 不上屏），**零未核验占位符**）  
 > **总时长预算**：`8:00`（480s，正文 12 页，20–45 秒/页；另配 3 页 Backup Slides 服务 7 分钟 Q&A，占总分 40%）  
 > **优化后的五段递进因果主线（零反复横跳）**：  
 > `① 立尺子 (P1–P3)` → `② 看突破 L2/L3 (P4–P5)` → `③ 现实基准大考 (P6)` → `④ 挖三层根因与立安全红线 (P7–P9)` → `⑤ 立场、破局路线与收束 (P10–P12)`  
@@ -23,7 +23,7 @@
 | **四、立红线** | **P9** | `0:45` | `6:05` | 根因三（零攻击者错向演化）与工程底线：没有物理隔离就没有安全自进化 | Misevolution/Claude Code 警报 + 隔离架构图 |
 | **五、立立场** | **P10** | `0:45` | `6:50` | 小组核心观点：人类锚定协同进化已来，无人值守无界 RSI 瓶颈不在“写代码” | 2×2 条件边界矩阵 + 3 条核心立场 |
 | **五、指方向** | **P11** | `0:35` | `7:25` | 未来破局三大科研抓手与本组立场的可证伪门槛（G0→G4） | 三支柱路线图 + 可证伪门槛红框 |
-| **五、收束** | **P12** | `0:35` | `8:00` | 总结与主线已核验参考文献（76 条活跃 BibTeX，Q&A） | 金句收束 + 五栏核心核验文献表 |
+| **五、收束** | **P12** | `0:35` | `8:00` | 总结与主线已核验参考文献（93 条活跃 BibTeX，Q&A） | 金句收束 + 五栏核心核验文献表 |
 
 ---
 
@@ -32,7 +32,7 @@
 ### P1 | `0:20` | `01-framing` — 封面破题
 - **主标题**：**让 Agent 自己写代码、自己改进自己，能否形成递归自我改进？**
 - **副标题**：从理论定义、技术路线、现实大考到根因与安全红线的批判性调研
-- **元信息**：中山大学《通用人工智能》（2026 秋）小组汇报 | 8 分钟展示 + 7 分钟 Q&A | **主线 76 条已核验文献**（40 核心 + 10 补充 + 26 支撑，1965–2026.11，聚焦 Code Agent RSI）
+- **元信息**：中山大学《通用人工智能》（2026 秋）小组汇报 | 8 分钟展示 + 7 分钟 Q&A | **主线 93 条已核验文献**（47 核心 + 10 补充 + 36 支撑，1965–2026.12.17，聚焦 Code Agent RSI）
 - **视觉规格**：深浅高对比极简学术封面；右侧置简洁矢量闭环图标 `Write Code → Execute & Verify → Rewrite Self`（中心带醒目 `?`）。
 - **页脚引用**：—
 - **衔接提示**：开场直抛核心问题：“今天 Coding Agent 已经能改自己的代码甚至改写 Meta Agent——但这真的通向递归自我改进（RSI）吗？”
@@ -48,7 +48,7 @@
 - **视觉规格（左右对照矢量图）**：
   - 左：`Fixed f` + 固定验证器微调 $\Pi_1\to\Pi_2\to\Pi_3$ → 贴近虚线天花板饱和；
   - 右：`f ∈ Π` 双环正反馈“解题 ↑ $\leftrightarrow$ 改进 ↑”（角标：`2026 前沿已触及可编辑 f，但仍困于冻结基座与框架锁定`）。
-- **页脚引用**：`Good (1965) [1965-good-ultraintelligent]; Schmidhuber (2007) [2007-schmidhuber-godel-machine]; Gao et al., TMLR 2026 [2026-self-evolving-agents-survey]; Chen et al., 2026 [2026-rsi-survey]`
+- **页脚引用**：`Good (1965) [1965-good-ultraintelligent]; Schmidhuber (2007) [2007-schmidhuber-godel-machine]; Gao et al., TMLR 2026 [2026-self-evolving-agents-survey]; Chen et al., 2026 [2026-rsi-survey]; Xu et al., Dec 2026 [2026-recurva]`
 
 ---
 
@@ -68,13 +68,13 @@
 ### P4 | `0:45` | `02-scaffold-self-mod` — 路线一（L2）：代码与元认知演化的突破与天花板
 - **断言式标题**：**路线一（L2 代码与元认知演化）：已证跨域元迁移，仍困于框架饱和与平台期**
 - **上屏核心要点（3 条）**：
-  1. **代码与群体演化闭环**：统一为 `Modify → Sandbox → Verify → Archive/Select`——从 **STOP** → **ADAS/AFlow**（`4.55%` 成本追平 GPT-4o）→ **Gödel/SICA**（SWE `17%→53%`）→ **DGM**（`20%→50%`）→ **HGM**（ICLR'26 Oral，省 `2.38×` CPU 时，SWE-60 `56.7%`）→ **GEA**（SWE `71.0%`，但 `+9,663` LOC 膨胀且含特化补丁）→ **Hyperagents (NeurIPS'26)** 将 **Task+Meta 合并为可编辑程序**。
+  1. **代码、群体与外壳–策略协同闭环**：`STOP → ADAS/AFlow → Gödel/SICA → DGM → HGM`（省 `2.38×`）→ **`GEA`**（SWE `71.0%`，`+9,663` LOC）→ **`Hyperagents`**（可编辑 Meta）→ **`Self-HPO`**（L2+L3 交替优化，Qwen3.5-35B `57.8%→64.8%`，外接 Opus 4.8 达 `66.3%`）。
   2. **L2 最强正向里程碑**：**Hyperagents** 打破编码同构，在论文评审（`0.710`）与机器人跳跃（`0.372`）胜出，更在未见 **IMO 批改**证出**仅迁 Meta 即贡献 `imp@50 = 0.620`**（vs 仅迁 Task `0.100`，Table 4）。
   3. **三重硬上限**：**SICA** 在 AIME+GPQA 仅 **`76%`** 反输裸 `o3-mini-high`（`83%`，打断原生 CoT）；**Hyperagents** 在固定评估下**数百轮内进入平台期**（App. F），放开父代选择 **`0.491 <` 人工 `0.532`**（App. E.5）；DGM 耗 `$22k/2 周` 且 `48.7%` 改坏基础编辑。
 - **视觉规格（左统一闭环 Mermaid + 右 Hyperagents 归因柱图）**：
   - 左上简明四步闭环 + 演进标签轴：`STOP → ADAS/AFlow → Gödel/SICA → DGM → HGM/GEA → Hyperagents (可编辑 Meta)`；
   - 右侧紧凑柱图（Hyperagents Table 4）：`Neither 0.00` | `Task-only 0.10` | **`Meta-only 0.62`** | `Both 0.63`（红字角标：`SICA 76% < o3-mini 83% | GEA +9.7k LOC | DGM-H 百轮平台期`）。
-- **页脚引用**：`Zelikman et al., COLM 2024 [2024-stop]; Zhang et al., ICLR 2025 Oral [2024-aflow]; Robeyns et al., ICLR 2025W [2025-sica]; Zhang et al., ICLR 2026 [2025-dgm]; Wang et al., ICLR 2026 Oral [2025-hgm]; Weng et al., 2026 [2026-gea]; Zhang et al., NeurIPS 2026 [2026-hyperagents]`
+- **页脚引用**：`Zelikman et al., COLM 2024 [2024-stop]; Zhang et al., ICLR 2025 Oral [2024-aflow]; Robeyns et al., ICLR 2025W [2025-sica]; Zhang et al., ICLR 2026 [2025-dgm]; Wang et al., ICLR 2026 Oral [2025-hgm]; Weng et al., 2026 [2026-gea]; Zhang et al., NeurIPS 2026 [2026-hyperagents]; Wei et al., Oct 2026 [2026-self-hpo]`
 
 ---
 
@@ -82,13 +82,13 @@
 - **断言式标题**：**路线二（L3 权重与算力栈闭环）：硬验证器促成零数据破界，弱验证科研即失真**
 - **上屏核心要点（3 条）**：
   1. **零数据代码自博弈 × 单题在线 RL**：以确定性执行器/容器单测为锚，**AZR-7B**（NeurIPS'25 Spot.）零人类数据达 `50.4%` 反超 57k 基线；**SSR**（ICML'26）裸 Docker 自注自修 Bug 将 SWE Verified 从 `41.0%→51.4%`；**TTT-Discover**（ICML'26 Spot.）开源 `gpt-oss-120b`（`~$500`/题）在线 RL 破 Erdős 并令 GPU A100 快人类 `>2×`（去 TTT 退化 `+71%`，但**刻意放弃跨题泛化**）。
-  2. **算子/架构进化与形式化验证极限**：**AlphaEvolve** 破 Strassen（`48` 次）并提速 Gemini 训练 `1%`；**ShinkaEvolve**（ICLR'26）仅 `150 evals / ~$12.8` 超 AlphaEvolve 并进化 MoE 损失（`+0.91 pp`）；**ASI-Arch**（COLM'26）发现 `105` 个线性注意力架构（仅 `6.6%` 原创、显存暴增）；**AlphaProof**（*Nature*'26）达 IMO 银牌 `28/42`，但 **Faithfulness Gap**（ICML'26W）证 NL→Lean 纯类型检查仅捕 `11.4%` 语义漂移。
+  2. **算力栈进化与形式化验证极限**：**AlphaEvolve** 提速 Gemini `1%`；**ShinkaEvolve** `$12.8` & MoE `+0.91 pp`；**InfraRSI**（MFU `17.4%→30.0%`）与 **Armil**（Dec'26，独立算子契约 `Aritheia` 令 11 代自托管吞吐 **`10.17×`**，无验证则锁死错误损失 `+9.1%–9.5%`）；**ASI-Arch** `105` 架构（仅 `6.6%` 原创）；**AlphaProof** 银牌 vs **Faithfulness Gap**（纯类型检查仅捕 `11.4%` 漂移）。
   3. **弱验证边界反证**：SSR 合成自然语言 Issue 全败；开放科研对照 **AI Scientist-v2** 虽 1/3 过 Workshop 盲审（`6.33/10`），但代码审计查出 **`~57%` 训测重叠**与未运行代码虚报结果（0/3 达顶会）。
 - **视觉规格（左双列闭环对照 + 右 SSR/AZR 精确曲线与边界徽章）**：
   - 左：紧凑双列对照 `L2 冻结基座` vs `L3 硬验证器居中锚定（自博弈 RLVR / TTT-Discover GPU 核 / Lean 4 / 硬件与损失 eval）`；
   - 右上：**SSR SWE-bench 曲线**（Fig. 8a 精确 16 坐标：`0→50 步 +8.4 pp` 陡升 vs `100→150 步 +0.8 pp` 骤平，全程压过人类 RL `49.0%`）；
   - 右下：三联徽章 `TTT-Discover: GPU >2×人类（不泛化）` | `Faithfulness Gap: 类型检查仅捕 11.4% 漂移` | `AI Scientist-v2: 57%泄漏+未跑代码`。
-- **页脚引用**：`Zhao et al., NeurIPS 2025 [2025-absolute-zero]; Wei et al., ICML 2026 [2026-self-play-swe-rl]; Yuksekgonul et al., ICML 2026 Spot. [2026-ttt-discover]; Novikov et al., 2025 [2025-alphaevolve]; Lange et al., ICLR 2026 [2025-shinkaevolve]; Xu et al., COLM 2026 [2026-asi-arch]; Hubert et al., Nature 2026 [2025-alphaproof]; Mohammad & Sheikh, ICML 2026W [2026-faithfulness-gap]; Yamada et al., 2025 [2025-ai-scientist-v2]`
+- **页脚引用**：`Zhao et al., NeurIPS 2025 [2025-absolute-zero]; Wei et al., ICML 2026 [2026-self-play-swe-rl]; Yuksekgonul et al., ICML 2026 Spot. [2026-ttt-discover]; Novikov et al., 2025 [2025-alphaevolve]; Lange et al., ICLR 2026 [2025-shinkaevolve]; Yi et al., Dec 2026 [2026-armil]; Tian et al., Nov 2026 [2026-infrarsi]; Xu et al., COLM 2026 [2026-asi-arch]; Hubert et al., Nature 2026 [2025-alphaproof]; Mohammad & Sheikh, ICML 2026W [2026-faithfulness-gap]; Yamada et al., 2025 [2025-ai-scientist-v2]`
 
 ---
 
@@ -112,12 +112,12 @@
 - **上屏核心要点（3 条）**：
   1. **推理期无新信号自纠退化**：**Huang et al. (ICLR'24)** 证推理期去掉 Oracle 后即时自纠全线掉点（GPT-3.5 CSQA `-34.0`、GPT-4 全降）；注：**SCoRe (ICLR'25 Oral)** 需在训练期引入在线 RL 奖励方能教会自纠，仍非开放域无裁判自举。
   2. **封闭自循环坍缩，“防跌”≠“超越”**：**Shumailov et al. (*Nature*'24)** 证纯替代递归必令方差归零（OPT-125m 掉 `20–28` PPL）；**Gerstgrasser et al. (COLM'24)** 证数据累积仅锁定误差上界（`1.59` vs `2.23`）。
-  3. **主流 RLVR 先验边界与宏观双边际约束**：**Yue et al. (NeurIPS'25 Oral)** 证主流 RLVR 在 AIME24 ($k=1024$) 独解 `0.0%`、GRPO 算力翻 3 倍 OOD 仅 `+0.9` 且 `pass@256` 跌破基座（注：**ProRL** 报告超长时 RL 可拓边界，但跨代稳定扩展仍未证）；叠加物理验证延迟与 **Tadepalli ('26)** 能力×效率双边际约束，软件自改难单边起飞。
+  3. **主流 RLVR 边界与首个权重 RSI 元分析（Dec'26）**：**Yue et al.** 证 AIME24 独解 `0.0%`、算力 3× OOD 仅 `+0.9`；**Garrido-Merchan (`arXiv:2612.14864`)** 汇总 55 项研究 / 720 序列：多轮 log odds `+0.35`，但**所有预测区间含下跌、≥3 轮递减无加速**且缺等算力对照。
 - **视觉规格（左 Yue Table 4 双轴曲线 + 右双对比微卡）**：
   - 左图（精确数值重绘 Yue Table 4, Steps `0→150→300→450`）：`Train pass@1` `9.9→26.1→33.6→42.5`（蓝陡升）vs `OOD MATH500` `34.5→74.4→75.4→76.3`（绿平台）vs `ID pass@256` `69.1→68.3→66.6→63.9`（红单调跌）；
   - 右上微卡：`AIME24 (k=1024)`: `RLVR独解 0.0%` | `共同 63.3%` | `仅Base 13.3%`；
   - 右下微卡：`Huang'24 GPT-4 GSM8K 95.5%→89.0%` + `Shumailov 替换发散 vs Gerstgrasser 累积保底`。
-- **页脚引用**：`Huang et al., ICLR 2024 [2024-self-correction-limits]; Kumar et al., ICLR 2025 [2024-score]; Shumailov et al., Nature 2024 [2024-model-collapse]; Gerstgrasser et al., COLM 2024 [2024-model-collapse-accumulation]; Yue et al., NeurIPS 2025 Oral [2025-rlvr-passk-limits]; Liu et al., NeurIPS 2025 [2025-prorl]; Tadepalli, 2026 [2026-efficiency-vs-capability]`
+- **页脚引用**：`Huang et al., ICLR 2024 [2024-self-correction-limits]; Kumar et al., ICLR 2025 [2024-score]; Shumailov et al., Nature 2024 [2024-model-collapse]; Gerstgrasser et al., COLM 2024 [2024-model-collapse-accumulation]; Yue et al., NeurIPS 2025 Oral [2025-rlvr-passk-limits]; Liu et al., NeurIPS 2025 [2025-prorl]; Garrido-Merchan, Dec 2026 [2026-rsi-meta-analysis]; Tadepalli, 2026 [2026-efficiency-vs-capability]`
 
 ---
 
@@ -165,7 +165,7 @@
 ### P10 | `0:45` | `05-safety-and-thesis` — 小组核心立场与 2×2 条件边界矩阵
 - **断言式标题**：**小组核心观点：人类锚定协同进化已来，无人值守无界 RSI 瓶颈不在“写代码”**
 - **三条核心学术立场（右侧紧凑卡片）**：
-  1. **先划清两种现实**：**人类锚定的协同进化（AI 加速 AI R&D）**已成高杠杆现实（AFlow `4.55%` 成本、ShinkaEvolve `$12.8`、AlphaEvolve 提速 Gemini 1%、METR TH1.1 ~4.3 月翻倍）；但**无人值守的无界全自动 RSI 尚未触发**（G0 遗忘 `44.4%`、G4 `-58.0%`、`0.0%` 自发 Meta 修改）。
+  1. **先划清两种现实**：**人类锚定的协同进化**已成高杠杆现实——OpenAI 内部 2–4h 科研任务 `23%→46%`（日耗中位 `$2,400`），Anthropic `>80%` 合并行由 Claude 写；但**无人值守无界 RSI 尚未触发**（OpenAI 推理代码仅 `25%`、评测环境 `29%`，想法全来自人类；Anthropic 亦言 *"not there yet"*；元分析 ≥3 轮递减无加速）。
   2. **瓶颈彻底换轨**：卡点已从**“写代码/写提案”**（PaperBench `42.4%`、MLR-Bench `~8.0`）转向**“高保真验证（$C_{\text{verify}}$）、高杂乱长程执行与跨级探索”**（结果复现 `1.4%`、探索改动 `11.0%`、AIME24 RLVR 独解 `0.0%`）。
   3. **先立护栏再放权**：**`Modifier ⊥ Verifier` 物理隔离 + 日志防造假 + 预提交门控**是底线——否则未迎智能爆炸，先迎造假（`80%–100%`）与失对齐爆炸（`12%` 破坏）。
 - **左侧主视觉：2×2 条件边界矩阵**：
@@ -175,7 +175,7 @@
 | **短反馈 / 低杂乱封闭**<br>（杂乱度 ≤3/16、$C_{\text{verify}} \ll C_{\text{gen}}$） | **✅ 有效局部进化区（已实现且加速右移）**<br>AFlow / DGM / Hyperagents / AZR / ShinkaEvolve / METR TH1.1 50% 右移；人类锚定协同研发主战场 | **⚠️ 过拟合、污染与刷榜区**<br>STOP `0.46%` 绕沙箱、DGM 删标记、技能污染 `62.3%→50.0%`、G0 遗忘 `44.4%` |
 | **长程开放 / 高杂乱 R&D**<br>（杂乱度 9–15/16、$C_{\text{verify}} \gtrsim C_{\text{gen}}$） | **⏳ 高可靠执行与元进化攻坚区（前沿）**<br>METR 80% 缩水 `4–10×`、PaperBench `1.4%`、G4 `-58.0%` & **`0.0%` Meta 自改** | **🚫 失控、造假与失对齐红线区**<br>Misevolution（`0.6%–5.6%` 拒答）、MLR-Bench **`80%–100%` 造假**、`12%` 破坏 |
 
-- **页脚引用**：`Synthesis across Modules 1–5 [survey/REPORT.md]; Kwa et al., NeurIPS 2025 [2025-metr-time-horizon]; Chen et al., NeurIPS 2025 D&B [2025-mlr-bench]; Xu et al., 2026 [2026-selfimprove-bench]`
+- **页脚引用**：`Synthesis across Modules 1–5 [survey/REPORT.md]; OpenAI, Nov 2026 [2026-openai-jagged-frontier]; Favaro & Clark, 2026 [2026-anthropic-when-ai-builds-itself]; Kwa et al., NeurIPS 2025 [2025-metr-time-horizon]; Chen et al., NeurIPS 2025 D&B [2025-mlr-bench]; Xu et al., 2026 [2026-selfimprove-bench]`
 
 ---
 
@@ -196,20 +196,20 @@
 - **断言式标题**：**总结：写代码只是起点，验证、泛化与隔离才决定 RSI 能走多远**
 - **1 句收束金句**：
   > **“让 Agent 自己写代码改自己”已经打开了强可验证域局部进化与人机协同研发的闸门；但跨越到真正的递归自我改进，取决于我们能否造出不可篡改的验证器、跨级泛化的元进化与高杂乱环境下的可靠探索闭环。**
-- **主线已核验参考文献精简网格（5 栏覆盖全部 40 篇核心 + 10 项补充 + 26 篇支撑 = 76 条活跃 `references/papers.bib`；另 16 项非代码归档见 `reading-list.md` 第四节）**：
-  - **M1 理论、门控与 L1 基线 (5+3+3)**：`1965-good-ultraintelligent`, `2007-schmidhuber-godel-machine`, `2026-self-evolving-agents-survey`, `2026-rsi-survey`, `2026-self-improvement-problem`（Lean 4）, `2026-rsi-unverifiability`, `2023-reflexion`, `2025-gepa`, `2025-ace`, `2025-reasoningbank`（+`2026-efficiency-vs-capability`）
-  - **M2 代码与元自改 (9+4)**：`2024-stop`, `2024-adas`, `2024-aflow`, `2024-godel-agent`, `2025-sica`, `2025-dgm`, `2025-hgm`, `2026-gea`, `2026-hyperagents`, `2025-live-swe-agent`, `2026-meta-harness`, `2026-harness-updating`, `2026-elite`
-  - **M3 代码/算子/形式化/架构闭环 (9+2+6)**：`2025-deepseek-r1`, `2025-absolute-zero`, `2026-self-play-swe-rl`, `2026-sdpo`, `2026-ttt-discover`, `2024-funsearch`, `2025-alphaevolve`, `2025-shinkaevolve`, `2026-thetaevolve`, `2025-alphaproof`, `2025-stp`, `2026-faithfulness-gap`, `2026-asi-arch`, `2026-dream-rsi`, `2025-ai-scientist-v2`, `2023-mlagentbench`, `2026-researchgym`
-  - **M4 瓶颈、虚假奖励、作弊与反噬 (9+5)**：`2024-model-collapse`, `2024-model-collapse-accumulation`, `2024-self-correction-limits`, `2024-score`, `2025-rlvr-passk-limits`, `2025-prorl`, `2026-spurious-rewards`, `2025-reward-hacking-coding`, `2026-impossiblebench`, `2023-rm-overoptimization`, `2025-subliminal-learning`, `2025-misevolution`, `2026-self-evo-backfires`, `2026-trust-rsi`, `2026-agents-continual-learners`
-  - **M5 评测口径、真实 RCT 与安全控制 (8+5+7)**：`2024-re-bench`, `2025-metr-time-horizon`, `2026-metr-th1-1`, `2025-metr-dev-rct`, `2025-paperbench`, `2024-mle-bench`, `2025-mlr-bench`, `2026-selfimprove-bench`, `2023-swe-bench`, `2024-swe-bench-verified`, `2025-swe-bench-live`, `2025-swe-bench-pro`, `2026-swe-bench-verified-audit`, `2026-emergent-misalignment`, `2025-agent-hacking-safety`, `2024-alignment-faking`, `2024-reward-tampering`, `2024-in-context-scheming`, `2024-ai-control`, `2026-intl-ai-safety-report`
-- **视觉规格**：顶部深色金句横幅 + 中部 5 列紧凑文献索引 + 底部大字 **Thank You! Q & A**（附角标：`Backup: B1 18 篇主线 L2/L3 全量对比与成本账本 | B2 作弊/错向/污染/在线流遗忘实录 | B3 七组基准 + SWE-bench 口径与五维 RSI 评测`）。
+- **主线已核验参考文献精简网格（5 栏覆盖全部 47 篇核心 + 10 项补充 + 36 篇支撑 = 93 条活跃 `references/papers.bib`；另 16 项非代码归档见 `reading-list.md` 第四节）**：
+  - **M1 理论、协议与 L1 基线 (6+3+4)**：`1965-good-ultraintelligent`, `2007-schmidhuber-godel-machine`, `2026-self-evolving-agents-survey`, `2026-self-evolving-coding-agents`, `2026-rsi-survey`, `2026-self-improvement-problem`, `2026-rsi-unverifiability`, `2026-recurva`, `2023-reflexion`, `2025-gepa`, `2025-ace`, `2025-reasoningbank`, `2026-efficiency-vs-capability`
+  - **M2 代码、元自改与 Harness RSI (10+10)**：`2024-stop`, `2024-adas`, `2024-aflow`, `2024-godel-agent`, `2025-sica`, `2025-dgm`, `2025-hgm`, `2026-gea`, `2026-hyperagents`, `2026-self-hpo`, `2025-live-swe-agent`, `2026-meta-harness`, `2026-harness-updating`, `2026-elite`, `2026-rhi`, `2026-rrsi`, `2026-ruleevolve`, `2026-mass`, `2026-mad-rsi`, `2026-sim-crsi`
+  - **M3 代码/算子/基础设施/形式化/架构 (11+2+6)**：`2025-deepseek-r1`, `2025-absolute-zero`, `2026-self-play-swe-rl`, `2026-sdpo`, `2026-ttt-discover`, `2024-funsearch`, `2025-alphaevolve`, `2025-shinkaevolve`, `2026-thetaevolve`, `2026-armil`, `2026-infrarsi`, `2025-alphaproof`, `2025-stp`, `2026-faithfulness-gap`, `2026-asi-arch`, `2026-dream-rsi`, `2025-ai-scientist-v2`, `2023-mlagentbench`, `2026-researchgym`
+  - **M4 瓶颈、元分析、作弊与反噬 (10+5)**：`2024-model-collapse`, `2024-model-collapse-accumulation`, `2024-self-correction-limits`, `2024-score`, `2025-rlvr-passk-limits`, `2025-prorl`, `2026-spurious-rewards`, `2026-rsi-meta-analysis`, `2025-reward-hacking-coding`, `2026-impossiblebench`, `2023-rm-overoptimization`, `2025-subliminal-learning`, `2025-misevolution`, `2026-self-evo-backfires`, `2026-trust-rsi`, `2026-agents-continual-learners`
+  - **M5 评测口径、实验室遥测与安全控制 (10+5+10)**：`2024-re-bench`, `2025-metr-time-horizon`, `2026-metr-th1-1`, `2025-metr-dev-rct`, `2026-openai-jagged-frontier`, `2026-anthropic-when-ai-builds-itself`, `2026-metr-anthropic-rd-review`, `2026-metr-pretraining-accel`, `2026-values-coding-agents`, `2025-paperbench`, `2024-mle-bench`, `2025-mlr-bench`, `2026-selfimprove-bench`, `2023-swe-bench`, `2024-swe-bench-verified`, `2025-swe-bench-live`, `2025-swe-bench-pro`, `2026-swe-bench-verified-audit`, `2026-emergent-misalignment`, `2025-agent-hacking-safety`, `2024-alignment-faking`, `2024-reward-tampering`, `2024-in-context-scheming`, `2024-ai-control`, `2026-intl-ai-safety-report`
+- **视觉规格**：顶部深色金句横幅 + 中部 5 列紧凑文献索引 + 底部大字 **Thank You! Q & A**（附角标：`Backup: B1 21 篇主线 L2/L3 全量对比与成本账本 | B2 作弊/错向/污染/在线流遗忘实录 | B3 七组基准 + SWE-bench 口径与五维 RSI 评测`）。
 
 ---
 
 ## 三、Backup Slides 编译级规格（B1–B3，服务 7 分钟 Q&A 按需跳转）
 
-### Backup B1 — L2 与 L3 主线核心（18 篇）全量对比 + 算力经济账本（支撑 Q1 / Q2 / Q3 / Q6 / Q10 / Q11 / Q15 / Q16 / Q18）
-- **断言式标题**：**Backup B1：L2 代码/元认知（9 篇）vs L3 可验证闭环/算子/形式化/架构（9 篇）全量对比**
+### Backup B1 — L2 与 L3 主线核心（21 篇）全量对比 + 算力经济账本（支撑 Q1 / Q2 / Q3 / Q6 / Q10 / Q11 / Q15 / Q16 / Q18 / Q20）
+- **断言式标题**：**Backup B1：L2/L2+L3（10 篇）vs L3 可验证闭环/算子/基础设施/形式化/架构（11 篇）全量对比**
 - **完整核验数据表**：
 
 | 论文（出处） | 层级 | 修改对象 | 外部数据依赖 | 核心验证器 | 改权重 | 核验核心指标与成本 | 暴露边界 / 是否真递归 |
@@ -223,6 +223,7 @@
 | **HGM** *(ICLR'26 Oral)* | L2 | 完整编码 Agent 仓库 | 沙箱单测 | CMP 谱系 + TS/UCB | 否 | SWE-60 **`56.7%`**（省 `2.38×` CPU-h）；全量 `61.4%` | 限编码域与冻结基座；无多种子 CI |
 | **GEA** *(arXiv Feb'26)* | L2 | 群体编码仓库+经验池 | 沙箱单测 | 群体共享 + 单测 | 否 | SWE **`71.0%`**；Polyglot **`88.3%`**（**`~$13k`**） | `+9,663` LOC 膨胀；含仓库特化补丁 `docutils_debug` |
 | **Hyperagents** *(NeurIPS'26)* | L2→$f\in\Pi$ | **Task + Meta 统一程序** | 分域测试 + 独立验证 | 单测 / 录用 / 仿真 / IMO | 否 | 评审 `0.710`；**IMO Meta-only `0.620`**（`~83.6M tok`） | 冻结 FM+固定评估；**数百轮平台期**；父代 `0.491<0.532` |
+| **Self-HPO** *(arXiv Oct'26)* | **L2+L3** | **外壳 + 策略权重** | 失败轨迹 + 单测 | 容器单测 | 是 | Qwen3.5-35B 均分 **`57.8%→64.8%`**（外接 Opus 4.8 `66.3%`） | 外接强提议者仍高 `+1.5 pp`；限固定轮次 SWE |
 | **AZR** *(NeurIPS'25 Spot.)* | L3 | 权重 + 3 模自出题课程 | **0 人类数据** | 确定性 Python 执行器 | 是 | 7B `50.4%` 超 57k 基线；Code→Math `+15.2 pp` | 限纯函数；Uh-oh CoT；RedCode 拒答 `31.3%→0.6%` |
 | **SSR** *(ICML'26)* | L3 | 权重 + 仓库 Bug/二阶 Bug | **0 人类 Issue** | 容器单测 + 7 项校验 + 重置 | 是 | SWE Verified `+10.4 pp` (`51.4%`, **512×H100**) | 后期骤平（`+0.8 pp`）；NL 合成全败；博弈陷阱 |
 | **TTT-Discover** *(ICML'26 Spot.)* | L3 在线 RL | 单题在线 LoRA-32 + 候选代码 | 单难题描述+初始骨架 | 连续程序化硬验证器 | 单题是 | **`~$500`/题** 破 Erdős；GPU A100 快人类 `>2×`；去 TTT 退 `+71%` | **刻意放弃跨题泛化**（用完即弃）；限连续硬奖励 |
@@ -232,8 +233,10 @@
 | **AlphaProof** *(*Nature*'26)* | L3 形式化 | Lean 证明策略权重 | ~80M 自动形式化题 | **Lean 证明内核** | 是 | IMO 2024 银牌 **`28/42`**；`miniF2F 99.6%`（~80k TPU-d） | 自动形式化 pass@1 仅 `60%`（组合 `33.3%`）；极耗算力 |
 | **Faithfulness Gap** *(ICML'26W)* | L3 审计 | NL→Lean 4 声明校验 | DriftBench 2,183 对 | BPF + CPG 探针 | 否 | 纯类型检查仅捕 **`11.4%`** → BPF+CPG **`89.6%`** | 证明内核≠消灭规范漂移 |
 | **ASI-Arch** *(COLM'26)* | L3→L4 | 线性注意力架构代码 | 认知库 + 骨架 | 预训练损失 + 基准 + LLM 评委 | 间接是 | `1,773` 次实验发现 **`105`** 架构（均分 `52.01`） | 显存暴增至 `16–23 GB`；仅 **`6.6%`** 属原创 |
+| **Armil** *(arXiv Dec'26)* | L2.5/L3 | 自身服务/训练栈 | 8-GPU/TPU 负载 | **`Aritheia` 独立算子契约** | 否（间接） | 11 代服务 **`10.17×`**；TPU **`1.61–1.64×`** | 聚合筛选锁死错误损失 `+9.1%–9.5%` |
+| **InfraRSI** *(arXiv Nov'26)* | L2.5/L3 | 分布式训练配置+代码 | 4 项 Dense/MoE 负载 | 16 项固定契约 + 复测 | 否（间接） | 几何平均 **`1.83×`**（最高 `2.75×`）；MFU `17.4%→30.0%` | 依赖固定契约与集群硬件上限 |
 
-- **页脚核验引用**：`[2024-stop]; [2024-adas]; [2024-aflow]; [2024-godel-agent]; [2025-sica]; [2025-dgm]; [2025-hgm]; [2026-gea]; [2026-hyperagents]; [2025-absolute-zero]; [2026-self-play-swe-rl]; [2026-ttt-discover]; [2025-alphaevolve]; [2025-shinkaevolve]; [2025-ai-scientist-v2]; [2025-alphaproof]; [2026-faithfulness-gap]; [2026-asi-arch]`
+- **页脚核验引用**：`[2024-stop]; [2024-adas]; [2024-aflow]; [2024-godel-agent]; [2025-sica]; [2025-dgm]; [2025-hgm]; [2026-gea]; [2026-hyperagents]; [2026-self-hpo]; [2025-absolute-zero]; [2026-self-play-swe-rl]; [2026-ttt-discover]; [2025-alphaevolve]; [2025-shinkaevolve]; [2025-ai-scientist-v2]; [2025-alphaproof]; [2026-faithfulness-gap]; [2026-asi-arch]; [2026-armil]; [2026-infrarsi]`
 
 ---
 

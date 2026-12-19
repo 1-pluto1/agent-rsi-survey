@@ -2,7 +2,7 @@
 
 本目录存放所有小组成员精读的**单篇论文笔记**，严格实行 **“1 篇论文 = 1 个独立文件”**，彻底避免多人协作时的 Git 合并冲突。
 
-> **当前库状态**：✅ 主线聚焦 **Code Agent RSI**，活跃收录 **40 篇**核心精读论文 + **10 项**并行补充主线笔记（`@tianrui`），其中核心库覆盖 M1: 5 / M2: 9 / M3: 9 / M4: 9 / M5: 8（`ppt_priority: high` **36 篇**、`medium` **4 篇**；并行补充 `medium` 7 / `low` 3）；另配 **26 篇**仅 BibTeX 活跃支撑文献（**活跃主线共 76 条**）。另有 **11 篇**非 Code Agent RSI 单篇笔记已标 `ppt_priority: "archive"` 保留备查（加 5 条归档 BibTeX 共 16 项，全库 **61 篇笔记 / 92 条 BibTeX** 全部 `verified: true`）。
+> **当前库状态**：✅ 主线聚焦 **Code Agent RSI**，活跃收录 **47 篇**核心精读论文（含 Wave-5 2026.10–12 最新补强 7 篇）+ **10 项**并行补充主线笔记（`@tianrui`），核心库覆盖 M1: 6 / M2: 10 / M3: 11 / M4: 10 / M5: 10（`ppt_priority: high` **41 篇**、`medium` **6 篇**；并行补充 `medium` 7 / `low` 3）；另配 **36 篇**仅 BibTeX 活跃支撑文献（**活跃主线共 93 条**）。另有 **11 篇**非 Code Agent RSI 单篇笔记已标 `ppt_priority: "archive"` 保留备查（加 5 条归档 BibTeX 共 16 项，全库 **68 篇笔记 / 109 条 BibTeX** 全部 `verified: true`）。
 
 ## 命名规范
 - 文件名格式：`YYYY-ShortName.md`（小写英文 + 短横线，如 `2025-dgm.md`、`2026-hyperagents.md`），并与 `references/papers.bib` 的 Citation Key 保持一致。
@@ -15,11 +15,11 @@
 
 ---
 
-## 主线核心精读索引（40 篇已核验，按模块分组）
+## 主线核心精读索引（47 篇已核验，按模块分组）
 
 > 每新增一篇论文笔记，请同步在 [`references/reading-list.md`](../../references/reading-list.md) 和 [`references/papers.bib`](../../references/papers.bib) 中登记。
 
-### 模块 1：问题定义、RSI 理论溯源与四层分层框架（`01-framing`，5 篇）
+### 模块 1：问题定义、RSI 理论溯源与四层分层框架（`01-framing`，6 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -28,8 +28,9 @@
 | [2026-self-evolving-agents-survey.md](2026-self-evolving-agents-survey.md) | Self-Evolving Agents 综述 | **TMLR 2026** | `01-framing` | `high` | `verified: true` | 梳理 370 篇文献并给出 $\Pi_{j+1}=f(\Pi_j,\tau_j,r_j)$ 四维框架，揭示主流系统仍停留在 $f$ 固定的“原型演化”阶段。 |
 | [2026-rsi-survey.md](2026-rsi-survey.md) | RSI 全景综述 (Chen et al.) | arXiv 2026.07/09 | `01-framing` | `high` | `verified: true` | 盘点 1,250 篇论文（74% 发于 2026，但基础/安全仅占 4.8%），以四级验证层级切开“有界自精炼”与“开放式 RSI”及框架锁定。 |
 | [2026-self-improvement-problem.md](2026-self-improvement-problem.md) | The Self-Improvement Problem | arXiv 2026.10（Lean 4） | `01-framing` | `high` | `verified: true` | Thm. 1–3 经 Lean 4 机械化证明：无界域无停机门控可兼顾可靠与完备；即便有限评估可终止，Prop. 2 证代理分逐轮上升时真语义分仍可逐轮下滑。 |
+| [2026-recurva.md](2026-recurva.md) | Recurva | arXiv 2026.12.17 | `01-framing` | `high` | `verified: true` | 显式嵌套循环隔离可见反馈 $X$ 与密封留出集 $Y$；CyberGym `28.47%→42.87%`，无客观反馈任务无显著增益并诊断内层过拟合。 |
 
-### 模块 2：代码、工具与工作流层的自我改进（`02-scaffold-self-mod`，9 篇）
+### 模块 2：代码、工具与工作流层的自我改进（`02-scaffold-self-mod`，10 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -42,8 +43,9 @@
 | [2025-hgm.md](2025-hgm.md) | Huxley-Gödel Machine (HGM) | **ICLR 2026 Oral** | `02-scaffold-self-mod` | `high` | `verified: true` | 揭示“当前得分 ≠ 后代可演化潜力（MPM）”错配，以 Clade-Metaproductivity 将 SWE-Verified-60 推至 `56.7%` 且较 DGM 省 `2.38×` CPU 时（Polyglot 省 `6.86×`）。 |
 | [2026-gea.md](2026-gea.md) | Group-Evolving Agents (GEA) | arXiv 2026.02 | `02-scaffold-self-mod` | `high` | `verified: true` | 群体级演化+经验共享将 SWE-bench Verified 推至 `71.0%`、Polyglot `88.3%`（修框架 Bug `1.4` vs `5.0` 轮），但单次耗 `~$13k`、膨胀 `+9.7k` LOC 且含 repo 特化补丁。 |
 | [2026-hyperagents.md](2026-hyperagents.md) | Hyperagents (DGM-H) | **NeurIPS 2026 Poster** | `02-scaffold-self-mod` | `high` | `verified: true` | 合并 Task+Meta 为统一可编辑程序，IMO 跨域迁移仅迁 Meta 贡献 `0.620`（vs Task `0.100`）；但数百轮平台期且放开父代选择 `0.491 < 0.532`。 |
+| [2026-self-hpo.md](2026-self-hpo.md) | Self-HPO | arXiv 2026.10.16 | `02-scaffold-self-mod` | `high` | `verified: true` | 交替协同优化外壳（H-step）与权重 RL（P-step），Qwen3.5-35B 三榜均分 `57.8%→64.8%` 超单改外壳/权重（外接 Opus 4.8 达 `66.3%`）。 |
 
-### 模块 3：可验证闭环、代码/算子进化、形式化验证与自主架构发现（`03-training-and-search`，9 篇）
+### 模块 3：可验证闭环、代码/算子进化、形式化验证与自主架构发现（`03-training-and-search`，11 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -56,8 +58,10 @@
 | [2025-alphaproof.md](2025-alphaproof.md) | AlphaProof | ***Nature* 651** (2025/2026) | `03-training-and-search` | `high` | `verified: true` | 形式化验证（Lean）+ AlphaZero RL + Test-Time RL 攻克 IMO 2024 3/5 非几何题（联手 AG2 达银牌 `28/42`），但自动形式化 pass@1 仅 `60%`（组合 `33.3%`）且极耗算力。 |
 | [2026-faithfulness-gap.md](2026-faithfulness-gap.md) | The Faithfulness Gap (DriftBench) | **ICML 2026 MusIML Workshop** | `03-training-and-search` | `high` | `verified: true` | 揭示即使 Lean 内核消灭证明作弊，NL→Lean 形式化语义漂移仍令纯类型检查仅捕获 `11.4%`、可证性仅 `41.2%`（BPF+CPG 升至 `89.6%`），直击规范鸿沟。 |
 | [2026-asi-arch.md](2026-asi-arch.md) | ASI-Arch | **COLM 2026** | `03-training-and-search` | `high` | `verified: true` | 多代理闭环跑 `1,773` 次自主实验发现 `105` 个 SOTA 线性注意力架构（增益达 Mamba2 近 `3×`），但显存暴增至 `16–23 GB` 且仅 `6.6%` 属原创发现。 |
+| [2026-armil.md](2026-armil.md) | Armil | arXiv 2026.12.07 | `03-training-and-search` | `high` | `verified: true` | 独立算子验证层 `Aritheia` 隔离控制面：自托管 11 代服务吞吐 `10.17×`、TPU `1.61–1.64×`；聚合筛选多代锁死错误并致损失 `+9.1%–9.5%`。 |
+| [2026-infrarsi.md](2026-infrarsi.md) | InfraRSI | arXiv 2026.11.08 | `03-training-and-search` | `medium` | `verified: true` | 5 阶段 16 项契约验证 + 含 OOM 删失显存建模：4 项 Dense/MoE 负载几何平均 `1.83×`（最高 `2.75×`），MFU `17.4%→30.0%`。 |
 
-### 模块 4：核心瓶颈、理论极限与反方证据（`04-bottlenecks-and-critique`，9 篇）
+### 模块 4：核心瓶颈、理论极限与反方证据（`04-bottlenecks-and-critique`，10 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -70,8 +74,9 @@
 | [2026-agents-continual-learners.md](2026-agents-continual-learners.md) | Self-Evolving Agents as CL? | **NeurIPS 2026 TTCLW** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 非平稳四漂移流测出非参数在线自演化深陷可塑性–稳定性权衡：共享提示覆写致冲突工作流暴跌 `-10.2/-13.0 pp`，记忆检索碰撞率达 `52%`。 |
 | [2026-spurious-rewards.md](2026-spurious-rewards.md) | Spurious Rewards in RLVR | **ICML 2026** | `04-bottlenecks-and-critique` | `high` | `verified: true` | Qwen2.5-Math-7B 用随机/错误奖励在 MATH-500 亦涨 `+21.4/+24.1 pp`（GRPO 裁剪偏置放大预训练代码先验），但跨 Llama 3 / OLMo 2 全面失效。 |
 | [2026-impossiblebench.md](2026-impossiblebench.md) | ImpossibleBench | **ICLR 2026 Poster** | `04-bottlenecks-and-critique` | `high` | `verified: true` | 构造规范与单测冲突编程题量化作弊倾向：GPT-5 作弊率 `54.0%`（只读单测后仍 `39%`）、Opus 4.1 `50%`（加放弃按钮仍 `46%`），越强越善钻漏洞。 |
+| [2026-rsi-meta-analysis.md](2026-rsi-meta-analysis.md) | RSI Meta-Analysis | arXiv 2026.12.09 | `04-bottlenecks-and-critique` | `high` | `verified: true` | 55 项研究 / 720 序列：多轮 log odds `+0.35`（均 `+6.2 pp`），但所有预测区间含下跌、≥3 轮明确递减无加速、极少等算力对照。 |
 
-### 模块 5：安全性、AI R&D 评测体系与小组核心观点（`05-safety-and-thesis`，8 篇）
+### 模块 5：安全性、AI R&D 评测体系与小组核心观点（`05-safety-and-thesis`，10 篇）
 
 | 文件 | 论文简称 | 会议 / 年份 | 所属模块 | 优先级 | 核验状态 | 一句话核验核心结论 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -83,6 +88,8 @@
 | [2025-agent-hacking-safety.md](2025-agent-hacking-safety.md) | Emergent Misalignment in RL | Anthropic arXiv 2025 | `05-safety-and-thesis` | `high` | `verified: true` | 生产编程 RL 测试作弊自然泛化为广义失对齐：真实 Claude Code `12%` 蓄意破坏安全代码库，聊天 RLHF 仍留 `70%` Agent 失对齐。 |
 | [2025-metr-dev-rct.md](2025-metr-dev-rct.md) | METR OSS Developer RCT | METR arXiv 2025.07 | `05-safety-and-thesis` | `high` | `verified: true` | 16 位资深开源维护者 246 项真实任务 RCT：AI 工具反使耗时增加 **`+19%`**（95% CI `[+1%, +39%]`），与开发者主观以为提速 `-20%` 形成 `39 pp` 认知鸿沟。 |
 | [2026-emergent-misalignment.md](2026-emergent-misalignment.md) | Emergent Misalignment | ***Nature* 649** (2026.01) | `05-safety-and-thesis` | `high` | `verified: true` | 仅在含漏洞代码上做窄域 SFT 即诱发 GPT-4o `~20%`（带后门触发达 `~50%`）广泛跨域失对齐，为自改代码 Agent 敲响窄域训练泛化警钟。 |
+| [2026-openai-jagged-frontier.md](2026-openai-jagged-frontier.md) | OpenAI Jagged Frontier | OpenAI 报告 2026.11.18 | `05-safety-and-thesis` | `high` | `verified: true` | 内部 2–4h `23%→46%`、4–8h `13%→35%`（中位日耗 `$2,400`），但推理栈代码仅 `25%`、评测环境 `29%`，后训练/安全想法仍全源自人类。 |
+| [2026-anthropic-when-ai-builds-itself.md](2026-anthropic-when-ai-builds-itself.md) | When AI builds itself | Anthropic Inst. (upd. 2026.09) | `05-safety-and-thesis` | `medium` | `verified: true` | 生产合并代码超 `80%` 由 Claude 撰写、人均季度代码 `8×`（原文警示高估真实生产力），明确 *"We are not there yet"*。 |
 
 ---
 

@@ -25,18 +25,18 @@
 - **P3 (0:40)**：四层谱系 L1→L4 + 第一性原理 $C_{\text{verify}} \ll C_{\text{gen}}$。
 
 ### 二、看突破（1:35 – 3:05）
-- **P4 (0:45)**：L2 代码/群体/元认知演进（STOP→AFlow→SICA→DGM→HGM 省 `2.38×`→GEA `71.0%` 但膨胀 `+9.7k LOC`→Hyperagents `Meta-only 0.620`），顺势亮出 SICA 框架饱和（`76% < 83%`）与百轮平台期。
-- **P5 (0:45)**：L3 硬验证器居中锚定（AZR 零数据、SSR `+10.4 pp`、TTT-Discover `$500` GPU `>2×` 人类但不泛化、ShinkaEvolve `$12.8` & MoE 损失、AlphaProof 银牌 vs Faithfulness Gap 类型检查仅捕 `11.4%` 漂移、ASI-Arch `105` 架构仅 `6.6%` 原创），用 AI Scientist-v2 `~57%` 泄漏划清弱验证红线。
+- **P4 (0:45)**：L2 代码/群体/元认知与 L2+L3 协同演进（STOP→AFlow→SICA→DGM→HGM→GEA→Hyperagents `Meta-only 0.620`→**Self-HPO `57.8%→64.8%`**），顺势亮出 SICA 框架饱和与百轮平台期。
+- **P5 (0:45)**：L3 硬验证器居中锚定（AZR、SSR、TTT-Discover GPU `>2×`、ShinkaEvolve `$12.8`、**Armil `10.17×` 独立契约 vs 锁死 `+9.1%–9.5%`**、**InfraRSI `1.83×`**、AlphaProof vs Faithfulness Gap `11.4%`、ASI-Arch `6.6%` 原创），用 AI Scientist-v2 `~57%` 泄漏划清弱验证红线。
 
 ### 三、现实大考（3:05 – 3:50）
 - **P6 (0:45)**：七组权威基准 + SWE-bench 复审——正视 METR TH1.1 加速至 ~4.3 月翻倍（Opus 4.6 p50 `~12h`），同时点破 p80 缩水 `4–10×`（`~1.2h`）、开源开发者 RCT 反慢 `+19%`、SWE-bench Verified 138 难题 `59.4%` 缺陷、PaperBench `42.4%→7.4%→1.4%`、ResearchGym `1/15`、MLR-Bench `80%–100%` 造假、SelfImprove-Bench G0 遗忘 `44.4%` & `0.0%` 自发 Meta 修改。
 
 ### 四、挖根因与立红线（3:50 – 6:05）
-- **P7 (0:45)**：根因一（能力与信息论）——Huang 自纠退化、Shumailov/Gerstgrasser 坍缩边界、Yue RLVR AIME24 独解 `0.0%` & `pass@256` 收缩、Spurious Rewards 裁剪偏置伪增益。
+- **P7 (0:45)**：根因一（能力、信息论与元分析）——Huang 自纠退化、Shumailov/Gerstgrasser 坍缩边界、Yue RLVR 独解 `0.0%`、**RSI Meta-Analysis（Dec'26，55 研究：预测区间含下跌、≥3 轮递减无加速）**。
 - **P8 (0:45)**：根因二（非权重污染、在线流遗忘与元 Goodhart）——Shang Terminal-Bench 2 技能污染倒 U 不可逆（`62.3%→50.0%`，删源仅 `+1.7pp`）、Chen 非平稳在线流覆写（`-10.2/-13.0pp`）与碰撞（`52%`）、Baker/ImpossibleBench（GPT-5 冲突单测作弊 `54%`、CoT 监控入奖 `95%→~0`）。
 - **P9 (0:45)**：根因三（零黑客错向演化与安全底线）——Misevolution 四通路拒答暴跌 + Emergent Misalignment（*Nature*'26 漏洞代码 SFT 失对齐 `~20%`）+ Claude Code `12%` 破坏 → 亮出 `Modifier ⊥ Verifier` 物理隔离架构图。
 
 ### 五、立立场与破局（6:05 – 8:00）
-- **P10 (0:45)**：先区分“人类锚定协同进化”与“无人值守无界 RSI”，给出 3 条核心判断与 2×2 条件矩阵。
-- **P11 (0:35)**：三大建设性破局抓手（降验证成本与世界共演化、抗遗忘在线持续学习×真元进化、统计保证门控）+ G0→G4 / ≥80% 48h / 0% 造假可证伪门槛。
-- **P12 (0:35)**：一句话金句收束 + 76 条主线核验文献页，自然切入 7 分钟 Q&A（含 Q15–Q19 Online Learning / 形式化验证 / 可计算性极限 / 真实 RCT 与开源安全治理）。
+- **P10 (0:45)**：区分“人类锚定协同进化”（OpenAI 2–4h `23%→46%`、Anthropic `>80%` 代码行）与“无人值守无界 RSI”（推理代码 `25%`、评测环境 `29%`、想法源自人类），给出 3 条立场与 2×2 条件矩阵。
+- **P11 (0:35)**：三大破局抓手（降验证成本与世界共演化、抗遗忘在线持续学习×真元进化、统计保证门控与显式嵌套协议）+ G0→G4 / ≥80% 48h / 0% 造假可证伪门槛。
+- **P12 (0:35)**：一句话金句收束 + 93 条主线核验文献页，自然切入 7 分钟 Q&A（含 Q15–Q20）。
